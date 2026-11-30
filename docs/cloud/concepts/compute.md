@@ -58,7 +58,7 @@ Only the project's owner can change compute. For anyone else, **Edit plan** is d
 
 ## Cost and limits
 
-- **Billing:** On Growth, you pay for each podlet for the minutes it runs. On Starter, the monthly fee covers usage up to a fixed cap. The [pricing page](https://serverpod.dev/pricing) lists the price of each size and what each plan includes.
+- **Billing:** On Growth, you pay for each podlet for the minutes it runs. On Starter, the monthly fee covers usage up to a fixed cap. Going over the cap [suspends the project](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md#why-is-my-project-suspended) until the billing period ends. The [pricing page](https://serverpod.dev/pricing) lists the price of each size and what each plan includes.
 - **Podlets:** Starter runs one small podlet that [scales to zero](https://docs.serverpod.dev/cloud/concepts/scale-to-zero.md). On Growth, **Max podlets** goes up to 20.
 - **Serverpod version:** Use Serverpod 3.3.0 or later for more than one podlet. Earlier versions lack the health checks Cloud uses while it scales and deploys. See [Serverpod and Dart SDK versions](https://docs.serverpod.dev/cloud/reference/serverpod-and-dart-sdk-versions.md#serverpod-versions).
 
