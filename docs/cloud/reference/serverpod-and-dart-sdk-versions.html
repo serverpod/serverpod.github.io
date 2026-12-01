@@ -22,7 +22,7 @@
 
 
 <script src="https://widget.kapa.ai/kapa-widget.bundle.js" data-website-id="9ae02024-c2cf-4f58-b2d9-7ca3961dc1ef" data-project-name="Serverpod" data-project-color="#020F24" data-project-logo="https://avatars.githubusercontent.com/u/48181558?s=200&amp;v=4" async></script><link rel="stylesheet" href="/assets/css/styles.81ec9f94.css">
-<script src="/assets/js/runtime~main.1757320f.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.98c99530.js" defer="defer"></script>
 <script src="/assets/js/main.5f7cfc37.js" defer="defer"></script>
 </head>
 <body>
@@ -46,7 +46,7 @@
 <p>To clear either message, raise the <code>serverpod</code> constraint and upgrade the project. See <a class="" href="/upgrading">Upgrading</a> for the steps between major versions.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="dart-sdk-versions">Dart SDK versions<a href="#dart-sdk-versions" class="hash-link" aria-label="Direct link to Dart SDK versions" title="Direct link to Dart SDK versions" translate="no">​</a></h2>
 <p>Serverpod Cloud builds your server with one of these Dart SDK versions:</p>
-<ul><li class="">Dart <!-- -->3.8<!-- --> (default)</li><li class="">Dart <!-- -->3.9</li><li class="">Dart <!-- -->3.10</li><li class="">Dart <!-- -->3.11</li><li class="">Dart <!-- -->3.12</li><li class="">Dart <!-- -->3.13</li><li class="">Dart <!-- -->3.14</li></ul>
+<ul><li class="">Dart <!-- -->3.8</li><li class="">Dart <!-- -->3.9</li><li class="">Dart <!-- -->3.10</li><li class="">Dart <!-- -->3.11</li><li class="">Dart <!-- -->3.12</li><li class="">Dart <!-- -->3.13</li><li class="">Dart <!-- -->3.14<!-- --> (default)</li></ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-the-dart-sdk-version-is-selected">How the Dart SDK version is selected<a href="#how-the-dart-sdk-version-is-selected" class="hash-link" aria-label="Direct link to How the Dart SDK version is selected" title="Direct link to How the Dart SDK version is selected" translate="no">​</a></h2>
 <p>The <code>serverpod cloud deploy</code> command reads the Dart SDK version from the first of these sources that sets one:</p>
 <ol>
@@ -56,7 +56,7 @@
 <li class="">The <code>environment.sdk</code> constraint in <code>pubspec.yaml</code>.</li>
 </ol>
 <p>Every source accepts an exact version or a pub-style version constraint, such as <code>3.10</code>, <code>^3.9.0</code>, or <code>&gt;=3.9.0 &lt;4.0.0</code>. Serverpod Cloud builds with the highest supported version the constraint allows. If the constraint allows no supported version, the deploy fails with an error that lists the supported versions.</p>
-<p>When no source sets a version, your server builds with Dart <!-- -->3.8<!-- -->.</p>
+<p>When no source sets a version, your server builds with Dart <!-- -->3.14<!-- -->.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="pass-the-flag">Pass the flag<a href="#pass-the-flag" class="hash-link" aria-label="Direct link to Pass the flag" title="Direct link to Pass the flag" translate="no">​</a></h3>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token comment" style="color:#999988;font-style:italic"># Deploy with a one-off Dart SDK version override</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">serverpod cloud deploy --dart-version </span><span class="token number" style="color:#36acaa">3.10</span><br></div></code></pre></div></div>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="set-the-version-in-scloudyaml">Set the version in scloud.yaml<a href="#set-the-version-in-scloudyaml" class="hash-link" aria-label="Direct link to Set the version in scloud.yaml" title="Direct link to Set the version in scloud.yaml" translate="no">​</a></h3>
