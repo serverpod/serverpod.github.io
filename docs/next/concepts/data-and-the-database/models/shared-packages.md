@@ -125,7 +125,7 @@ final profile = UserProfile(
 
 ### Table models
 
-A shared model can declare a `table`, as long as it also sets [`database: all`](https://docs.serverpod.dev/next/concepts/data-and-the-database/database/tables.md#choosing-where-a-table-lives) (or the experimental `database: sync`). A shared package is used from both the server and the client, so its tables have to be declared for both.
+A shared model can declare a `table`, as long as it also sets [`database: all`](https://docs.serverpod.dev/next/concepts/data-and-the-database/database/tables.md#choosing-where-a-table-lives) (or `database: sync`). A shared package is used from both the server and the client, so its tables have to be declared for both.
 
 ```yaml
 class: SharedRecord
