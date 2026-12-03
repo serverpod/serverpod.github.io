@@ -165,6 +165,7 @@
 - [serverpod upgrade](https://docs.serverpod.dev/concepts/cli/commands/upgrade.md)
 - [serverpod version](https://docs.serverpod.dev/concepts/cli/commands/version.md)
 - [Configuration reference](https://docs.serverpod.dev/concepts/lookups/configuration-reference.md): Every Serverpod configuration option, covering run settings, server and service ports, database, Redis, session logs, future calls, and code generation.
+- [Experimental and legacy features](https://docs.serverpod.dev/concepts/lookups/experimental-and-legacy-features.md): The Serverpod features that are experimental or legacy, what each status means for a project, and the page that documents each one.
 - [Model reference](https://docs.serverpod.dev/concepts/lookups/model-reference.md): Every keyword available in Serverpod model files, with a note on each and which of class, exception, and enum the keyword applies to.
 - [Deploy to Serverpod Cloud](https://docs.serverpod.dev/deployments/deploy-to-serverpod-cloud.md): Deploy your Serverpod Flutter backend to Serverpod Cloud in minutes, with zero configuration, a managed database, and TLS.
 - [Choosing a strategy](https://docs.serverpod.dev/deployments/custom-hosting/choosing-a-strategy.md): Choose how to self-host a Serverpod server, on a server cluster, a serverless platform, or your own machine, as an alternative to Serverpod Cloud.

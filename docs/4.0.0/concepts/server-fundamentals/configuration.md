@@ -320,16 +320,16 @@ See the [serialization documentation](https://docs.serverpod.dev/4.0.0/concepts/
 
 ### Experimental features
 
-Experimental features are off by default and opted into per project with the `experimental_features` key. The current one is `databaseSync`, which enables [`database: sync`](https://docs.serverpod.dev/4.0.0/concepts/data-and-the-database/database/client-side-database.md#sync-tables-with-the-server) on table models; `all` enables every available feature:
+Experimental features are off by default and opted into per project with the `experimental_features` key. The current one is `databaseSync`, which enables [`database: sync`](https://docs.serverpod.dev/4.0.0/concepts/data-and-the-database/database/client-side-database.md#sync-tables-with-the-server) on table models:
 
 ```yaml
 experimental_features:
   databaseSync: true
 ```
 
-The `--experimental-features databaseSync` command line flag does the same for a single run.
+The `--experimental-features databaseSync` command line flag turns it on for a single run. To turn on every available feature, set `all: true` instead, or pass `--experimental-features all`.
 
-The `experimental_features` key only affects code generation. Experimental runtime APIs are on `pod.experimental` instead: `shutdownTasks` to [run code on shutdown](https://docs.serverpod.dev/4.0.0/concepts/server-fundamentals/running-your-server.md#run-code-on-shutdown), and `submitDiagnosticEvent` for [exception monitoring](https://docs.serverpod.dev/4.0.0/concepts/operations/exception-monitoring.md).
+The `experimental_features` key only affects code generation. Experimental runtime APIs are on `pod.experimental` instead, such as `shutdownTasks` to [run code on shutdown](https://docs.serverpod.dev/4.0.0/concepts/server-fundamentals/running-your-server.md#run-code-on-shutdown) and `submitDiagnosticEvent` for [exception monitoring](https://docs.serverpod.dev/4.0.0/concepts/operations/exception-monitoring.md). For every experimental and legacy feature and the page that documents it, see [Experimental and legacy features](https://docs.serverpod.dev/4.0.0/concepts/lookups/experimental-and-legacy-features.md).
 
 :::warning
 Experimental features may change or be removed in future versions.
