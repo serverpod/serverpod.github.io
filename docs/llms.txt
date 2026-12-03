@@ -4,7 +4,7 @@
 
 ## Framework documentation
 
-- [Introduction](https://docs.serverpod.dev/index.md): Serverpod is an open-source backend framework for Flutter developers. Write your server in Dart and call it from your app through generated, type-safe code.
+- [Introduction](https://docs.serverpod.dev/framework.md): Serverpod is an open-source backend framework for Flutter developers. Write your server in Dart and call it from your app through generated, type-safe code.
 - [Installation](https://docs.serverpod.dev/installation.md): Set up with an AI agent
 - [Quickstart](https://docs.serverpod.dev/quickstart.md): Build and deploy a full-stack Flutter and Serverpod app, hosted on the web, in 10–15 minutes.
 - [How Serverpod works](https://docs.serverpod.dev/how-it-works.md): Start building with Serverpod. Learn how to add endpoints, call them from Flutter, define data models, and work with hot reload across the backend and your app.

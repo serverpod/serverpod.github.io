@@ -10,7 +10,7 @@ Have you ever found real-time communication in apps challenging? It doesn't have
 
 :::info
 
-Before you begin, make sure that you have [installed Serverpod](https://docs.serverpod.dev/index.md). It's also recommended that you read the [Get started with Mini](https://docs.serverpod.dev/3.0.0/serverpod-mini.md) guide.
+Before you begin, make sure that you have [installed Serverpod](https://docs.serverpod.dev/). It's also recommended that you read the [Get started with Mini](https://docs.serverpod.dev/3.0.0/serverpod-mini.md) guide.
 
 :::
 

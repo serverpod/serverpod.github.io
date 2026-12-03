@@ -2,7 +2,7 @@
 
 https://docs.serverpod.dev/2.5.0/get-started/creating-project
 
-The full version of Serverpod needs access to a Postgres database. The easiest way to set that up is to use our pre-configured Docker container. Install **[Flutter](https://flutter.dev/docs/get-started/install)**, **[Serverpod](https://docs.serverpod.dev/index.md)** and **[Docker Desktop](https://docs.docker.com/get-docker/)** before you begin.
+The full version of Serverpod needs access to a Postgres database. The easiest way to set that up is to use our pre-configured Docker container. Install **[Flutter](https://flutter.dev/docs/get-started/install)**, **[Serverpod](https://docs.serverpod.dev/)** and **[Docker Desktop](https://docs.docker.com/get-docker/)** before you begin.
 
 Create a new project by running `serverpod create`.
 

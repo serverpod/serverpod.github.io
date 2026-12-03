@@ -6,7 +6,7 @@
 
 # Introduction
 
-https://docs.serverpod.dev
+https://docs.serverpod.dev/framework
 
 Serverpod is an open-source full-stack framework for Flutter, built from the ground up for agentic coding. You write your entire stack in Dart, define your data models in YAML, and call your server endpoints from your Flutter app through generated, type-safe Dart code. No REST contracts to maintain, no language-switching, and no boilerplate code.
 

@@ -4,7 +4,7 @@ https://docs.serverpod.dev/2.0.0/tutorials/first-app
 
 You will build a simple note-taking app in this tutorial. You will learn the fundamental building blocks of Serverpod that enable you to create powerful and scalable server-side applications with ease.
 
-We are assuming you have all the tools setup and ready to go. If not, please follow the [Installing Serverpod](https://docs.serverpod.dev/index.md) guide to get up and running.
+We are assuming you have all the tools setup and ready to go. If not, please follow the [Installing Serverpod](https://docs.serverpod.dev/) guide to get up and running.
 
 We will cover the following topics:
 
