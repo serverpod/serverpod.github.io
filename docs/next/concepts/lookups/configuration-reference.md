@@ -91,12 +91,13 @@ These options have no environment variable or config-file key. Set them on the `
 
 Secrets are read from `config/passwords.yaml` and can be overridden per secret through environment variables; see [Manage secrets](https://docs.serverpod.dev/next/concepts/server-fundamentals/configuration.md#manage-secrets). Two forms exist, and when both are set for the same secret, the `SERVERPOD_PASSWORD_*` form wins:
 
-| Environment variable          | Overrides passwords-file key                                                     |
-| ----------------------------- | -------------------------------------------------------------------------------- |
-| `SERVERPOD_PASSWORD_<name>`   | Any secret; the prefix is stripped (`SERVERPOD_PASSWORD_database` → `database`). |
-| SERVERPOD\_DATABASE\_PASSWORD | database                                                                         |
-| SERVERPOD\_SERVICE\_SECRET    | serviceSecret                                                                    |
-| SERVERPOD\_REDIS\_PASSWORD    | redis                                                                            |
+| Environment variable              | Overrides passwords-file key                                                     |
+| --------------------------------- | -------------------------------------------------------------------------------- |
+| `SERVERPOD_PASSWORD_<name>`       | Any secret; the prefix is stripped (`SERVERPOD_PASSWORD_database` → `database`). |
+| SERVERPOD\_DATABASE\_PASSWORD     | database                                                                         |
+| SERVERPOD\_SERVICE\_SECRET        | serviceSecret                                                                    |
+| SERVERPOD\_HEALTH\_CHECK\_SECRETS | healthCheckSecrets                                                               |
+| SERVERPOD\_REDIS\_PASSWORD        | redis                                                                            |
 
 ## Code generation
 

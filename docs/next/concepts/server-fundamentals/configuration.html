@@ -22,7 +22,7 @@
 
 
 <script src="https://widget.kapa.ai/kapa-widget.bundle.js" data-website-id="9ae02024-c2cf-4f58-b2d9-7ca3961dc1ef" data-project-name="Serverpod" data-project-color="#020F24" data-project-logo="https://avatars.githubusercontent.com/u/48181558?s=200&amp;v=4" async></script><link rel="stylesheet" href="/assets/css/styles.f2984ea4.css">
-<script src="/assets/js/runtime~main.ec2e3eab.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.6b898be4.js" defer="defer"></script>
 <script src="/assets/js/main.c569ca4e.js" defer="defer"></script>
 </head>
 <body>
@@ -79,8 +79,8 @@
 <p>You can also provide any secret through <a href="#via-environment-variables" class="">environment variables</a>.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="built-in-secrets">Built-in secrets<a href="#built-in-secrets" class="hash-link" aria-label="Direct link to Built-in secrets" title="Direct link to Built-in secrets" translate="no">​</a></h3>
 <p>The following table shows the built-in secrets that Serverpod uses for its core functionality. These can be configured either through environment variables or by adding the corresponding key in a run-mode or <code>shared</code> section of the passwords file. They are separate from any custom secrets you define.</p>
-<table><thead><tr><th>Environment variable</th><th>Passwords file</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td>SERVERPOD_PASSWORD_database</td><td>database</td><td>-</td><td>The password for the database.</td></tr><tr><td>SERVERPOD_PASSWORD_serviceSecret</td><td>serviceSecret</td><td>-</td><td>The token used to connect with Insights. Must be at least 20 characters.</td></tr><tr><td>SERVERPOD_PASSWORD_redis</td><td>redis</td><td>-</td><td>The password for the Redis server.</td></tr></tbody></table>
-<p>Each built-in secret also has a dedicated environment variable: <code>SERVERPOD_DATABASE_PASSWORD</code>, <code>SERVERPOD_SERVICE_SECRET</code>, and <code>SERVERPOD_REDIS_PASSWORD</code>. All environment variables override the passwords file, and the <code>SERVERPOD_PASSWORD_*</code> form wins when both are set.</p>
+<table><thead><tr><th>Environment variable</th><th>Passwords file</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td>SERVERPOD_PASSWORD_database</td><td>database</td><td>-</td><td>The password for the database.</td></tr><tr><td>SERVERPOD_PASSWORD_serviceSecret</td><td>serviceSecret</td><td>-</td><td>The token used to connect with Insights. Must be longer than 20 characters.</td></tr><tr><td>SERVERPOD_PASSWORD_healthCheckSecrets</td><td>healthCheckSecrets</td><td>-</td><td>Comma-separated secrets that unlock the body of the <a class="" href="/next/concepts/operations/health-checks#response-format">health probes</a>. Each must be longer than 20 characters.</td></tr><tr><td>SERVERPOD_PASSWORD_redis</td><td>redis</td><td>-</td><td>The password for the Redis server.</td></tr></tbody></table>
+<p>Each built-in secret also has a dedicated environment variable: <code>SERVERPOD_DATABASE_PASSWORD</code>, <code>SERVERPOD_SERVICE_SECRET</code>, <code>SERVERPOD_HEALTH_CHECK_SECRETS</code>, and <code>SERVERPOD_REDIS_PASSWORD</code>. All environment variables override the passwords file, and the <code>SERVERPOD_PASSWORD_*</code> form wins when both are set.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="secrets-for-first-party-packages">Secrets for first-party packages<a href="#secrets-for-first-party-packages" class="hash-link" aria-label="Direct link to Secrets for first-party packages" title="Direct link to Secrets for first-party packages" translate="no">​</a></h3>
 <p>For secrets related to first-party Serverpod packages, see their respective documentation:</p>
 <ul>
