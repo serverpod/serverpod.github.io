@@ -320,20 +320,13 @@ See the [serialization documentation](https://docs.serverpod.dev/next/concepts/d
 
 ### Experimental features
 
-Experimental features are off by default and opted into per project with the `experimental_features` key. The current one is `databaseSync`, which enables [`database: sync`](https://docs.serverpod.dev/next/concepts/data-and-the-database/database/client-side-database.md#sync-tables-with-the-server) on table models:
-
-```yaml
-experimental_features:
-  databaseSync: true
-```
-
-The `--experimental-features databaseSync` command line flag turns it on for a single run. To turn on every available feature, set `all: true` instead, or pass `--experimental-features all`.
-
-The `experimental_features` key only affects code generation. Experimental runtime APIs are on `pod.experimental` instead, such as `shutdownTasks` to [run code on shutdown](https://docs.serverpod.dev/next/concepts/server-fundamentals/running-your-server.md#run-code-on-shutdown) and `submitDiagnosticEvent` for [exception monitoring](https://docs.serverpod.dev/next/concepts/operations/exception-monitoring.md). For every experimental and legacy feature and the page that documents it, see [Experimental and legacy features](https://docs.serverpod.dev/next/concepts/lookups/experimental-and-legacy-features.md).
+Experimental runtime APIs are on `pod.experimental`, such as `shutdownTasks` to [run code on shutdown](https://docs.serverpod.dev/next/concepts/server-fundamentals/running-your-server.md#run-code-on-shutdown) and `submitDiagnosticEvent` for [exception monitoring](https://docs.serverpod.dev/next/concepts/operations/exception-monitoring.md). For every experimental and legacy feature and the page that documents it, see [Experimental and legacy features](https://docs.serverpod.dev/next/concepts/lookups/experimental-and-legacy-features.md).
 
 :::warning
 Experimental features may change or be removed in future versions.
 :::
+
+No code generation option needs an experimental switch. Serverpod ignores the `experimental_features` key in `generator.yaml`. Passing `--experimental-features databaseSync` stops the CLI with a usage error that reports `"databaseSync" is not in all`, so remove it from your commands and scripts. Tables with [`database: sync`](https://docs.serverpod.dev/next/concepts/data-and-the-database/database/client-side-database.md#sync-tables-with-the-server) work once your project depends on the `serverpod_offline_sync` module.
 
 ## Related
 

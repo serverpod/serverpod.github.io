@@ -19,4 +19,4 @@ Each feature below links to the page that documents it:
 ## Related
 
 - [Breaking changes in 4.0](https://docs.serverpod.dev/next/upgrading/breaking-changes-in-four.md): the features removed in Serverpod 4, such as legacy streaming endpoints, and what replaces each one.
-- [Configuration](https://docs.serverpod.dev/next/concepts/server-fundamentals/configuration.md#experimental-features): how to turn on experimental code generation features.
+- [Configuration](https://docs.serverpod.dev/next/concepts/server-fundamentals/configuration.md#experimental-features): the experimental runtime APIs, and the removed `experimental_features` switch.

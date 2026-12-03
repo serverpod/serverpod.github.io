@@ -102,17 +102,17 @@ Secrets are read from `config/passwords.yaml` and can be overridden per secret t
 
 Options for `config/generator.yaml`, which configures `serverpod generate`.
 
-| Option                            | Type   | Default                      | Description                                                                                 |
-| --------------------------------- | ------ | ---------------------------- | ------------------------------------------------------------------------------------------- |
-| type                              | string | server                       | The package type. Valid options are `server`, `module`, or `internal`.                      |
-| nickname                          | string | -                            | For modules only. Defines how the module is referenced in code.                             |
-| client\_package\_path             | string | ../\[name]\_client           | Path to the client package relative to the server.                                          |
-| server\_test\_tools\_path         | string | test/integration/test\_tools | Path where test tools are generated. Remove this to disable test tools generation.          |
-| shared\_packages                  | list   | -                            | Paths to shared packages containing models usable by both server and client.                |
-| modules                           | map    | -                            | Module dependencies with optional nicknames.                                                |
-| extraClasses                      | list   | -                            | List of custom serializable classes to include in code generation.                          |
-| serialize\_as\_jsonb\_by\_default | bool   | false                        | When true, all serializable fields default to `jsonb` storage instead of `json`.            |
-| experimental\_features            | map    | -                            | Experimental features. Available keys: `databaseSync` (enables `database: sync`) and `all`. |
+| Option                            | Type   | Default                      | Description                                                                        |
+| --------------------------------- | ------ | ---------------------------- | ---------------------------------------------------------------------------------- |
+| type                              | string | server                       | The package type. Valid options are `server`, `module`, or `internal`.             |
+| nickname                          | string | -                            | For modules only. Defines how the module is referenced in code.                    |
+| client\_package\_path             | string | ../\[name]\_client           | Path to the client package relative to the server.                                 |
+| server\_test\_tools\_path         | string | test/integration/test\_tools | Path where test tools are generated. Remove this to disable test tools generation. |
+| shared\_packages                  | list   | -                            | Paths to shared packages containing models usable by both server and client.       |
+| modules                           | map    | -                            | Module dependencies with optional nicknames.                                       |
+| extraClasses                      | list   | -                            | List of custom serializable classes to include in code generation.                 |
+| serialize\_as\_jsonb\_by\_default | bool   | false                        | When true, all serializable fields default to `jsonb` storage instead of `json`.   |
+| experimental\_features            | map    | -                            | Experimental code generation features. No option needs it, so it has no effect.    |
 
 ## Related
 
