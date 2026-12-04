@@ -93,6 +93,8 @@ withServerpod('Given AuthenticatedExample endpoint', (sessionBuilder, endpoints)
 });
 ```
 
+An override only sets who the call runs as. A call that reaches the authentication module itself, such as email sign-up, also needs the authentication services set up. See [Endpoints that use the authentication module](https://docs.serverpod.dev/4.0.0/concepts/testing/advanced-examples.md#endpoints-that-use-the-authentication-module).
+
 ## Seed the database
 
 Build a session and use it for database calls exactly as your server code would:
@@ -122,12 +124,12 @@ Everything a test writes to the database is rolled back when the test ends, so e
 
 The generated file exports these, so you can name them in a test without importing anything else.
 
-| Exception                              | Thrown when                                                                                                                                                                                                           |
-| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ServerpodUnauthenticatedException`    | An endpoint call was made without authentication and the endpoint requires it.                                                                                                                                        |
-| `ServerpodInsufficientAccessException` | The authentication used did not carry the scopes the endpoint requires.                                                                                                                                               |
-| `ConnectionClosedException`            | A stream connection closed with an error, for example because authentication was revoked.                                                                                                                             |
-| `InvalidConfigurationException`        | The endpoint ran database calls or transactions in parallel, which the automatic rollback cannot wrap. See [`rollbackDatabase`](https://docs.serverpod.dev/4.0.0/concepts/testing/configuration.md#rollbackdatabase). |
+| Exception                              | Thrown when                                                                                                                                                                                                                                                    |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ServerpodUnauthenticatedException`    | An endpoint call was made without authentication and the endpoint requires it.                                                                                                                                                                                 |
+| `ServerpodInsufficientAccessException` | The authentication used did not carry the scopes the endpoint requires.                                                                                                                                                                                        |
+| `ConnectionClosedException`            | A stream connection closed with an error, for example because authentication was revoked.                                                                                                                                                                      |
+| `InvalidConfigurationException`        | The endpoint ran database calls or transactions in parallel, or started a transaction inside another. The automatic rollback can't wrap either. See [`rollbackDatabase`](https://docs.serverpod.dev/4.0.0/concepts/testing/configuration.md#rollbackdatabase). |
 
 The test server also throws when it fails to start or takes longer than the start timeout. That error type is not exported, so you cannot catch it by name, but the message says which of the two happened.
 

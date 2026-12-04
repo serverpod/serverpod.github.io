@@ -142,7 +142,7 @@
 - [Get started with testing](https://docs.serverpod.dev/concepts/testing/get-started.md): The Serverpod test tools call your endpoints like ordinary Dart functions, running a real server and a real database that resets between tests.
 - [Writing tests](https://docs.serverpod.dev/concepts/testing/writing-tests.md): The pieces every Serverpod test uses, the session builder, simulated authentication, seeding the database, and the exceptions the test tools throw.
 - [Configuration](https://docs.serverpod.dev/concepts/testing/configuration.md): Every option withServerpod accepts, including run mode, database rollback behavior, server output, timeouts, and test tags.
-- [Advanced examples](https://docs.serverpod.dev/concepts/testing/advanced-examples.md): Advanced Serverpod testing examples, separate unit and integration runs, test business logic, shared streams, future calls, and exception monitoring.
+- [Advanced examples](https://docs.serverpod.dev/concepts/testing/advanced-examples.md): Advanced Serverpod testing examples, covering separate test runs, business logic, streams, future calls, exception monitoring, authentication, and secrets.
 - [Best practices](https://docs.serverpod.dev/concepts/testing/best-practices.md): Best practices for Serverpod integration testing, import only the generated test tools file, rely on automatic database rollback, and always call endpoints through the provided endpoints object.
 - [Introduction to the Serverpod CLI](https://docs.serverpod.dev/concepts/cli/introduction.md): The Serverpod CLI reference. Every command, with the global options and environment variables that apply across all of them.
 - [Global options](https://docs.serverpod.dev/concepts/cli/global_options.md)

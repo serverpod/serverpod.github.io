@@ -27055,6 +27055,8 @@ withServerpod('Given AuthenticatedExample endpoint', (sessionBuilder, endpoints)
 });
 ```
 
+An override only sets who the call runs as. A call that reaches the authentication module itself, such as email sign-up, also needs the authentication services set up. See [Endpoints that use the authentication module](https://docs.serverpod.dev/concepts/testing/advanced-examples.md#endpoints-that-use-the-authentication-module).
+
 ## Seed the database
 
 Build a session and use it for database calls exactly as your server code would:
@@ -27084,12 +27086,12 @@ Everything a test writes to the database is rolled back when the test ends, so e
 
 The generated file exports these, so you can name them in a test without importing anything else.
 
-| Exception                              | Thrown when                                                                                                                                                                                                                        |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ServerpodUnauthenticatedException`    | An endpoint call was made without authentication and the endpoint requires it.                                                                                                                                                     |
-| `ServerpodInsufficientAccessException` | The authentication used did not carry the scopes the endpoint requires.                                                                                                                                                            |
-| `ConnectionClosedException`            | A stream connection closed with an error, for example because authentication was revoked.                                                                                                                                          |
-| `InvalidConfigurationException`        | Database calls or transactions ran in parallel, or a query was watched, neither of which the automatic rollback can wrap. See [`rollbackDatabase`](https://docs.serverpod.dev/concepts/testing/configuration.md#rollbackdatabase). |
+| Exception                              | Thrown when                                                                                                                                                                                                                                                            |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ServerpodUnauthenticatedException`    | An endpoint call was made without authentication and the endpoint requires it.                                                                                                                                                                                         |
+| `ServerpodInsufficientAccessException` | The authentication used did not carry the scopes the endpoint requires.                                                                                                                                                                                                |
+| `ConnectionClosedException`            | A stream connection closed with an error, for example because authentication was revoked.                                                                                                                                                                              |
+| `InvalidConfigurationException`        | Database calls or transactions ran in parallel, a transaction started inside another, or a query was watched. The automatic rollback can't wrap any of these. See [`rollbackDatabase`](https://docs.serverpod.dev/concepts/testing/configuration.md#rollbackdatabase). |
 
 The test server also throws when it fails to start or takes longer than the start timeout. That error type is not exported, so you cannot catch it by name, but the message says which of the two happened.
 
@@ -27195,11 +27197,11 @@ By default each test runs inside a transaction that is rolled back when that tes
 | `RollbackDatabase.afterAll`  | Once the whole `withServerpod` group finishes.                          |
 | `RollbackDatabase.disabled`  | Never. Data stays until the group finishes and its database is dropped. |
 
-Four situations call for changing it.
+Four situations call for changing it. In the last three, the test tools behave differently from production.
 
 **Tests that build on each other.** When one test depends on what the previous one left behind, `afterAll` keeps state across the group and still rolls everything back at the end. Tests that share state are usually worth avoiding, but this helps when the setup is expensive.
 
-**Concurrent database work in an endpoint.** The rollback wraps each test in one transaction, and concurrent calls cannot be nested inside it. An endpoint that runs database calls or transactions in parallel throws `InvalidConfigurationException` unless you pass `RollbackDatabase.disabled`:
+**Transactions inside transactions, or in parallel.** The rollback wraps each test in one transaction, and only one transaction can run inside it at a time. Starting a second transaction while one is open throws `InvalidConfigurationException`, whether the second runs in parallel or inside the first. Verifying a registration code and signing in with email both do this, because the email provider records each attempt in a transaction of its own. Database calls run in parallel throw the same exception. The same code works in production, where each transaction gets its own connection. Pass `RollbackDatabase.disabled` to test code like this:
 
 ```dart
 Future<void> concurrentTransactionCalls(Session session) async {
@@ -27235,7 +27237,7 @@ withServerpod(
 );
 ```
 
-**Caught database exceptions.** This is the one case where the test tools behave differently from production:
+**Caught database exceptions.** Code that catches a database exception inside a transaction passes under the test tools but fails in production:
 
 ```dart
 var transactionFuture = session.db.transaction((tx) async {
@@ -27280,7 +27282,7 @@ Test groups created by `withServerpod` are tagged `integration`, which is what l
 
 https://docs.serverpod.dev/concepts/testing/advanced-examples
 
-These examples build on [Writing tests](https://docs.serverpod.dev/concepts/testing/writing-tests.md) and cover less common needs: separating unit and integration tests, testing business logic directly, multi-user stream interactions, future calls, connection limits, and exception monitoring.
+These examples build on [Writing tests](https://docs.serverpod.dev/concepts/testing/writing-tests.md) and cover less common needs: separating unit and integration tests, testing business logic directly, multi-user stream interactions, future calls, connection limits, exception monitoring, the authentication module, and a missing passwords file.
 
 ## Run unit and integration tests separately
 
@@ -27498,6 +27500,56 @@ void main() {
 ```
 
 Handlers run asynchronously and are not awaited by the code that triggers them, so wait for the event rather than asserting immediately after the call.
+
+## Authentication and secrets in tests
+
+Apps that use the authentication module need extra setup in tests, and every project's tests depend on `config/passwords.yaml`.
+
+### Endpoints that use the authentication module
+
+The `withServerpod` helper starts its own server and doesn't run the `run` function in your `server.dart`, which means the authentication services are never set up. A call that reaches the authentication module, such as email sign-up, throws `Bad state: AuthServices is not set`.
+
+Set them up in `setUp` with test values. The email provider also records each attempt in a transaction of its own, which the [default rollback](https://docs.serverpod.dev/concepts/testing/configuration.md#rollbackdatabase) can't wrap. Pass `RollbackDatabase.disabled` as well:
+
+```dart
+import 'package:serverpod/serverpod.dart';
+import 'package:serverpod_auth_idp_server/core.dart';
+import 'package:serverpod_auth_idp_server/providers/email.dart';
+import 'package:test/test.dart';
+
+import 'test_tools/serverpod_test_tools.dart';
+
+void main() {
+  withServerpod(
+    'Given email sign-up',
+    (sessionBuilder, endpoints) {
+      setUp(() {
+        AuthServices.set(
+          tokenManagerBuilders: [
+            ServerSideSessionsConfig(sessionKeyHashPepper: 'test-pepper'),
+          ],
+          identityProviderBuilders: [
+            const EmailIdpConfig(secretHashPepper: 'test-pepper'),
+          ],
+        );
+      });
+
+      test('when verifying a registration code', () async {
+        /* test code */
+      });
+    },
+    rollbackDatabase: RollbackDatabase.disabled,
+  );
+}
+```
+
+With rollback disabled, later tests in the group see what earlier tests committed. See [Database rollback](https://docs.serverpod.dev/concepts/testing/configuration.md#rollbackdatabase) for cleaning up between tests.
+
+### Tests that stop without output
+
+When `config/passwords.yaml` is missing, as it is in a fresh clone or in a CI workflow that doesn't set the passwords as environment variables, `dart test` stops while loading the test file. It prints no error and no pass or fail summary. The test server can't start without the database password, and the test tools hide its startup output.
+
+Restore the file, or set the passwords as environment variables. See [Manage secrets](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md#manage-secrets).
 
 ## Related
 
