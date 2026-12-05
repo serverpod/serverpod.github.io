@@ -16,19 +16,19 @@ When the `table` keyword is added to the model, Serverpod generates new methods 
 For the full list of keywords you can use in a model file, see the [Model reference](https://docs.serverpod.dev/next/concepts/lookups/model-reference.md). For how each type is stored in Postgres, SQLite, and JSON, see [Field types](https://docs.serverpod.dev/next/concepts/data-and-the-database/models/field-types.md).
 
 :::info
-When you add a `table` to a serializable class, Serverpod will automatically add an `id` field of type `int?` to the class. You should not define this field yourself. The `id` is set when you interact with an object stored in the database.
+When you add a `table` to a serializable class, Serverpod automatically adds an `id` field of type `int?` to the class, or `UuidValue?` on a [synced table](https://docs.serverpod.dev/next/concepts/data-and-the-database/database/offline-sync.md). You don't need to define this field yourself. The `id` is set when you interact with an object stored in the database.
 :::
 
 ## Choosing where a table lives
 
 By default, a table model generates its table on the server, and the client package gets the same class as a plain model without database bindings. The `database` keyword changes this. It accepts four values:
 
-| Value    | Description                                                                                                                                                                                                                                                  |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `server` | Generates tables only on the server, and a non-table model on the client package (default).                                                                                                                                                                  |
-| `client` | Generates tables only on the client, and a non-table model on the server package.                                                                                                                                                                            |
-| `all`    | Generates table models on both server and client.                                                                                                                                                                                                            |
-| `sync`   | Like `all`, and additionally keeps the table synchronized between the client and the server. See [Sync tables with the server](https://docs.serverpod.dev/next/concepts/data-and-the-database/database/client-side-database.md#sync-tables-with-the-server). |
+| Value    | Description                                                                                                                                                                                               |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `server` | Generates tables only on the server, and a non-table model on the client package (default).                                                                                                               |
+| `client` | Generates tables only on the client, and a non-table model on the server package.                                                                                                                         |
+| `all`    | Generates table models on both server and client.                                                                                                                                                         |
+| `sync`   | Like `all`, and additionally keeps the table synchronized between the client and the server. See [Offline sync](https://docs.serverpod.dev/next/concepts/data-and-the-database/database/offline-sync.md). |
 
 For example, to store the table only on the device:
 
@@ -142,7 +142,7 @@ As a rule of thumb, use the default `int` serial id for internal tables, and rea
 
 ## Change ID type
 
-Changing the type of the `id` field allows you to customize the identifier type for your database tables. This is done by declaring the `id` field on table models with one of the supported types. If the field is omitted, the id field will still be created with type `int` by default.
+Changing the type of the `id` field allows you to customize the identifier type for your database tables. This is done by declaring the `id` field on table models with one of the supported types. If the field is omitted, the id field is still created, with type `int` by default and `UuidValue` on a [synced table](https://docs.serverpod.dev/next/concepts/data-and-the-database/database/offline-sync.md).
 
 The following types are supported for the `id` field:
 

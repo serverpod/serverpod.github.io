@@ -22,8 +22,8 @@
 
 
 <script src="https://widget.kapa.ai/kapa-widget.bundle.js" data-website-id="9ae02024-c2cf-4f58-b2d9-7ca3961dc1ef" data-project-name="Serverpod" data-project-color="#020F24" data-project-logo="https://avatars.githubusercontent.com/u/48181558?s=200&amp;v=4" async></script><link rel="stylesheet" href="/assets/css/styles.eb04832b.css">
-<script src="/assets/js/runtime~main.86fea5a0.js" defer="defer"></script>
-<script src="/assets/js/main.e1a3ccac.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.2725f310.js" defer="defer"></script>
+<script src="/assets/js/main.0ebd8499.js" defer="defer"></script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WG5VRRKX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -139,7 +139,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="experimental-features">Experimental features<a href="#experimental-features" class="hash-link" aria-label="Direct link to Experimental features" title="Direct link to Experimental features" translate="no">​</a></h3>
 <p>Experimental runtime APIs are on <code>pod.experimental</code>, such as <code>shutdownTasks</code> to <a class="" href="/next/concepts/server-fundamentals/running-your-server#run-code-on-shutdown">run code on shutdown</a> and <code>submitDiagnosticEvent</code> for <a class="" href="/next/concepts/operations/exception-monitoring">exception monitoring</a>. For every experimental and legacy feature and the page that documents it, see <a class="" href="/next/concepts/lookups/experimental-and-legacy-features">Experimental and legacy features</a>.</p>
 <div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg></span>warning</div><div class="admonitionContent_BuS1"><p>Experimental features may change or be removed in future versions.</p></div></div>
-<p>No code generation option needs an experimental switch. Serverpod ignores the <code>experimental_features</code> key in <code>generator.yaml</code>. Passing <code>--experimental-features databaseSync</code> stops the CLI with a usage error that reports <code>&quot;databaseSync&quot; is not in all</code>, so remove it from your commands and scripts. Tables with <a class="" href="/next/concepts/data-and-the-database/database/client-side-database#sync-tables-with-the-server"><code>database: sync</code></a> work once your project depends on the <code>serverpod_offline_sync</code> module.</p>
+<p>No code generation option needs an experimental switch. Serverpod ignores the <code>experimental_features</code> key in <code>generator.yaml</code>. Passing <code>--experimental-features databaseSync</code> stops the CLI with a usage error that reports <code>&quot;databaseSync&quot; is not in all</code>, so remove it from your commands and scripts. Tables with <a class="" href="/next/concepts/data-and-the-database/database/offline-sync"><code>database: sync</code></a> work once your project depends on the <code>serverpod_offline_sync</code> module.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="related">Related<a href="#related" class="hash-link" aria-label="Direct link to Related" title="Direct link to Related" translate="no">​</a></h2>
 <ul>
 <li class=""><a class="" href="/next/concepts/lookups/configuration-reference">Configuration reference</a>: every option with its environment variable, config key, and default.</li>

@@ -18,6 +18,10 @@ var pod = Serverpod(
 
 Returning `inner` leaves the framework database in place, so this example only observes session creation. Repeated reads of `session.db` return the same instance for the lifetime of the session.
 
+:::note
+If you use [offline sync](https://docs.serverpod.dev/next/concepts/data-and-the-database/database/offline-sync.md), the generated `Serverpod` class runs your interceptor inside offline sync's own, so both apply. Tests that use `withServerpod` skip that class, so pass both yourself, as [Test offline sync](https://docs.serverpod.dev/next/concepts/data-and-the-database/database/offline-sync/testing.md) shows.
+:::
+
 ## Return a custom database layer
 
 To intercept the operations themselves, return your own implementation of the `Database` interface exported by `package:serverpod/serverpod.dart`:
