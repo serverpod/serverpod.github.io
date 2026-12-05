@@ -11,7 +11,7 @@ The command exits with an error when any check fails. Pass `--json` to get the r
 ```console
 Check that Flutter, Dart, Git, and the Serverpod CLI are installed, compatible, and selected by PATH.
 
-Exits with an error when any check does not pass.
+Exits with an error when any check does not pass. Run `serverpod setup` to fix what it finds.
 
 Usage: serverpod doctor [arguments]
 -h, --help    Print this usage information.

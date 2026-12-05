@@ -5,7 +5,7 @@
 ## Framework documentation
 
 - [Introduction](https://docs.serverpod.dev/framework.md): Serverpod is an open-source backend framework for Flutter developers. Write your server in Dart and call it from your app through generated, type-safe code.
-- [Installation](https://docs.serverpod.dev/installation.md): Set up with an AI agent
+- [Installation](https://docs.serverpod.dev/installation.md): Install with one command (macOS and Linux)
 - [Quickstart](https://docs.serverpod.dev/quickstart.md): Build and deploy a full-stack Flutter and Serverpod app, hosted on the web, in 10–15 minutes.
 - [How Serverpod works](https://docs.serverpod.dev/how-it-works.md): Start building with Serverpod. Learn how to add endpoints, call them from Flutter, define data models, and work with hot reload across the backend and your app.
 - [Create your first endpoint](https://docs.serverpod.dev/get-started/creating-endpoints.md): Build a Serverpod endpoint that turns a list of ingredients into an AI-generated recipe with Gemini, and call it from your Flutter app.
@@ -63,6 +63,14 @@
 - [Connection](https://docs.serverpod.dev/concepts/data-and-the-database/database/connection.md): The database connection is defined in Serverpod's configuration and password files, with support for custom Postgres or SQLite instances.
 - [Runtime parameters](https://docs.serverpod.dev/concepts/data-and-the-database/database/runtime-parameters.md): Runtime parameters tune PostgreSQL query behavior per transaction or globally in Serverpod, notably for vector similarity search.
 - [Client-side database](https://docs.serverpod.dev/concepts/data-and-the-database/database/client-side-database.md): The client-side database runs SQLite on the Flutter client with the same ORM interface as the server, including CRUD, relations, and transactions.
+- [Offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync.md): Offline sync keeps synced tables up to date between the server and every device that shares them, merging the changes each device made offline.
+- [Set up offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/setup.md): Offline sync setup covers the packages to add, the synced table models, the local database on the device, and the sync with the server.
+- [Model synced data](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling.md): Synced data models follow rules and patterns that let edits from many devices merge the way users expect, such as UUID ids and child rows for lists.
+- [Share data with spaces](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/spaces.md): Spaces decide which users sync which rows, so to share synced data, your server creates a shared space and gives users a role in it.
+- [Deleted and hidden rows](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/deleted-rows.md): Deleted synced rows stay in their table, hidden from queries, so you can list them in a trash, see why each one is hidden, and restore them.
+- [How merges work](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/how-merges-work.md): Offline sync merges edits from many devices with the same rules everywhere, so you can predict which value wins and explain data that looks wrong.
+- [Change a synced schema](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/schema-changes.md): Most changes to synced tables need an app update on every device, because each sync checks that the app and the server use the same synced schema.
+- [Test offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/testing.md): Offline sync tests that use withServerpod need offline sync turned on in each test group and rollbacks turned off for synced writes.
 - [Database exceptions](https://docs.serverpod.dev/concepts/data-and-the-database/database/exceptions.md): Serverpod wraps database failures in typed exceptions that signal when a query fails and how your code should handle it.
 - [Database interceptors](https://docs.serverpod.dev/concepts/data-and-the-database/database/database-interceptors.md): A database interceptor replaces session.db once per session with a custom database layer for tracing, policy enforcement, and tenant scoping.
 - [Embedded PostgreSQL](https://docs.serverpod.dev/concepts/data-and-the-database/database/embedded-postgres.md): Embedded PostgreSQL is a real PostgreSQL server that Serverpod starts and stops with your server, for local development and testing without Docker.

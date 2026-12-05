@@ -66,6 +66,28 @@ Serverpod covers all common backend needs out of the box:
 
 https://docs.serverpod.dev/installation
 
+### Install with one command (macOS and Linux)
+
+On macOS (Apple silicon) and Linux (x86\_64), one command sets up everything Serverpod needs:
+
+```bash
+curl -fsSL https://serverpod.dev/install.sh | sh
+```
+
+The installer checks what your machine already has, installs Flutter to `~/.serverpod/flutter` only if you have none, installs the Serverpod CLI with `dart install serverpod_cli`, and puts both on your PATH through `~/.serverpod/env.sh`, sourced from your shell startup files. It shows what it is about to do and asks before changing anything. In scripts, pass `--yes` to skip the question:
+
+```bash
+curl -fsSL https://serverpod.dev/install.sh | sh -s -- --yes
+```
+
+A Flutter you already have is used as it is when it is version 3.44.4 or later. An older one is reported with instructions to upgrade it; the installer never replaces a Flutter you manage yourself.
+
+Open a new terminal when it finishes. Then check your setup with `serverpod doctor`.
+
+:::info
+Windows is not supported by the installer yet. Use the manual steps below.
+:::
+
 ### Set up with an AI agent
 
 If you use a coding agent such as Claude Code, Cursor, or Codex, you can configure your development environment with it. Give it this prompt, and the agent will install only what is missing and verify the results.
@@ -135,6 +157,16 @@ $ dart pub global deactivate serverpod_cli
 
 :::
 
+### Check your setup
+
+`serverpod doctor` reports whether Flutter, Dart, Git, the Serverpod CLI, and access to pub.dev are in place, and what to do about anything that is not:
+
+```bash
+$ serverpod doctor
+```
+
+Add `--json` for machine-readable output. On macOS and Linux, `serverpod setup` fixes what doctor finds: it installs Flutter if none is found, installs the CLI if it is missing, and writes `~/.serverpod/env.sh` with the PATH entries Serverpod needs, sourced from your shell startup files. It asks before changing anything unless you pass `--yes`. Shells that read no startup file, such as the ones scripts and CI run `serverpod` in, need to source `~/.serverpod/env.sh` themselves.
+
 ### Install the VS Code extension (recommended)
 
 The Serverpod VS Code extension makes it easy to work with your Serverpod projects. It provides real-time diagnostics and syntax highlighting for model files in your project.
@@ -162,6 +194,16 @@ Build and deploy a full-stack Flutter and Serverpod app, hosted on the web, in 1
 - An AI coding editor, such as Claude Code, Cursor, or Antigravity.
 
 ## Install Serverpod
+
+:::tip One-command setup
+On macOS (Apple silicon) and Linux (x86\_64), one command installs Flutter if you have none and the Serverpod CLI, then sets up your PATH:
+
+```bash
+curl -fsSL https://serverpod.dev/install.sh | sh
+```
+
+Open a new terminal afterwards and continue with [Create your project](#create-your-project). See [Installation](https://docs.serverpod.dev/installation.md) for details.
+:::
 
 :::warning
 If you installed an earlier version of Serverpod with `dart pub global activate`, remove it before you install:
@@ -2125,13 +2167,14 @@ You can also provide any secret through [environment variables](#via-environment
 
 The following table shows the built-in secrets that Serverpod uses for its core functionality. These can be configured either through environment variables or by adding the corresponding key in a run-mode or `shared` section of the passwords file. They are separate from any custom secrets you define.
 
-| Environment variable               | Passwords file | Default | Description                                                              |
-| ---------------------------------- | -------------- | ------- | ------------------------------------------------------------------------ |
-| SERVERPOD\_PASSWORD\_database      | database       | -       | The password for the database.                                           |
-| SERVERPOD\_PASSWORD\_serviceSecret | serviceSecret  | -       | The token used to connect with Insights. Must be at least 20 characters. |
-| SERVERPOD\_PASSWORD\_redis         | redis          | -       | The password for the Redis server.                                       |
+| Environment variable                    | Passwords file     | Default | Description                                                                                                                                                                                   |
+| --------------------------------------- | ------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SERVERPOD\_PASSWORD\_database           | database           | -       | The password for the database.                                                                                                                                                                |
+| SERVERPOD\_PASSWORD\_serviceSecret      | serviceSecret      | -       | The token used to connect with Insights. Must be longer than 20 characters.                                                                                                                   |
+| SERVERPOD\_PASSWORD\_healthCheckSecrets | healthCheckSecrets | -       | Comma-separated secrets that unlock the body of the [health probes](https://docs.serverpod.dev/concepts/operations/health-checks.md#response-format). Each must be longer than 20 characters. |
+| SERVERPOD\_PASSWORD\_redis              | redis              | -       | The password for the Redis server.                                                                                                                                                            |
 
-Each built-in secret also has a dedicated environment variable: `SERVERPOD_DATABASE_PASSWORD`, `SERVERPOD_SERVICE_SECRET`, and `SERVERPOD_REDIS_PASSWORD`. All environment variables override the passwords file, and the `SERVERPOD_PASSWORD_*` form wins when both are set.
+Each built-in secret also has a dedicated environment variable: `SERVERPOD_DATABASE_PASSWORD`, `SERVERPOD_SERVICE_SECRET`, `SERVERPOD_HEALTH_CHECK_SECRETS`, and `SERVERPOD_REDIS_PASSWORD`. All environment variables override the passwords file, and the `SERVERPOD_PASSWORD_*` form wins when both are set.
 
 ### Secrets for first-party packages
 
@@ -2265,20 +2308,13 @@ See the [serialization documentation](https://docs.serverpod.dev/concepts/data-a
 
 ### Experimental features
 
-Experimental features are off by default and opted into per project with the `experimental_features` key. The current one is `databaseSync`, which enables [`database: sync`](https://docs.serverpod.dev/concepts/data-and-the-database/database/client-side-database.md#sync-tables-with-the-server) on table models:
-
-```yaml
-experimental_features:
-  databaseSync: true
-```
-
-The `--experimental-features databaseSync` command line flag turns it on for a single run. To turn on every available feature, set `all: true` instead, or pass `--experimental-features all`.
-
-The `experimental_features` key only affects code generation. Experimental runtime APIs are on `pod.experimental` instead, such as `shutdownTasks` to [run code on shutdown](https://docs.serverpod.dev/concepts/server-fundamentals/running-your-server.md#run-code-on-shutdown) and `submitDiagnosticEvent` for [exception monitoring](https://docs.serverpod.dev/concepts/operations/exception-monitoring.md). For every experimental and legacy feature and the page that documents it, see [Experimental and legacy features](https://docs.serverpod.dev/concepts/lookups/experimental-and-legacy-features.md).
+Experimental runtime APIs are on `pod.experimental`, such as `shutdownTasks` to [run code on shutdown](https://docs.serverpod.dev/concepts/server-fundamentals/running-your-server.md#run-code-on-shutdown) and `submitDiagnosticEvent` for [exception monitoring](https://docs.serverpod.dev/concepts/operations/exception-monitoring.md). For every experimental and legacy feature and the page that documents it, see [Experimental and legacy features](https://docs.serverpod.dev/concepts/lookups/experimental-and-legacy-features.md).
 
 :::warning
 Experimental features may change or be removed in future versions.
 :::
+
+No code generation option needs an experimental switch. Serverpod ignores the `experimental_features` key in `generator.yaml`. Passing `--experimental-features databaseSync` stops the CLI with a usage error that reports `"databaseSync" is not in all`, so remove it from your commands and scripts. Tables with [`database: sync`](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync.md) work once your project depends on the `serverpod_offline_sync` module.
 
 ## Related
 
@@ -5458,7 +5494,7 @@ The `dynamic` type is already nullable. `dynamic?` and `List<dynamic?>` are reje
 
 Three encodings are involved when a value moves between the app, the server, and the database:
 
-1. **Protocol JSON** (client and server): `toJson()` / `fromJson()`.
+1. **Protocol JSON** (client and server): `toJson()` / `fromJson()` and on the server `toJsonForProtocol()`, which leaves out server-only fields.
    - `int`, `bool`, `double`, and `String` pass through as native JSON.
    - Every other type converts, as listed in the overview tables.
 2. **Postgres literals** used when writing SQL: UUIDs are quoted, `ByteData` is `\x` hex, vectors are `'[1,2,3]'`, geography is EWKT, and collections are JSON text.
@@ -6474,7 +6510,7 @@ final profile = UserProfile(
 
 ### Table models
 
-A shared model can declare a `table`, as long as it also sets [`database: all`](https://docs.serverpod.dev/concepts/data-and-the-database/database/tables.md#choosing-where-a-table-lives) (or the experimental `database: sync`). A shared package is used from both the server and the client, so its tables have to be declared for both.
+A shared model can declare a `table`, as long as it also sets [`database: all`](https://docs.serverpod.dev/concepts/data-and-the-database/database/tables.md#choosing-where-a-table-lives) (or `database: sync`). A shared package is used from both the server and the client, so its tables have to be declared for both.
 
 ```yaml
 class: SharedRecord
@@ -6568,19 +6604,19 @@ When the `table` keyword is added to the model, Serverpod generates new methods 
 For the full list of keywords you can use in a model file, see the [Model reference](https://docs.serverpod.dev/concepts/lookups/model-reference.md). For how each type is stored in Postgres, SQLite, and JSON, see [Field types](https://docs.serverpod.dev/concepts/data-and-the-database/models/field-types.md).
 
 :::info
-When you add a `table` to a serializable class, Serverpod will automatically add an `id` field of type `int?` to the class. You should not define this field yourself. The `id` is set when you interact with an object stored in the database.
+When you add a `table` to a serializable class, Serverpod automatically adds an `id` field of type `int?` to the class, or `UuidValue?` on a [synced table](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync.md). You don't need to define this field yourself. The `id` is set when you interact with an object stored in the database.
 :::
 
 ## Choosing where a table lives
 
 By default, a table model generates its table on the server, and the client package gets the same class as a plain model without database bindings. The `database` keyword changes this. It accepts four values:
 
-| Value    | Description                                                                                                                                                                                                                                                           |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `server` | Generates tables only on the server, and a non-table model on the client package (default).                                                                                                                                                                           |
-| `client` | Generates tables only on the client, and a non-table model on the server package.                                                                                                                                                                                     |
-| `all`    | Generates table models on both server and client.                                                                                                                                                                                                                     |
-| `sync`   | Experimental. Like `all`, and additionally keeps the table synchronized between the client and the server. See [Sync tables with the server](https://docs.serverpod.dev/concepts/data-and-the-database/database/client-side-database.md#sync-tables-with-the-server). |
+| Value    | Description                                                                                                                                                                                          |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `server` | Generates tables only on the server, and a non-table model on the client package (default).                                                                                                          |
+| `client` | Generates tables only on the client, and a non-table model on the server package.                                                                                                                    |
+| `all`    | Generates table models on both server and client.                                                                                                                                                    |
+| `sync`   | Like `all`, and additionally keeps the table synchronized between the client and the server. See [Offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync.md). |
 
 For example, to store the table only on the device:
 
@@ -6694,7 +6730,7 @@ As a rule of thumb, use the default `int` serial id for internal tables, and rea
 
 ## Change ID type
 
-Changing the type of the `id` field allows you to customize the identifier type for your database tables. This is done by declaring the `id` field on table models with one of the supported types. If the field is omitted, the id field will still be created with type `int` by default.
+Changing the type of the `id` field allows you to customize the identifier type for your database tables. This is done by declaring the `id` field on table models with one of the supported types. If the field is omitted, the id field is still created, with type `int` by default and `UuidValue` on a [synced table](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync.md).
 
 The following types are supported for the `id` field:
 
@@ -8459,6 +8495,10 @@ What happens to rows that reference a row you delete, or whose id changes? The `
 | **Cascade**    | Any action taken on the parent (update/delete) will be mirrored in the child.                             |
 | **SetNull**    | The field value is set to null. This action is permissible only if the field has been marked as optional. |
 
+:::note
+On synced tables, `onDelete` also decides what a merge does. See [Choose `onDelete` for each relation](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling.md#choose-ondelete-for-each-relation).
+:::
+
 ## Syntax
 
 Use the following syntax to apply referential actions:
@@ -9909,6 +9949,10 @@ If no previous migration exists it will create a migration assuming there is no 
 
 If the project has [client-side database](https://docs.serverpod.dev/concepts/data-and-the-database/database/client-side-database.md) tables, matching SQLite migrations are also generated in the client package's `lib/migrations/` directory. They are applied on the device when the client database session opens.
 
+:::note
+Most changes to [synced tables](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync.md) stop outdated apps from syncing until they update. See [Change a synced schema](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/schema-changes.md).
+:::
+
 See the [Pre-migration project upgrade path](https://docs.serverpod.dev/upgrading/archive/upgrade-to-one-point-two.md) section for more information on how to get started with migrations for any project created before migrations were introduced in Serverpod.
 
 ### Force create migration
@@ -10135,6 +10179,10 @@ $ dart run bin/main.dart --apply-repair-migration
 **Check the flag name when migrations do not apply.** The flag is `--apply-migrations`, plural. Passing the singular `--apply-migration` fails to parse, so Serverpod logs `Failed to parse command line arguments. Using default values.` and falls back to defaults. Migrations are not applied, and any other flags on the same command are dropped as well. If migrations are not running, check the flag spelling first.
 
 **Deleting a migration does not undo it.** Removing a migration directory does not roll the schema back. To undo a migration, create a repair migration targeting the version you want to return to and apply it, as described in [Rolling back migrations](#rolling-back-migrations). Only the schema is reverted; data is not.
+
+## Related
+
+- [Change a synced schema](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/schema-changes.md): which changes stop installed apps from syncing, and how to release them.
 
 ---
 
@@ -10680,7 +10728,15 @@ The client-side database stores data on the device your app runs on, such as a p
 
 ## Enable the client-side database
 
-A table model opts into the device database with the `database` keyword. Setting it to `client` generates the table only on the device, and `all` generates it on both the server and the device. The full value set is covered on the [Tables](https://docs.serverpod.dev/concepts/data-and-the-database/database/tables.md#choosing-where-a-table-lives) page.
+A table model opts into the device database with the `database` keyword. Without it, the table lives on the server only, which is the default value, `server`. Three values put a table on the device:
+
+| Value    | What it generates                                                                                                                                              |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `client` | A table on the device only.                                                                                                                                    |
+| `all`    | A table on the server and on the device, as two separate databases.                                                                                            |
+| `sync`   | A table on both, with the device's copy kept up to date by [offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync.md). |
+
+The [Tables](https://docs.serverpod.dev/concepts/data-and-the-database/database/tables.md#choosing-where-a-table-lives) page covers the keyword in full.
 
 ```yaml
 class: Company
@@ -10688,7 +10744,7 @@ table: company
 database: client
 ```
 
-When at least one table model has `database: client` or `database: all`, the generated `Client` class gets a `createSession` method that opens a SQLite database file and returns a `ClientDatabaseSession`.
+When at least one table model has `database: client`, `all`, or `sync`, the generated `Client` class gets a `createSession` method that opens a SQLite database file and returns a `ClientDatabaseSession`.
 
 :::info
 The generated code depends on the `serverpod_database` package. Add it to your client package's `pubspec.yaml`.
@@ -10724,6 +10780,10 @@ Future<String> resolveDatabasePath(String fileName) async {
   return p.join(dir.path, fileName);
 }
 ```
+
+:::note
+For synced tables, call `createSyncSession` instead of `createSession`. See [Set up offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/setup.md).
+:::
 
 Creating the session opens the database file, so keep one session for the lifetime of the app, for example in your state management, instead of creating a new one per operation. Call `close()` on the session to close the underlying database when you are done with it. On the web there is no file system, which is why the example passes a bare name instead of a path.
 
@@ -10796,51 +10856,899 @@ class _CompanyListState extends State<CompanyList> {
 
 The `StreamBuilder` cancels its subscription when the widget is removed, which stops the watch.
 
-## Sync tables with the server
+## Related
+
+- [Offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync.md): keeping synced tables up to date on the server and on every device that shares them.
+- [Migrations](https://docs.serverpod.dev/concepts/data-and-the-database/database/migrations.md): how migrations are created, including the device migrations.
+- [Tables](https://docs.serverpod.dev/concepts/data-and-the-database/database/tables.md#choosing-where-a-table-lives): the `database` keyword and the default id type.
+
+---
+
+# Offline sync
+
+https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync
+
+Offline sync lets your app read and write data with or without a connection. The `serverpod_offline_sync` module keeps that data up to date on the server and on every device that shares it. You mark a table with `database: sync` and read and write it with the same generated model methods as any other table. To add offline sync to your project, see [Set up offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/setup.md).
+
+## When to use offline sync
+
+Offline sync settles conflicting edits automatically, and a change takes effect on the device before the server sees it.
+
+Offline sync suits data that users author and own, because nobody needs to approve their edits.
+
+Offline sync doesn't suit data that the server must check before a change counts. Put that data in normal tables behind [endpoints](https://docs.serverpod.dev/concepts/endpoints-and-apis.md), which are server methods your app calls over the network.
+
+This table shows where each kind of data belongs:
+
+| Data                                                                                                                                         | Where it goes                  | Why                                                                                            |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------- |
+| User-authored data, such as notes, tasks, lists, preferences, and team workspaces                                                            | Synced tables                  | Edits to different columns of one item both survive. On the same column, the newer write wins. |
+| Server-checked data, such as balances, stock levels, usernames unique across all users, and anything one user must not overwrite for another | Normal tables behind endpoints | Only the server can enforce the rule, so these features need a connection.                     |
+
+## How sync works
+
+Each device keeps its own copy of the synced tables in the [client-side database](https://docs.serverpod.dev/concepts/data-and-the-database/database/client-side-database.md). Your app reads and writes that local copy. When your app syncs, the device sends its local changes to the server and receives changes made on other devices. Devices don't sync with each other directly, so every change reaches other devices through the server.
+
+Sometimes two devices change the same row before either device has synced. For example, a user renames a task on a phone while a teammate marks the task done on a laptop. Combining the two changes into one result is called a merge. Once all changes have synced, every copy matches. The server and every device apply the same merge rules:
+
+- **Columns merge independently, and the newest write wins.** In the task example, the task ends up renamed and done. When two devices edit the same column, the write with the newer timestamp wins. The device's clock sets that timestamp when the write happens, not when the device syncs. Without the `relation` keyword, a `List`, `Map`, `Set`, or nested model field counts as one column and is replaced whole.
+- **Deletes hide rows.** A deleted row stays in the table, hidden from queries, [includes](https://docs.serverpod.dev/concepts/data-and-the-database/database/relation-queries.md), and [watches](https://docs.serverpod.dev/concepts/data-and-the-database/database/crud.md#watching-rows).
+- **Merges keep relations valid.** A [foreign key](https://docs.serverpod.dev/concepts/data-and-the-database/database/relations.md) links a child row to its parent row. When a merge combines changes from two devices, the module repairs any foreign key those changes broke. When one device deletes a parent row while another adds a child row to that parent, the relation's [`onDelete`](https://docs.serverpod.dev/concepts/data-and-the-database/database/relations/referential-actions.md) action decides the outcome.
+- **Merges keep unique values unique.** A [unique index](https://docs.serverpod.dev/concepts/data-and-the-database/database/indexing.md#make-fields-unique) keeps indexed values distinct across rows. When two rows set the same value, the row that set it first keeps that value. The other row reads a replacement, such as `Groceries__conflict__<rowId>`, and stays visible so the user can rename the row.
+
+Because of these rules, a value you read can differ from the value a device wrote, as with a renamed unique value or a cleared foreign key. The written value comes back when the cause goes away, for example when the other row changes its value or the parent row is restored. [How merges work](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/how-merges-work.md) covers each case.
+
+## Spaces and sharing
+
+Every synced row belongs to one space. A space is either a user's personal space or a shared space that other users are members of. Three things shape how you share data:
+
+- **Roles cover the whole space.** Sharing data means granting a user membership in a space with a read-only or read-write role. There are no per-row permissions.
+- **Sharing happens on the server.** Your server creates shared spaces and grants membership from your endpoints. Because sharing runs on the server, a device can't start sharing while offline.
+- **Serverpod adds `spaceId` to every synced table.** The `spaceId` field links each row to its space.
+
+To create shared spaces and grant membership, see [Share data with spaces](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/spaces.md).
+
+## Limits
+
+Offline sync has these limits:
+
+- **Sync needs a signed-in user with a UUID id.** Users who sign in with the [authentication module](https://docs.serverpod.dev/concepts/authentication/get-started.md) have UUID ids. The [legacy auth module](https://docs.serverpod.dev/concepts/authentication/legacy/setup.md) gives users integer ids, so projects that still use it can't sync.
+- **Synced tables have stricter modeling rules.** Row ids are UUIDs, relations connect only synced tables, required foreign keys need the [`deferred`](https://docs.serverpod.dev/concepts/data-and-the-database/database/relations/deferrable-constraints.md) keyword, and unique indexes are per space. [Model synced data](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling.md) covers every rule, and `serverpod generate` reports most broken rules.
+- **Schema changes stop outdated apps from syncing.** After most changes to synced tables, such as a new column, every installed app must update before it can sync again. To plan schema changes for installed apps, see [Change a synced schema](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/schema-changes.md).
+- **The module doesn't reconnect.** You can sync once, or keep a continuous sync running until your app cancels the sync. A continuous sync ends when the connection drops. When connectivity returns, start a new continuous sync in your app. [Set up offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/setup.md) shows how.
+- **Changes from devices don't go through your endpoints.** Before applying a change, the module checks that the user is a member of the space with write access. The module also checks that the row belongs to that space. There is no hook to inspect or reject a change before it's applied. Put any validation that needs the server in an endpoint.
+- **Deleted rows and sync metadata stay in the database.** Every written column keeps a timestamp, and a deleted row stays hidden in its table with a record of the delete. For storage and timing overhead, see the [Performance section](https://pub.dev/packages/serverpod_offline_sync#performance) on pub.dev.
+
+## Rules for every write
+
+Three rules keep your code from losing another device's edits, writing rows that never sync, or reading other users' rows:
+
+1. **Update only the columns that changed.** Every column listed in an update gets a new timestamp, even when the column's value didn't change. So a full-row save, which lists every column, can overwrite another device's edit to a column the current user never touched. Pass `columns:` to `updateRow`, use `updateById` with `columnValues:`, or give `upsertRow` an `updateColumns:` list.
+
+   ```dart
+   await Task.db.updateRow(
+     session,
+     task.copyWith(title: title),
+     columns: (t) => [t.title],
+   );
+   ```
+
+2. **Leave `spaceId` to the module, and never write to a synced table with [raw SQL](https://docs.serverpod.dev/concepts/data-and-the-database/database/raw-access.md).** The module sets `spaceId` on every insert and rejects writes that change `spaceId`. A row written with raw SQL has no space and is never synced.
+
+3. **On the server, read and write synced tables inside `transactionForUser`, and pass its transaction to every call.** A [transaction](https://docs.serverpod.dev/concepts/data-and-the-database/database/transactions.md) is a group of database operations that succeed or fail together. Calling `transactionForUser` runs a transaction as the user whose id you pass. Reads and writes that receive the transaction stay inside that user's spaces.
+
+   The module doesn't compare that user id with the signed-in user. Take the id from `session.authenticated` rather than from a value the app sends.
+
+   A write without the transaction throws. A read without the transaction returns every user's rows, even inside `transactionForUser`. [Share data with spaces](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/spaces.md) shows the server pattern.
+
+## Where to go next
+
+Each page covers one part of working with synced data:
+
+| Page                                                                                                                        | Use it to                                                                         |
+| --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [Set up offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/setup.md)             | Add the module, declare synced tables, open the local database, and run the sync. |
+| [Model synced data](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling.md)            | Design tables so concurrent edits merge the way users expect.                     |
+| [Share data with spaces](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/spaces.md)         | Give several users access to the same rows from your endpoints.                   |
+| [Deleted and hidden rows](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/deleted-rows.md)  | Show what users deleted, build a trash, and restore rows.                         |
+| [How merges work](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/how-merges-work.md)       | Predict a merge or explain synced data that looks wrong.                          |
+| [Change a synced schema](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/schema-changes.md) | Change synced tables after the app is in users' hands.                            |
+| [Test offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/testing.md)             | Run offline sync inside `withServerpod` tests.                                    |
+
+## Related
+
+- [Client-side database](https://docs.serverpod.dev/concepts/data-and-the-database/database/client-side-database.md): the local database synced tables live in, with sessions, device migrations, the web files, and `watch`.
+- [Tables](https://docs.serverpod.dev/concepts/data-and-the-database/database/tables.md#choosing-where-a-table-lives): the `database` keyword and its values.
+
+---
+
+# Set up offline sync
+
+https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/setup
+
+To set up offline sync, you add the offline sync packages, mark the tables to sync, open a local database on the device, and start the sync. Your app then reads and writes synced data on the device, and the sync keeps it up to date with the server.
+
+## Before you start
+
+- Offline sync requires a signed-in user whose user id is a UUID, which Serverpod's [authentication module](https://docs.serverpod.dev/concepts/authentication/get-started.md) provides by default.
+
+## Add the packages
+
+Offline sync is a [module](https://docs.serverpod.dev/concepts/server-fundamentals/modules.md) with two packages, one for your server and one for your app. Add the server package to your server project, and the client package to your client project and your Flutter app. Also add `serverpod_database` to your client project, because the generated code for synced tables uses it. Run these commands from your project's root folder:
+
+```bash
+cd my_project_server
+dart pub add serverpod_offline_sync_server
+
+cd ../my_project_client
+dart pub add serverpod_offline_sync_client
+dart pub add serverpod_database
+
+cd ../my_project_flutter
+flutter pub add serverpod_offline_sync_client
+```
+
+The `pub add` command picks the newest version that works with your project's Serverpod version.
+
+## Mark the tables to sync
 
 :::warning
-Offline sync is experimental. The `serverpod_offline_sync` module is still in development and not yet ready for production use.
+An existing table usually needs remodeling before it can sync. Marking it changes its id to a UUID and limits its relations to other synced tables. [Model synced data](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling.md) lists the rules.
 :::
 
-A table with `database: sync` behaves like `database: all` and is additionally kept in sync between the device and the server by the `serverpod_offline_sync` module. Changes made while offline are merged on the next sync. The module tracks every operation and resolves conflicts itself, so your code never intervenes.
+Offline sync only syncs the tables you mark. Mark each one, then regenerate the code and migrate the database:
 
-Enable the experimental feature and register the module in `config/generator.yaml` (or pass `--experimental-features databaseSync` on the command line):
+1. Set `database: sync` on each table model whose data should sync:
 
-```yaml
-modules:
-  serverpod_offline_sync:
-    nickname: offline_sync
+   ```yaml
+   class: Task
+   table: task
+   database: sync
+   fields:
+     title: String
+     done: bool, default=false
+   ```
 
-experimental_features:
-  databaseSync: true
-```
+2. Save the file. With `serverpod start` running, Serverpod regenerates the code. If a model breaks one of the [rules for synced tables](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling.md#rules-for-synced-tables) that code generation checks, the terminal shows the error.
 
-Add `serverpod_offline_sync_server` to the server package and `serverpod_offline_sync_client` to the client package. Then mark the model. Sync tables need a UUID primary key. Serverpod adds a `spaceId` field for you, which links each row to the space that owns it: the user's personal space or a shared space.
+3. In the `serverpod start` terminal, press **M** to create and apply the migration. If you don't use `serverpod start`, follow [Migrations](https://docs.serverpod.dev/concepts/data-and-the-database/database/migrations.md) instead.
 
-```yaml
-class: Person
-table: person
-database: sync
-fields:
-  id: UuidValue?, defaultPersist=random_v7
-  name: String
-```
+The generated `Task` class differs from a normal table's class in two ways:
 
-Code generation wires the sync engine into the generated `Serverpod` class, so the server needs no further changes. On the device, open the database with `createSyncSession` instead of `createSession`, then sync once or keep syncing:
+- **UUID ids instead of numbers:** Devices create rows while offline, so each row needs an id that no other device will make.
+- **An extra `spaceId` field:** It records who the row is shared with. Offline sync sets it, so don't set it yourself.
+
+:::note
+Your server needs no code of its own to sync. If your server code reads or writes synced tables, follow [Read and write on the server](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/spaces.md#read-and-write-on-the-server).
+:::
+
+## Open the local database
+
+In your Flutter app, after the user signs in, open the local database with `createSyncSession`, not `createSession`. Pass the user's id as `persistentUserId`:
 
 ```dart
-final session = await client.createSyncSession(
-  path,
-  isDebugMode: kDebugMode,
-  persistentUserId: persistentUserId,
-);
+import 'package:flutter/foundation.dart';
+import 'package:serverpod_offline_sync_client/serverpod_offline_sync_client.dart';
 
-await client.offlineSync.syncOnce(session);
-// Or keep the device and the server in sync while the app runs:
-final syncSession = client.offlineSync.syncContinuously(session);
+final userId = client.auth.authInfo!.authUserId;
+final session = await client.createSyncSession(
+  await resolveDatabasePath('tasks_$userId.db'),
+  isDebugMode: kDebugMode,
+  persistentUserId: userId,
+);
 ```
 
-The `createSyncSession` method returns an `OfflineSyncDatabaseSession` and takes the same `runMigrations` and `isDebugMode` parameters as `createSession`. The user must be signed in before syncing, or the sync calls fail as unauthorized. For personal and shared spaces, `persistentUserId`, and the rest of the API, see the [`serverpod_offline_sync` README](https://pub.dev/packages/serverpod_offline_sync).
+The `resolveDatabasePath` helper comes from [Create a session](https://docs.serverpod.dev/concepts/data-and-the-database/database/client-side-database.md#create-a-session).
+
+The session works like any [client-side database](https://docs.serverpod.dev/concepts/data-and-the-database/database/client-side-database.md) session, including device migrations and the extra files web apps need. These points are specific to offline sync:
+
+- **Writes go to the user's [personal space](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/spaces.md#personal-and-shared-spaces) by default.** Reads include every space the user belongs to. To write to a shared space, see [Share data with spaces](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/spaces.md).
+- **One file per user keeps accounts apart.** A file named after the user, like `tasks_$userId.db`, gives each account on the device its own data.
+- **The database opens offline.** Only syncing needs the server.
+- **The session type is `OfflineSyncDatabaseSession`.** Use that type, not `ClientDatabaseSession`, for fields and parameters that hold the session.
+- **A watch updates when a sync brings in changes.** To keep a widget up to date, [watch](https://docs.serverpod.dev/concepts/data-and-the-database/database/crud.md#watching-rows) a query.
+
+## Start the sync
+
+Call `syncOnce` to sync once, for example on pull-to-refresh, or `syncContinuously` to keep syncing while the app runs:
+
+```dart
+// Sync once. Throws if the sync fails.
+await client.offlineSync.syncOnce(session);
+
+// Or keep syncing until you cancel.
+final subscription = client.offlineSync.syncContinuously(session);
+```
+
+A continuous sync sends and receives changes as they happen, until you cancel it or the connection drops.
+
+## See sync working
+
+Make a change on one device and watch it reach another:
+
+1. Sign in as the same user on two devices, such as two simulators.
+2. Start the sync on both devices.
+3. Add a task on one device. It appears on the other device after both have synced.
+
+## Restart after the connection drops
+
+A continuous sync stops when the connection drops, and it doesn't restart by itself. To find out when it stops, await `subscription.done`. The `await` throws if the sync failed. Start a new sync when the device is back online, or after a short pause:
+
+```dart
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:serverpod_offline_sync_client/serverpod_offline_sync_client.dart';
+
+final updateRequired = ValueNotifier(false);
+Object? _syncRun;
+OfflineSyncSubscription? _subscription;
+Completer<void>? _backOnline;
+
+void _onConnectivityChanged(bool connected) {
+  final backOnline = _backOnline;
+  if (connected && backOnline != null && !backOnline.isCompleted) {
+    backOnline.complete();
+  }
+}
+
+Future<void> keepSyncing() async {
+  final run = Object();
+  _syncRun = run;
+  client.connectivityMonitor?.addListener(_onConnectivityChanged);
+  while (_syncRun == run) {
+    final backOnline = _backOnline = Completer<void>();
+    _subscription = client.offlineSync.syncContinuously(session);
+    try {
+      await _subscription!.done;
+    } on OfflineSyncTablesHashMismatchException {
+      // The app and the server have different synced schemas, so retrying
+      // won't help. Show an "Update required to sync" message.
+      updateRequired.value = true;
+      return;
+    } catch (_) {
+      // The connection dropped or the sync failed.
+    }
+    if (_syncRun != run) return;
+    // Try again when the device is back online, or after 5 seconds.
+    await Future.any([
+      backOnline.future,
+      Future<void>.delayed(const Duration(seconds: 5)),
+    ]);
+  }
+}
+
+Future<void> stopSync() async {
+  _syncRun = null;
+  client.connectivityMonitor?.removeListener(_onConnectivityChanged);
+  await _subscription?.cancel();
+}
+```
+
+Call `keepSyncing` after the user signs in. It listens to the `FlutterConnectivityMonitor` that a new Serverpod Flutter app attaches to the client. A new sync starts as soon as the device is back online, or after 5 seconds if the server is still unreachable. Each call owns its run, so a quick sign-out and sign-in never leaves two syncs running. Show an update prompt while `updateRequired` is true.
+
+## Close the database
+
+When the user signs out, stop the sync before you close the session:
+
+```dart
+await stopSync();
+await session.close();
+```
+
+## Troubleshooting
+
+- **Sync fails with `ServerpodClientUnauthorized`.** The user isn't signed in, and sync only works for a signed-in user. Start the sync after the user signs in.
+- **Sync fails with `OfflineSyncTablesHashMismatchException`.** The app and the server have different versions of the synced tables, because one of them is out of date. Update the one that's behind. See [Change a synced schema](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/schema-changes.md).
+- **Sync throws `This database is not an OfflineSyncDatabase`.** The session came from `createSession`, which opens a local database without sync. Open the database with `createSyncSession` instead.
+- **A server write throws `No user clock found for transaction or persistent user ID`.** Your server code wrote to a synced table outside `transactionForUser`. Run the write inside `transactionForUser`, as [Read and write on the server](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/spaces.md#read-and-write-on-the-server) shows.
+- **Sync fails with `OfflineSyncIntegrityViolationException`.** The server or the device rejected a change it couldn't merge, such as a row whose id another space already uses. It recorded the reason in its `offline_sync_integrity_violations` table. When the server rejects the change, the device sees `ConnectionClosedException` instead, and its sync keeps failing. Check that table on the server and on the device for the row (`domainTableName`, `uuidRowId`) and the reason (`type`), then fix that row.
+
+## Related
+
+- [Offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync.md): how merges behave and the rules every write follows.
+- [Model synced data](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling.md): the rules for synced tables, and patterns that keep edits from being lost, mixed, or duplicated.
+- [Share data with spaces](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/spaces.md): shared spaces, and how server code reads and writes synced tables.
+- [Test offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/testing.md): offline sync in `withServerpod` tests.
+
+---
+
+# Model synced data
+
+https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling
+
+A synced table gets edits from many devices, so the way you model it decides what users see after a merge. Synced tables have rules, and `serverpod generate` checks most of them. A few patterns, covered in the sections below, also keep edits from being lost, mixed, or duplicated.
+
+## Rules for synced tables
+
+Serverpod adds a `spaceId` field to every synced table. The field records which [space](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/spaces.md) owns the row.
+
+The `serverpod generate` command reports any synced table model that breaks these rules:
+
+| Rule                                                 | What to do                                                                                                                                                                                                                         |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The id is a UUID                                     | Leave `id` out and Serverpod adds one, or declare `id: UuidValue?, defaultPersist=random_v7`. The id is generated wherever the row is created, so a row created offline has its id right away.                                     |
+| Relations connect only synced tables                 | To point at a row in a table that doesn't sync, store its id in a plain field without `relation`. Give the field the same type as that table's id.                                                                                 |
+| Required relations are deferred                      | Add [`deferred`](https://docs.serverpod.dev/concepts/data-and-the-database/database/relations/deferrable-constraints.md) to every relation with a non-nullable foreign key, because a merge can add a child row before its parent. |
+| Unique indexes are per space                         | List `spaceId` in the index's fields, as in `fields: spaceId, name`. An index made only of nullable foreign keys to synced tables can leave it out, such as the index of a one-to-one relation.                                    |
+| Unique indexes have a field offline sync can replace | Include a `String`, a nullable field, or a `UuidValue` without a relation. When two rows conflict, offline sync gives the losing row a replacement value in that field.                                                            |
+| One-to-one relations are optional                    | Make the foreign key nullable.                                                                                                                                                                                                     |
+| Every field reaches every member's device            | Keep secrets and server-only data in tables that don't sync, because synced fields can't use `scope=serverOnly`.                                                                                                                   |
+
+Two more rules apply, but `serverpod generate` doesn't check them:
+
+- **Unique indexes can't include JSON fields.** That covers `List`, `Map`, `Set`, and nested model fields. The server and the app throw a `StateError` when they first use the database.
+- **Relations can't reach another space.** A parent in another space counts as missing, so the child is handled as [Relations after a merge](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/how-merges-work.md#relations-after-a-merge) describes. To link to a row in another space, store its id in a plain `UuidValue` field without `relation`. Look it up with a second query, which can come back empty.
+
+## Design for concurrent edits
+
+Each column merges on its own, and the newest write wins. When two devices change the same column, only the newer change survives. The following patterns stop a merge from losing a change, or from mixing two changes into a wrong value:
+
+| To store                                                                 | Use                                                                                                                     | Why                                                                                     |
+| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| A list that several devices add to, such as a recipe's ingredients       | Child rows with a relation, not a `List` field                                                                          | A `List` field is one value, so one device's additions are lost.                        |
+| An order that users rearrange                                            | A `double` position on each row, sorted by position and then by id. Give a moved row a value between its new neighbors. | With `int` positions, a move rewrites many rows, so a move from one device can be lost. |
+| A count, such as likes                                                   | One row per contributor, counted when you read                                                                          | When two devices add 1 at the same time, one addition is lost.                          |
+| One choice among many, such as a default address                         | One nullable reference on the row that owns the choice, such as `defaultAddressId` on a customer                        | A flag on each row can mix two devices' picks into two defaults.                        |
+| Values that only make sense together, such as an amount and its currency | One nested model field                                                                                                  | Separate columns can mix the amount from one device with the currency from another.     |
+
+## Avoid duplicate rows
+
+Two devices can create the same thing while offline. Each copy gets its own random id, so the merge keeps both as separate rows. The following patterns turn the copies into one row, or let a person resolve them:
+
+| To store                                                                 | Use                                                                                      | Why                                                                                                                 |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Something two devices might create at once, such as a tag named `urgent` | An id derived from the data, as in [Derive ids from the data](#derive-ids-from-the-data) | Both devices create the same id, so the merge keeps one row.                                                        |
+| A name that must not repeat, such as a list's title                      | A unique index                                                                           | The row that set the name first keeps it. The other row reads `<name>__conflict__<rowId>` until someone renames it. |
+
+### Derive ids from the data
+
+Derive the id from the data that makes the row unique, such as a tag's name or the two rows a link connects:
+
+```dart
+UuidValue tagId(UuidValue spaceUuid, String name) =>
+    const Uuid().v5obj(spaceUuid.uuid, 'tag:${name.trim().toLowerCase()}');
+```
+
+Three rules keep derived ids working:
+
+- **Derive ids only from data that identifies one thing.** Rows with the same id merge into one row, so two different tasks that share a title, such as "Buy milk", would become one.
+- **Build the id from the space's UUID.** An id can belong to only one space. If two spaces derive the same id, the second row is rejected, and the device that synced it can't sync until the row is fixed. [Troubleshooting](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/setup.md#troubleshooting) shows how to find the row.
+- **Insert with [`ignoreConflicts: true`](https://docs.serverpod.dev/concepts/data-and-the-database/database/crud.md#ignoring-conflicts) to skip rows that already exist.** Another device may have created the row already. The insert also [restores the row](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/deleted-rows.md#restore-a-row) if a user deleted it.
+
+## Choose `onDelete` for each relation
+
+Sometimes one device deletes a parent row while another device adds a child row to it. The merge gives the same result as deleting the parent in a database that already has the new child, so the relation's [`onDelete`](https://docs.serverpod.dev/concepts/data-and-the-database/database/relations/referential-actions.md) action decides it:
+
+| Relationship                                                                              | `onDelete`                             | Result after the merge                                                                                                                        |
+| ----------------------------------------------------------------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| A child owned by its parent, such as a task in a project                                  | `Cascade`                              | The child is hidden with the parent, and comes back if the parent is restored.                                                                |
+| A child that must keep its parent, such as a line on an invoice                           | `Restrict`, `NoAction`, or none        | The delete is undone, and the parent reappears with the child. If the children that blocked it are deleted later, the parent is hidden again. |
+| An optional link, such as an assignee                                                     | `SetNull`, with a nullable foreign key | The child stays, and its foreign key reads `null`. The foreign key points to the parent again if the parent is restored.                      |
+| A child that falls back to a default parent, such as a note that moves to an Inbox folder | `SetDefault`                           | The child's foreign key reads its default value while the row it points to is visible in the same space. Otherwise the delete is undone.      |
+
+Deletes on a single device follow normal database rules, as [Delete rows](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/deleted-rows.md#delete-rows) describes.
+
+## Values your code can't write
+
+Offline sync uses these values for rows that lose a unique value to another row, or give one up:
+
+- Text in a unique column that ends in `__conflict__`, `__hidden__`, or `__park__` followed by a UUID
+- A version 8 UUID in a non-nullable unique `UuidValue` field without a relation
+
+If your code writes one of these values, for example by copying a title like `Groceries__conflict__<rowId>` to a new row, the write throws `OfflineSyncReservedValueException`. You can still save a row that holds one of these values, as long as you don't change that value.
+
+## Related
+
+- [Offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync.md): how merges behave and the rules every write follows.
+- [How merges work](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/how-merges-work.md): what a merge does with each kind of change.
+- [Share data with spaces](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/spaces.md): putting data for different groups of users in separate spaces.
+- [Relations](https://docs.serverpod.dev/concepts/data-and-the-database/database/relations.md) and [Indexing](https://docs.serverpod.dev/concepts/data-and-the-database/database/indexing.md#make-fields-unique): relations and unique indexes in general.
+
+---
+
+# Share data with spaces
+
+https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/spaces
+
+Every synced row belongs to one space. A space's members are the users who sync its rows. To share data, your server creates a shared space and gives users a role in it. Their devices then write rows into that space.
+
+## Personal and shared spaces
+
+Each user has a personal space, with the user's id as its UUID. It needs no setup, and only that user syncs it.
+
+A shared space has members, and each member has the role `readOnly` or `readWrite`. Offline sync has only these two roles, so keep invitations and app roles, such as owner, in your own tables. A role covers every row in the space. There are no per-row permissions, so put data for different groups of users in different spaces.
+
+## Create a shared space and add members
+
+You create shared spaces and manage their members in your own server endpoints. A device can't create a space, so it can't start sharing while it's offline. Create the space together with the row it's for, such as a project, and store the space's UUID on that row:
+
+```dart
+// requires `import 'package:serverpod_auth_idp_server/core.dart';`
+class ProjectEndpoint extends Endpoint {
+  @override
+  bool get requireLogin => true;
+
+  Future<UuidValue> createProject(Session session, String name) async {
+    final userId = session.authenticated!.authUserId;
+    final spaceUuid = await session.offlineSync.spaces.createFor(userId);
+    await session.db.transactionForUser(
+      userId,
+      (transaction) => Project.db.insertRow(
+        session,
+        Project(name: name, spaceUuid: spaceUuid),
+        transaction: transaction,
+      ),
+      spaceId: spaceUuid,
+    );
+    return spaceUuid;
+  }
+}
+```
+
+The `createFor` method creates the space, makes the user a `readWrite` member, and commits right away. The insert then runs in `transactionForUser` with the new space's UUID, so the project row belongs to that space. If the insert fails, the empty space stays, and calling the endpoint again creates a second one. [Read and write on the server](#read-and-write-on-the-server) covers the rules for server code.
+
+Add and list members with `grant` and `members`. The `grant` method also changes an existing member's role:
+
+```dart
+final spaces = session.offlineSync.spaces;
+await spaces.grant(
+  space: spaceUuid,
+  user: memberId,
+  role: OfflineSyncSpaceRole.readWrite,
+);
+final members = await spaces.members(spaceUuid);
+```
+
+Each method also takes an optional `transaction`, so you can save a membership change and your own rows together.
+
+Membership changes come with two rules:
+
+- **Check permissions before you change members.** Offline sync doesn't check who may change a space's members. Without your check, any signed-in user who can call the endpoint can give themselves access to any space.
+- **Let a device sync before it writes to a new space.** Devices learn of membership changes when they sync. Until then, a write to the new space throws `OfflineSyncSpaceMembershipException`.
+
+## Remove a member
+
+From your endpoint, remove a member with `revoke`:
+
+```dart
+await session.offlineSync.spaces.revoke(space: spaceUuid, user: memberId);
+```
+
+After you revoke a member:
+
+- Their device stops showing the space's rows on its next sync.
+- The rows stay in that device's local database, so the member keeps a copy of the space's data.
+- Their unsynced changes to the space stay on the device and upload only if the member gets write access again.
+
+## Read and write on the server
+
+On the server, run every read and write of synced tables in `session.db.transactionForUser`:
+
+```dart
+final userId = session.authenticated!.authUserId;
+final tasks = await session.db.transactionForUser(
+  userId,
+  (transaction) => Task.db.find(
+    session,
+    where: (t) => t.projectId.equals(projectId),
+    transaction: transaction,
+  ),
+);
+```
+
+Inside the transaction, reads return only rows from the user's spaces, and writes are checked against the user's role. Two rules keep it that way:
+
+- **Pass the transaction to every call.** A read without it returns every user's rows, and a write without it throws.
+- **Take the user id from `session.authenticated`.** Offline sync doesn't check that the id is the signed-in user's, so an id the app sends could let one user act as another.
+
+## Read and write on the device
+
+On the device, writes go to the user's personal space by default. To write to a shared space, run the write in `transactionForUser` with the space's UUID:
+
+```dart
+final userId = client.auth.authInfo!.authUserId;
+await session.db.transactionForUser(
+  userId,
+  (transaction) => Task.db.insertRow(
+    session,
+    task,
+    transaction: transaction,
+  ),
+  spaceId: project.spaceUuid,
+);
+```
+
+If the user can't write to the space, the write throws and nothing is written:
+
+- A `readOnly` member gets `OfflineSyncSpaceRoleException`.
+- A user who isn't a member gets `OfflineSyncSpaceMembershipException`.
+
+To write to several spaces in one transaction, use `transactionForSpaces`, as [Move data into a shared space](#move-data-into-a-shared-space) shows.
+
+Unlike on the server, reads need no transaction. They return rows from every space the user belongs to. To read one space only, add `t.spaceEquals(spaceUuid)` to the `where` clause.
+
+The `spaceId` field reads as `null` in your app, so it can't tell you a row's space. Instead, store the space's UUID on the row the space is for, like `spaceUuid` on `Project`.
+
+## Move data into a shared space
+
+A row can't change its space. To share data that's in the personal space, insert copies with new ids in the shared space and delete the originals. Do both in one transaction with `transactionForSpaces`, so the device makes both changes or neither:
+
+```dart
+await session.db.transactionForSpaces(userId, {userId, spaceUuid}, (spaces) async {
+  await spaces.runForSpace(spaceUuid, (transaction) async {
+    // Insert the copies.
+  });
+  await spaces.runForSpace(userId, (transaction) async {
+    // Delete the originals.
+  });
+});
+```
+
+Two rules apply to the move:
+
+- **Copy related rows together.** [Relations can't reach another space](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling.md#rules-for-synced-tables), so point each copy's foreign keys at the other copies.
+- **Await each `runForSpace` call before you start the next.** Overlapping calls throw a `StateError`.
+
+## Check membership on the device
+
+Each device keeps a read-only copy of the user's own memberships, so your app can check a role, for example to hide edit buttons for `readOnly` members:
+
+```dart
+final role = await OfflineSyncSpaceMembership.roleOf(
+  session,
+  userUuid: userId,
+  spaceUuid: spaceUuid,
+);
+```
+
+The `roleOf` method returns `null` if the user isn't a member, or if the device hasn't synced the membership yet. To list a space's members, call `members` from an endpoint.
+
+## Related
+
+- [Offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync.md): how sync works and the rules every write follows.
+- [Model synced data](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling.md): what to keep in one space, and links between spaces.
+- [Test offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/testing.md): testing server code that uses synced tables.
+
+---
+
+# Deleted and hidden rows
+
+https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/deleted-rows
+
+A delete hides a synced row instead of removing it, so the delete can sync to other devices and be undone. You can read hidden rows, list what users deleted, and restore rows.
+
+## What hides a row
+
+A row is hidden for one of three reasons. Offline sync stores the reason as a `CrdtDataRowVisibility` value:
+
+| Reason                                                                          | Visibility          |
+| ------------------------------------------------------------------------------- | ------------------- |
+| A user deleted it, on any device.                                               | `userDelete`        |
+| A user deleted its parent, and `Cascade` deleted it too.                        | `userCascadeDelete` |
+| A merge hid it, because its parent was deleted on another device or is missing. | `foreignKeyCascade` |
+
+## Delete rows
+
+Delete a synced row with the usual [delete methods](https://docs.serverpod.dev/concepts/data-and-the-database/database/crud.md#delete), such as `deleteRow`. When the row is a parent, the relation's `onDelete` action applies, as in any database:
+
+| `onDelete`                      | When the parent has visible children                                             |
+| ------------------------------- | -------------------------------------------------------------------------------- |
+| `Restrict`, `NoAction`, or none | The delete throws.                                                               |
+| `Cascade`                       | The children are hidden too.                                                     |
+| `SetNull` or `SetDefault`       | Each child's foreign key is set to `null` or its default, as an edit that syncs. |
+
+Hidden children never block a delete. When another device adds a child at the same time, [Choose `onDelete` for each relation](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling.md#choose-ondelete-for-each-relation) shows what happens.
+
+:::warning
+Hidden rows are never removed, so deleted data stays on the server and on every device that synced it. Keep data you may have to erase permanently, such as personal details, in a table that doesn't sync.
+:::
+
+## Read hidden rows
+
+Hidden rows stay out of queries, includes, and watches. To include them, add `t.includeHiddenRows` to a `where` clause:
+
+```dart
+final tasks = await Task.db.find(
+  session,
+  where: (t) => t.projectId.equals(projectId) & t.includeHiddenRows,
+);
+```
+
+The result mixes visible and hidden rows. To limit it to one space, add `t.spaceEquals(spaceUuid)`. You can also use `t.includeHiddenRows` in the `where` clause of an `includeList`.
+
+The `findById` method never returns a hidden row, so read one by id with `findFirstRow`:
+
+```dart
+final task = await Task.db.findFirstRow(
+  session,
+  where: (t) => t.id.equals(taskId) & t.includeHiddenRows,
+);
+```
+
+## Build a trash
+
+To list only what users deleted, without the rows a merge hid, run these steps in your app:
+
+1. Read the ids of the rows users deleted. The `CrdtDataRow` table records each row's visibility:
+
+   ```dart
+   final deleted = await CrdtDataRow.db.find(
+     session,
+     where: (t) =>
+         t.tbl.name.equals(Task.t.tableName) &
+         t.space.uuidSpaceId.equals(spaceUuid) &
+         t.visibility.equals(CrdtDataRowVisibility.userDelete),
+   );
+   ```
+
+   That table isn't limited to the user's spaces, so keep the space filter.
+
+2. Load those rows, including the hidden ones:
+
+   ```dart
+   final trash = await Task.db.find(
+     session,
+     where: (t) =>
+         t.id.inSet(deleted.map((row) => row.uuidRowId).toSet()) &
+         t.includeHiddenRows,
+   );
+   ```
+
+Don't run these steps in an endpoint, where they could return other users' deleted rows.
+
+## Restore a row
+
+To restore a deleted row, insert it again with the same id, on a device that has the deleted row. The restore syncs to every device:
+
+```dart
+await Task.db.insertRow(session, deletedTask);
+```
+
+For a row in a shared space, run the insert in `transactionForUser` with the space's UUID, as for any [write to a shared space](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/spaces.md#read-and-write-on-the-device).
+
+A hidden row gives up its unique values, so another row can use them. Text in its unique fields reads with a suffix, such as `Groceries__hidden__<rowId>`.
+
+Insert the row with that value unchanged. Offline sync recognizes it and restores the row's [right to `Groceries`](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/how-merges-work.md#unique-values-after-a-merge). If you change it back to `Groceries` yourself, the restore throws `DatabaseUniqueViolationException` when another row holds that value.
+
+A restore follows these rules:
+
+- **A restore writes the whole row again.** Like any [full-row save](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/how-merges-work.md#which-edit-wins), it gives every column a new timestamp. Edits with an older timestamp lose to it, and edits with a newer one still win, even if this device hasn't received them yet.
+- **Children deleted with the parent stay deleted.** Rows a merge hid come back with their parent. To bring back rows that a `Cascade` delete hid, insert them again too.
+- **Some writes restore rows without meaning to.** An `insert` with `ignoreConflicts: true`, an `upsert`, or an `upsertRow` brings back a row the device holds as deleted.
+- **A device that never had the row can't restore it.** Its insert counts as new and loses to the delete.
+
+## Related
+
+- [How merges work](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/how-merges-work.md): why a merge hides a row or undoes a delete.
+- [Model synced data](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling.md): choosing `onDelete` for each relation.
+
+---
+
+# How merges work
+
+https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/how-merges-work
+
+The server and every device merge changes with the same rules, so every copy ends up with the same data. These rules tell you which edit wins, and why a value or a row may look wrong.
+
+## Which edit wins
+
+Each column merges on its own. When two devices edit the same column, the edit with the newer timestamp wins. These details decide which edit is newer, and what counts as an edit:
+
+- **Time comes from the device that made the edit.** An edit made offline keeps the time it was made, so an older edit that syncs later still loses to a newer one.
+- **A full-row save edits every column.** Each column gets a new timestamp, even if its value didn't change. That's why your code should [update only the columns that changed](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync.md#rules-for-every-write).
+- **A list, map, set, or nested model is one value.** The newer edit replaces the whole value. To keep additions from several devices, use child rows, as [Model synced data](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling.md) shows.
+- **Device clocks must be close.** A sync fails with `ClockDriftException` if it brings in a change dated more than a minute in the future. A write fails the same way if the device's clock is more than a minute behind the newest change it has seen. Fix the device's clock to write and sync again.
+
+## Deletes and restores
+
+A delete hides a row, and an insert with the same id restores it. When one device deletes a row and another edits or restores it, these rules apply:
+
+- **An edit never restores a deleted row.** The edit is kept in the hidden row and shows if the row is restored.
+- **A restore beats the delete it undid.** This holds even when the delete syncs later. Devices can delete and restore the same row several times. Then the copy that went through the most deletes and restores decides whether the row is visible.
+- **An insert from a device that never had the row doesn't restore it.** It counts as new and loses to the delete.
+
+## Relations after a merge
+
+On a single device, a write that breaks a relation throws, as in any database. A reference to a parent in another space is the exception. It doesn't throw, and the child is treated as if its parent were missing. A merge never leaves a child row pointing at a missing parent, because of these rules:
+
+- **The relation's `onDelete` action decides what happens to a new child.** That's a child another device adds while one device deletes the parent. See [Choose `onDelete` for each relation](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling.md#choose-ondelete-for-each-relation).
+- **A row whose parent is missing is hidden, unless its relation uses `SetNull` or `SetDefault`.** This happens when the parent belongs to another space, or is deleted or missing on this device.
+- **A chain of deletes applies whole or not at all.** If a `Cascade` delete reaches a row that can't be deleted, such as a row with a `Restrict` child, every row in the chain stays visible.
+
+## Unique values after a merge
+
+When two rows in a space set the same unique value, the row that set it first keeps it. The other row stays visible with a replacement value:
+
+| Column                                      | Replacement                  |
+| ------------------------------------------- | ---------------------------- |
+| Nullable, of any type                       | `null`                       |
+| Non-nullable `String`                       | `<value>__conflict__<rowId>` |
+| Non-nullable `UuidValue` without a relation | A generated version 8 UUID   |
+
+Offline sync never merges the two rows into one. If the row that holds the value is deleted or changes the value, the row that set it next gets the value back. A row that writes a new value is treated as setting it at that moment.
+
+To let users resolve a conflict, check for the suffix and ask for a new value:
+
+```dart
+final hasConflict = RegExp(r'__conflict__[0-9a-fA-F-]{36}$').hasMatch(list.name);
+```
+
+## When a value differs from what was written
+
+A merge can show a value other than the one a device wrote. The written value is kept, and it comes back when the cause goes away:
+
+| You see                                        | Because                                                                                   | It changes back when                     |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------- | ---------------------------------------- |
+| A foreign key that reads `null` or its default | The parent was deleted on another device, and the relation uses `SetNull` or `SetDefault` | The parent is restored                   |
+| A `__conflict__` value or another replacement  | Another row set the value first                                                           | That row is deleted or changes its value |
+| A missing row                                  | Its parent is missing or hidden                                                           | The parent comes back                    |
+
+## Related
+
+- [Model synced data](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling.md): patterns that keep edits from being lost, mixed, or duplicated.
+- [Deleted and hidden rows](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/deleted-rows.md): reading, listing, and restoring hidden rows.
+
+---
+
+# Change a synced schema
+
+https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/schema-changes
+
+Every sync checks that the app and the server have the same synced schema, meaning the same synced tables, columns, relations, and unique indexes. After you change the synced schema, installed apps stop syncing until they update. Plan each change as a release of both the server and the app.
+
+## Which changes stop sync
+
+Here are common model changes and whether each one stops sync:
+
+| Change                                                                          | Stops sync? |
+| ------------------------------------------------------------------------------- | ----------- |
+| Adding, removing, or renaming a synced table                                    | Yes         |
+| Adding, removing, or renaming a column                                          | Yes         |
+| Changing a column's type or whether it's nullable                               | Yes         |
+| Changing a relation, including its `onDelete` action                            | Yes         |
+| Changing the default parent of an `onDelete=SetDefault` relation                | Yes         |
+| Adding, removing, or changing a unique index                                    | Yes         |
+| Adding, removing, or changing a non-unique index                                | No          |
+| Renaming an index                                                               | No          |
+| Changing the order of fields                                                    | No          |
+| Changing a table that doesn't sync, with `database: server`, `client`, or `all` | No          |
+
+## What happens to outdated apps
+
+An outdated app's sync fails with `OfflineSyncTablesHashMismatchException`, and retrying doesn't help until the app updates. Unsynced changes stay on the device and sync after the update, unless it removes their table or column.
+
+## Roll out a change
+
+Before your first schema change, ship an app that catches `OfflineSyncTablesHashMismatchException` and asks the user to update. That way, installed apps can ask for the update when it's needed. The sync loop in [Restart after the connection drops](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/setup.md#restart-after-the-connection-drops) shows where to catch the exception.
+
+Release a schema change in this order:
+
+1. Change the models and create the migration.
+2. Deploy the server and publish the app update at the same time.
+
+## Rename a table or column, or change a column's type
+
+Offline sync sees a rename as removing one column or table and adding another. If a release does both and the removed one holds synced data, offline sync can't load the new schema. It throws `OfflineSyncSchemaReconciliationException`, which names the table and column. On a device, the error comes when the app opens the database. On the server, it comes when the server first uses the database. A change to a column's type can fail the same way.
+
+To rename without the error, also rename offline sync's record of the column or table in the same migration:
+
+1. Rename the field or table in your model, and create the migration.
+2. In both the server and the client migration, update the column's row in `crdt_schema_columns`, or the table's row in `crdt_schema_tables`, to the new name.
+
+This keeps the sync history. It also works for apps that skip releases, because each app runs the migration when it updates. If you miss step 2, the exception's message says what to update.
+
+For a type change, the message says which values to convert in the same migration.
+
+## Related
+
+- [Offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync.md): the module's limits.
+- [Migrations](https://docs.serverpod.dev/concepts/data-and-the-database/database/migrations.md): creating the migration for any table change.
+- [Set up offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/setup.md): the sync loop that stops on a schema mismatch.
+
+---
+
+# Test offline sync
+
+https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/testing
+
+The [`withServerpod`](https://docs.serverpod.dev/concepts/testing/get-started.md) test helper starts a test server without offline sync, which your real server gets from its generated code. Turn offline sync on in each test group that uses synced tables.
+
+## Turn on offline sync in a test group
+
+Turn off rollbacks, pass the offline sync [database interceptor](https://docs.serverpod.dev/concepts/data-and-the-database/database/database-interceptors.md) to `withServerpod`, and initialize offline sync on the test server:
+
+```dart
+import 'package:my_project_server/src/generated/protocol.dart';
+import 'package:serverpod/serverpod.dart';
+import 'package:serverpod_offline_sync_server/serverpod_offline_sync_server.dart';
+import 'package:test/test.dart';
+
+import 'test_tools/serverpod_test_tools.dart';
+
+void main() {
+  withServerpod(
+    'Given synced tasks',
+    rollbackDatabase: RollbackDatabase.disabled,
+    databaseInterceptor: offlineSyncDatabaseInterceptor,
+    (sessionBuilder, endpoints) {
+      setUpAll(() {
+        sessionBuilder
+            .build()
+            .serverpod
+            .initializeOfflineSync(syncTables: syncTables);
+      });
+
+      test('when a user adds a task, then they can read it', () async {
+        final session = sessionBuilder.build();
+        final userId = const Uuid().v7obj();
+        final tasks = await session.db.transactionForUser(
+          userId,
+          (transaction) async {
+            await Task.db.insertRow(
+              session,
+              Task(title: 'Buy milk'),
+              transaction: transaction,
+            );
+            return Task.db.find(session, transaction: transaction);
+          },
+        );
+        expect(tasks.map((task) => task.title), ['Buy milk']);
+      });
+    },
+  );
+}
+```
+
+Two details make this setup work:
+
+- **Initialize before you create sessions.** The interceptor only adds offline sync to sessions created after `initializeOfflineSync` runs.
+- **Turn off rollbacks, and give each test its own user.** The test's [rollback](https://docs.serverpod.dev/concepts/testing/configuration.md#rollbackdatabase) doesn't undo writes inside `transactionForUser`. On SQLite, those writes also hang until the test times out. Reads inside `transactionForUser` return only rows from that user's spaces.
+
+:::note
+If your server also has its own database interceptor, call it inside offline sync's interceptor, as the generated server does:
+
+```dart
+databaseInterceptor: (session, inner) =>
+    offlineSyncDatabaseInterceptor(session, yourInterceptor(session, inner)),
+```
+
+:::
+
+## Test endpoints that use synced tables
+
+In a group set up this way, call endpoints that use synced tables through the generated test tools, as you would any endpoint. The endpoint takes the user id from `session.authenticated`, so give the call a [signed-in user](https://docs.serverpod.dev/concepts/testing/writing-tests.md#simulate-authentication):
+
+```dart
+final userId = const Uuid().v7obj();
+final tasks = await endpoints.task.myTasks(
+  sessionBuilder.copyWith(
+    authentication: AuthenticationOverride.authenticationInfo(
+      userId.uuid,
+      {},
+    ),
+  ),
+);
+```
+
+## Test the device side
+
+Code that runs on the device needs no server to test. Open a sync session on a temporary file with the generated client, then test your local reads and writes:
+
+```dart
+final userId = const Uuid().v7obj();
+final session = await Client('http://localhost:8080/').createSyncSession(
+  p.join(Directory.systemTemp.path, 'test_$userId.db'),
+  persistentUserId: userId,
+);
+```
+
+Close the session in `tearDown`, and delete the file along with its `-wal` and `-shm` files.
+
+## Related
+
+- [Testing configuration](https://docs.serverpod.dev/concepts/testing/configuration.md): every `withServerpod` option, including rollbacks.
+- [Share data with spaces](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/spaces.md): the server code these tests cover.
 
 ---
 
@@ -10939,6 +11847,10 @@ var pod = Serverpod(
 ```
 
 Returning `inner` leaves the framework database in place, so this example only observes session creation. Repeated reads of `session.db` return the same instance for the lifetime of the session.
+
+:::note
+If you use [offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync.md), the generated `Serverpod` class runs your interceptor inside offline sync's own, so both apply. Tests that use `withServerpod` skip that class, so pass both yourself, as [Test offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/testing.md) shows.
+:::
 
 ## Return a custom database layer
 
@@ -26208,7 +27120,17 @@ curl http://localhost:8080/readyz
 
 The probes follow the [draft standard for health check responses](https://datatracker.ietf.org/doc/html/draft-inadarei-api-health-check-06).
 
-Requests without valid authentication get the status code and an empty body, so nothing about your dependencies is exposed publicly. An authenticated request gets the same status code plus a body. Any credential your server's authentication handler accepts unlocks the body, with no particular scope required.
+Requests without a valid secret get the status code and an empty body, so nothing about your dependencies is exposed publicly. A request that sends a valid secret gets the same status code plus a body. Your users' credentials do not unlock it.
+
+The secret is either the `serviceSecret` or one of the `healthCheckSecrets` from your [passwords](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md#built-in-secrets). Send it as a bearer token in the form `<name>:<secret>`, where the name is any label for the caller:
+
+```bash
+curl -H "Authorization: Bearer monitoring:$HEALTH_CHECK_SECRET" http://localhost:8080/readyz
+```
+
+Give monitoring tools one of the `healthCheckSecrets` rather than the `serviceSecret`, since it unlocks only this body and not Insights. `healthCheckSecrets` is a comma-separated list, so you can rotate a secret without a gap. Add the new one, switch your tools over, then remove the old one. Each secret must be longer than 20 characters, and a shorter one is ignored with a warning at startup.
+
+With a valid secret, the body looks like this:
 
 ```json
 {
@@ -27250,22 +28172,22 @@ withServerpod(
 
 ## Options
 
-| Option                     | What it does                                                                                                                                                    | Default                                |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| `applyMigrations`          | Whether pending migrations are applied when the test server starts.                                                                                             | `true`                                 |
-| `configOverride`           | A function that changes values in the loaded config before the server starts.                                                                                   | `null`                                 |
-| `databaseInterceptor`      | A [database interceptor](https://docs.serverpod.dev/concepts/data-and-the-database/database/database-interceptors.md) for the test server to use.               | `null`                                 |
-| `enableSessionLogging`     | Whether session logging is on.                                                                                                                                  | `false`                                |
-| `ephemeralDatabase`        | Whether the group gets its own empty database. See [below](#ephemeraldatabase).                                                                                 | `true`                                 |
-| `experimentalFeatures`     | Experimental features to enable, such as [diagnostic event handlers](https://docs.serverpod.dev/concepts/operations/exception-monitoring.md).                   | `null`                                 |
-| `rollbackDatabase`         | When database changes are rolled back. See [below](#rollbackdatabase).                                                                                          | `RollbackDatabase.afterEach`           |
-| `runMode`                  | The run mode the server starts in.                                                                                                                              | `test`                                 |
-| `runtimeParametersBuilder` | Runtime parameters to apply before startup. See [runtime parameters](https://docs.serverpod.dev/concepts/data-and-the-database/database/runtime-parameters.md). | `null`                                 |
-| `serverDirectory`          | The directory that `config/<runMode>.yaml`, `config/passwords.yaml`, and `migrations/` are resolved against.                                                    | The directory the test process runs in |
-| `serverpodLoggingMode`     | The logging mode used when creating Serverpod.                                                                                                                  | `ServerpodLoggingMode.normal`          |
-| `serverpodStartTimeout`    | How long to wait for the server to start.                                                                                                                       | 120 seconds                            |
-| `testGroupTagsOverride`    | The tags applied to the generated test group. See [below](#test-tags).                                                                                          | `['integration']`                      |
-| `testServerOutputMode`     | How much server output reaches your terminal. See [below](#server-output).                                                                                      | `TestServerOutputMode.normal`          |
+| Option                     | What it does                                                                                                                                                                                                                                                                                        | Default                                |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| `applyMigrations`          | Whether pending migrations are applied when the test server starts.                                                                                                                                                                                                                                 | `true`                                 |
+| `configOverride`           | A function that changes values in the loaded config before the server starts.                                                                                                                                                                                                                       | `null`                                 |
+| `databaseInterceptor`      | A [database interceptor](https://docs.serverpod.dev/concepts/data-and-the-database/database/database-interceptors.md) for the test server to use. [Test offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/testing.md) shows the one offline sync needs. | `null`                                 |
+| `enableSessionLogging`     | Whether session logging is on.                                                                                                                                                                                                                                                                      | `false`                                |
+| `ephemeralDatabase`        | Whether the group gets its own empty database. See [below](#ephemeraldatabase).                                                                                                                                                                                                                     | `true`                                 |
+| `experimentalFeatures`     | Experimental features to enable, such as [diagnostic event handlers](https://docs.serverpod.dev/concepts/operations/exception-monitoring.md).                                                                                                                                                       | `null`                                 |
+| `rollbackDatabase`         | When database changes are rolled back. See [below](#rollbackdatabase).                                                                                                                                                                                                                              | `RollbackDatabase.afterEach`           |
+| `runMode`                  | The run mode the server starts in.                                                                                                                                                                                                                                                                  | `test`                                 |
+| `runtimeParametersBuilder` | Runtime parameters to apply before startup. See [runtime parameters](https://docs.serverpod.dev/concepts/data-and-the-database/database/runtime-parameters.md).                                                                                                                                     | `null`                                 |
+| `serverDirectory`          | The directory that `config/<runMode>.yaml`, `config/passwords.yaml`, and `migrations/` are resolved against.                                                                                                                                                                                        | The directory the test process runs in |
+| `serverpodLoggingMode`     | The logging mode used when creating Serverpod.                                                                                                                                                                                                                                                      | `ServerpodLoggingMode.normal`          |
+| `serverpodStartTimeout`    | How long to wait for the server to start.                                                                                                                                                                                                                                                           | 120 seconds                            |
+| `testGroupTagsOverride`    | The tags applied to the generated test group. See [below](#test-tags).                                                                                                                                                                                                                              | `['integration']`                      |
+| `testServerOutputMode`     | How much server output reaches your terminal. See [below](#server-output).                                                                                                                                                                                                                          | `TestServerOutputMode.normal`          |
 
 :::note
 When the run mode files configure no database, for example in a project created with `--no-database`, the generated `withServerpod` has no `applyMigrations`, `databaseInterceptor`, `ephemeralDatabase`, `rollbackDatabase`, or `runtimeParametersBuilder` parameter, so passing one is a compile error. Rollback is off in that case and there is nothing to migrate.
@@ -28045,6 +28967,7 @@ Usage: serverpod create [arguments]
 
 -n, --name (mandatory)             The name of the project to create.
                                    Can also be specified as the first argument.
+    --org                          The organization identifier in reverse-domain notation for the Flutter app, e.g. com.example. Passed to `flutter create --org`. Defaults to space.serverpod.
 
 Project Template
 -t, --template                     Template to use when creating a new project
@@ -28162,7 +29085,7 @@ The command exits with an error when any check fails. Pass `--json` to get the r
 ```console
 Check that Flutter, Dart, Git, and the Serverpod CLI are installed, compatible, and selected by PATH.
 
-Exits with an error when any check does not pass.
+Exits with an error when any check does not pass. Run `serverpod setup` to fix what it finds.
 
 Usage: serverpod doctor [arguments]
 -h, --help    Print this usage information.
@@ -28704,28 +29627,29 @@ These options have no environment variable or config-file key. Set them on the `
 
 Secrets are read from `config/passwords.yaml` and can be overridden per secret through environment variables; see [Manage secrets](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md#manage-secrets). Two forms exist, and when both are set for the same secret, the `SERVERPOD_PASSWORD_*` form wins:
 
-| Environment variable          | Overrides passwords-file key                                                     |
-| ----------------------------- | -------------------------------------------------------------------------------- |
-| `SERVERPOD_PASSWORD_<name>`   | Any secret; the prefix is stripped (`SERVERPOD_PASSWORD_database` → `database`). |
-| SERVERPOD\_DATABASE\_PASSWORD | database                                                                         |
-| SERVERPOD\_SERVICE\_SECRET    | serviceSecret                                                                    |
-| SERVERPOD\_REDIS\_PASSWORD    | redis                                                                            |
+| Environment variable              | Overrides passwords-file key                                                     |
+| --------------------------------- | -------------------------------------------------------------------------------- |
+| `SERVERPOD_PASSWORD_<name>`       | Any secret; the prefix is stripped (`SERVERPOD_PASSWORD_database` → `database`). |
+| SERVERPOD\_DATABASE\_PASSWORD     | database                                                                         |
+| SERVERPOD\_SERVICE\_SECRET        | serviceSecret                                                                    |
+| SERVERPOD\_HEALTH\_CHECK\_SECRETS | healthCheckSecrets                                                               |
+| SERVERPOD\_REDIS\_PASSWORD        | redis                                                                            |
 
 ## Code generation
 
 Options for `config/generator.yaml`, which configures `serverpod generate`.
 
-| Option                            | Type   | Default                      | Description                                                                                 |
-| --------------------------------- | ------ | ---------------------------- | ------------------------------------------------------------------------------------------- |
-| type                              | string | server                       | The package type. Valid options are `server`, `module`, or `internal`.                      |
-| nickname                          | string | -                            | For modules only. Defines how the module is referenced in code.                             |
-| client\_package\_path             | string | ../\[name]\_client           | Path to the client package relative to the server.                                          |
-| server\_test\_tools\_path         | string | test/integration/test\_tools | Path where test tools are generated. Remove this to disable test tools generation.          |
-| shared\_packages                  | list   | -                            | Paths to shared packages containing models usable by both server and client.                |
-| modules                           | map    | -                            | Module dependencies with optional nicknames.                                                |
-| extraClasses                      | list   | -                            | List of custom serializable classes to include in code generation.                          |
-| serialize\_as\_jsonb\_by\_default | bool   | false                        | When true, all serializable fields default to `jsonb` storage instead of `json`.            |
-| experimental\_features            | map    | -                            | Experimental features. Available keys: `databaseSync` (enables `database: sync`) and `all`. |
+| Option                            | Type   | Default                      | Description                                                                        |
+| --------------------------------- | ------ | ---------------------------- | ---------------------------------------------------------------------------------- |
+| type                              | string | server                       | The package type. Valid options are `server`, `module`, or `internal`.             |
+| nickname                          | string | -                            | For modules only. Defines how the module is referenced in code.                    |
+| client\_package\_path             | string | ../\[name]\_client           | Path to the client package relative to the server.                                 |
+| server\_test\_tools\_path         | string | test/integration/test\_tools | Path where test tools are generated. Remove this to disable test tools generation. |
+| shared\_packages                  | list   | -                            | Paths to shared packages containing models usable by both server and client.       |
+| modules                           | map    | -                            | Module dependencies with optional nicknames.                                       |
+| extraClasses                      | list   | -                            | List of custom serializable classes to include in code generation.                 |
+| serialize\_as\_jsonb\_by\_default | bool   | false                        | When true, all serializable fields default to `jsonb` storage instead of `json`.   |
+| experimental\_features            | map    | -                            | Experimental code generation features. No option needs it, so it has no effect.    |
 
 ## Related
 
@@ -28743,20 +29667,19 @@ Most Serverpod features are stable. An experimental feature can change in a brea
 
 Each feature below links to the page that documents it:
 
-| Feature                                                                                                                                | Status       | What it does                                                                                                                                                           |
-| -------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/client-side-database.md#sync-tables-with-the-server) | Experimental | Syncs tables marked `database: sync` between the device and the server, including changes made offline.                                                                |
-| [Anonymous sign-in](https://docs.serverpod.dev/concepts/authentication/providers/anonymous/setup.md)                                   | Experimental | Creates accounts without any credentials, so people can try an app before they register.                                                                               |
-| [Passkey sign-in](https://docs.serverpod.dev/concepts/authentication/providers/passkey/setup.md)                                       | Experimental | Signs people in with passkeys instead of passwords.                                                                                                                    |
-| [Exception monitoring](https://docs.serverpod.dev/concepts/operations/exception-monitoring.md)                                         | Experimental | Sends exceptions to a monitoring service as they happen.                                                                                                               |
-| [Shutdown tasks](https://docs.serverpod.dev/concepts/server-fundamentals/running-your-server.md#run-code-on-shutdown)                  | Experimental | Runs code when the server shuts down.                                                                                                                                  |
-| [Legacy auth migration packages](https://docs.serverpod.dev/upgrading/migrate-from-legacy-auth.md)                                     | Experimental | Moves an app from the legacy auth module to the current one, with `serverpod_auth_bridge` and `serverpod_auth_migration`.                                              |
-| [Legacy auth module](https://docs.serverpod.dev/concepts/authentication/legacy/setup.md)                                               | Legacy       | Adds sign-in through the `serverpod_auth` packages. New projects use the [current authentication module](https://docs.serverpod.dev/concepts/authentication/setup.md). |
+| Feature                                                                                                               | Status       | What it does                                                                                                                                                           |
+| --------------------------------------------------------------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Anonymous sign-in](https://docs.serverpod.dev/concepts/authentication/providers/anonymous/setup.md)                  | Experimental | Creates accounts without any credentials, so people can try an app before they register.                                                                               |
+| [Passkey sign-in](https://docs.serverpod.dev/concepts/authentication/providers/passkey/setup.md)                      | Experimental | Signs people in with passkeys instead of passwords.                                                                                                                    |
+| [Exception monitoring](https://docs.serverpod.dev/concepts/operations/exception-monitoring.md)                        | Experimental | Sends exceptions to a monitoring service as they happen.                                                                                                               |
+| [Shutdown tasks](https://docs.serverpod.dev/concepts/server-fundamentals/running-your-server.md#run-code-on-shutdown) | Experimental | Runs code when the server shuts down.                                                                                                                                  |
+| [Legacy auth migration packages](https://docs.serverpod.dev/upgrading/migrate-from-legacy-auth.md)                    | Experimental | Moves an app from the legacy auth module to the current one, with `serverpod_auth_bridge` and `serverpod_auth_migration`.                                              |
+| [Legacy auth module](https://docs.serverpod.dev/concepts/authentication/legacy/setup.md)                              | Legacy       | Adds sign-in through the `serverpod_auth` packages. New projects use the [current authentication module](https://docs.serverpod.dev/concepts/authentication/setup.md). |
 
 ## Related
 
 - [Breaking changes in 4.0](https://docs.serverpod.dev/upgrading/breaking-changes-in-four.md): the features removed in Serverpod 4, such as legacy streaming endpoints, and what replaces each one.
-- [Configuration](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md#experimental-features): how to turn on experimental code generation features.
+- [Configuration](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md#experimental-features): the experimental runtime APIs, and the removed `experimental_features` switch.
 
 ---
 
@@ -28774,7 +29697,7 @@ Every keyword available in a Serverpod model file, and whether it applies to a `
 | [**immutable**](https://docs.serverpod.dev/concepts/data-and-the-database/models.md#immutable-classes)                                         | Boolean flag to generate an immutable class with final fields, equals operator, and hashCode.                                                                                                                                                                    |                                          ✅                                         |                                                                                            |                                                                                  |
 | [**serverOnly**](https://docs.serverpod.dev/concepts/data-and-the-database/models.md#limiting-visibility-of-a-generated-class)                 | Boolean flag if code generator only should create the code for the server.                                                                                                                                                                                       |                                          ✅                                         |                                              ✅                                             |                                         ✅                                        |
 | [**table**](https://docs.serverpod.dev/concepts/data-and-the-database/database/tables.md)                                                      | A name for the database table, enables generation of database code.                                                                                                                                                                                              |                                          ✅                                         |                                                                                            |                                                                                  |
-| [**database**](https://docs.serverpod.dev/concepts/data-and-the-database/database/tables.md#choosing-where-a-table-lives)                      | Where a table lives: `server` (default), `client`, `all`, or the experimental `sync`.                                                                                                                                                                            |                                          ✅                                         |                                                                                            |                                                                                  |
+| [**database**](https://docs.serverpod.dev/concepts/data-and-the-database/database/tables.md#choosing-where-a-table-lives)                      | Where a table lives: `server` (default), `client`, `all`, or `sync`.                                                                                                                                                                                             |                                          ✅                                         |                                                                                            |                                                                                  |
 | [**managedMigration**](https://docs.serverpod.dev/concepts/data-and-the-database/database/migrations.md#opt-out-of-migrations)                 | A boolean flag to opt out of the database migration system.                                                                                                                                                                                                      |                                          ✅                                         |                                                                                            |                                                                                  |
 | [**serializationDataType**](https://docs.serverpod.dev/concepts/data-and-the-database/database/tables.md#storing-serializable-fields-as-jsonb) | Stores serializable fields as `json` or `jsonb`. Valid on classes and on individual fields.                                                                                                                                                                      |                                          ✅                                         |                                                                                            |                                                                                  |
 | [**fields**](https://docs.serverpod.dev/concepts/data-and-the-database/models.md#class)                                                        | All fields in the generated class should be listed here.                                                                                                                                                                                                         |                                          ✅                                         |                                              ✅                                             |                                                                                  |

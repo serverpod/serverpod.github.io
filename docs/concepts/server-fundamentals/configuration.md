@@ -180,13 +180,14 @@ You can also provide any secret through [environment variables](#via-environment
 
 The following table shows the built-in secrets that Serverpod uses for its core functionality. These can be configured either through environment variables or by adding the corresponding key in a run-mode or `shared` section of the passwords file. They are separate from any custom secrets you define.
 
-| Environment variable               | Passwords file | Default | Description                                                              |
-| ---------------------------------- | -------------- | ------- | ------------------------------------------------------------------------ |
-| SERVERPOD\_PASSWORD\_database      | database       | -       | The password for the database.                                           |
-| SERVERPOD\_PASSWORD\_serviceSecret | serviceSecret  | -       | The token used to connect with Insights. Must be at least 20 characters. |
-| SERVERPOD\_PASSWORD\_redis         | redis          | -       | The password for the Redis server.                                       |
+| Environment variable                    | Passwords file     | Default | Description                                                                                                                                                                                   |
+| --------------------------------------- | ------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SERVERPOD\_PASSWORD\_database           | database           | -       | The password for the database.                                                                                                                                                                |
+| SERVERPOD\_PASSWORD\_serviceSecret      | serviceSecret      | -       | The token used to connect with Insights. Must be longer than 20 characters.                                                                                                                   |
+| SERVERPOD\_PASSWORD\_healthCheckSecrets | healthCheckSecrets | -       | Comma-separated secrets that unlock the body of the [health probes](https://docs.serverpod.dev/concepts/operations/health-checks.md#response-format). Each must be longer than 20 characters. |
+| SERVERPOD\_PASSWORD\_redis              | redis              | -       | The password for the Redis server.                                                                                                                                                            |
 
-Each built-in secret also has a dedicated environment variable: `SERVERPOD_DATABASE_PASSWORD`, `SERVERPOD_SERVICE_SECRET`, and `SERVERPOD_REDIS_PASSWORD`. All environment variables override the passwords file, and the `SERVERPOD_PASSWORD_*` form wins when both are set.
+Each built-in secret also has a dedicated environment variable: `SERVERPOD_DATABASE_PASSWORD`, `SERVERPOD_SERVICE_SECRET`, `SERVERPOD_HEALTH_CHECK_SECRETS`, and `SERVERPOD_REDIS_PASSWORD`. All environment variables override the passwords file, and the `SERVERPOD_PASSWORD_*` form wins when both are set.
 
 ### Secrets for first-party packages
 
@@ -320,20 +321,13 @@ See the [serialization documentation](https://docs.serverpod.dev/concepts/data-a
 
 ### Experimental features
 
-Experimental features are off by default and opted into per project with the `experimental_features` key. The current one is `databaseSync`, which enables [`database: sync`](https://docs.serverpod.dev/concepts/data-and-the-database/database/client-side-database.md#sync-tables-with-the-server) on table models:
-
-```yaml
-experimental_features:
-  databaseSync: true
-```
-
-The `--experimental-features databaseSync` command line flag turns it on for a single run. To turn on every available feature, set `all: true` instead, or pass `--experimental-features all`.
-
-The `experimental_features` key only affects code generation. Experimental runtime APIs are on `pod.experimental` instead, such as `shutdownTasks` to [run code on shutdown](https://docs.serverpod.dev/concepts/server-fundamentals/running-your-server.md#run-code-on-shutdown) and `submitDiagnosticEvent` for [exception monitoring](https://docs.serverpod.dev/concepts/operations/exception-monitoring.md). For every experimental and legacy feature and the page that documents it, see [Experimental and legacy features](https://docs.serverpod.dev/concepts/lookups/experimental-and-legacy-features.md).
+Experimental runtime APIs are on `pod.experimental`, such as `shutdownTasks` to [run code on shutdown](https://docs.serverpod.dev/concepts/server-fundamentals/running-your-server.md#run-code-on-shutdown) and `submitDiagnosticEvent` for [exception monitoring](https://docs.serverpod.dev/concepts/operations/exception-monitoring.md). For every experimental and legacy feature and the page that documents it, see [Experimental and legacy features](https://docs.serverpod.dev/concepts/lookups/experimental-and-legacy-features.md).
 
 :::warning
 Experimental features may change or be removed in future versions.
 :::
+
+No code generation option needs an experimental switch. Serverpod ignores the `experimental_features` key in `generator.yaml`. Passing `--experimental-features databaseSync` stops the CLI with a usage error that reports `"databaseSync" is not in all`, so remove it from your commands and scripts. Tables with [`database: sync`](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync.md) work once your project depends on the `serverpod_offline_sync` module.
 
 ## Related
 
