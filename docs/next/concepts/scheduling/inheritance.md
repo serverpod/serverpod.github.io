@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/scheduling/inheritance
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/scheduling/inheritance.md).
+
 A `FutureCall` class can extend another and inherit its future-call methods. You can use this to share common logic across your own classes, or to run future calls that a [module](https://docs.serverpod.dev/next/concepts/server-fundamentals/modules.md) exposes to the projects that depend on it. A subclass keeps every method it inherits and can add new methods or override inherited ones.
 
 ## Extend a class

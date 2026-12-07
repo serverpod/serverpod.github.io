@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/authentication/providers/email/customizing-the-ui
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/providers/email/customizing-the-ui.md).
+
 When using the email identity provider, you can customize the UI to your liking. You can use the `EmailOtpSignInWidget` to display email sign-in in your own custom UI, or you can use the `EmailOtpAuthController` to build a completely custom authentication interface. Both handle sign-in with a one-time code and, optionally, with a password.
 
 :::info

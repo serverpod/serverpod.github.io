@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.1.0/concepts/webserver/middleware
 
+This is documentation for Serverpod 3.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Routes handle the core logic of your application, but many concerns cut across
 multiple routes: logging every request, validating API keys, handling CORS
 headers, or catching errors. Rather than duplicating this code in each route,

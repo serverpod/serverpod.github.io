@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/upgrading/breaking-changes-in-four
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/upgrading/breaking-changes-in-four.md).
+
 Serverpod 4.0 changes APIs and behavior that 3.4 code relies on. Find your error or symptom in the table, then read only that section. Other sign-in and token changes are under [Authentication changes](#authentication-changes).
 
 For the upgrade steps themselves, see [Upgrade to 4.0](https://docs.serverpod.dev/next/upgrading/upgrade-to-four.md).

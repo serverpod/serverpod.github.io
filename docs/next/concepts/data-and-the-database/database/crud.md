@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/data-and-the-database/database/crud
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/data-and-the-database/database/crud.md).
+
 To interact with the database you need a [`Session`](https://docs.serverpod.dev/next/concepts/endpoints-and-apis/sessions.md) object as this object holds the connection to the database. All CRUD operations are accessible via the session object and the generated models. The methods can be found under the static `db` field in your generated models.
 
 For the following examples we will use this model:

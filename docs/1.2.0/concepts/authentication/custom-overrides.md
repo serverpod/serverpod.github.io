@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/1.2.0/concepts/authentication/custom-overrides
 
+This is documentation for Serverpod 1.2.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/custom-overrides.md).
+
 Serverpod is designed to make it as simple as possible to implement custom authentication overrides. The framework comes with an integrated auth token creation, validation, and communication system. With a simple setup, it is easy to generate custom tokens and include them in authenticated communication with the server.
 
 ## Server setup

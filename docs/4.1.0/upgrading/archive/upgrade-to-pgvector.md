@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/upgrading/archive/upgrade-to-pgvector
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/upgrading/archive/upgrade-to-pgvector.md).
+
 New Serverpod projects automatically included pgvector support through the `pgvector/pgvector` PostgreSQL Docker image. From 4.0.0-beta.2, the compose file uses `ghcr.io/serverpod/postgres:16` instead, which is that image plus PostGIS. Existing projects need to be upgraded to use vector functionality.
 
 :::info

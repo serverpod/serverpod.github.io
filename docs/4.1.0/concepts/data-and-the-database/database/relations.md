@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/data-and-the-database/database/relations
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/data-and-the-database/database/relations.md).
+
 A relation links rows in one table to rows in another through a foreign key, and the database keeps the link consistent. This is the alternative to embedding a model as a [`json` column](https://docs.serverpod.dev/4.1.0/concepts/data-and-the-database/database/tables.md#data-representation): related data lives in its own table, can be queried on its own, and is never duplicated per row.
 
 Relations are declared in the model file with the `relation` keyword. There are two forms:

@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.3.0/concepts/authentication/providers/anonymous/setup
 
+This is documentation for Serverpod 3.3.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/providers/anonymous/setup.md).
+
 :::warning
 The Anonymous identity provider is **experimental** and can not be completely used yet due to the missing support for account linking. The missing parts will be added in the next releases.
 :::

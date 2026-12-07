@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/data-and-the-database/database/runtime-parameters
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/data-and-the-database/database/runtime-parameters.md).
+
 Runtime parameters in Serverpod allow you to fine-tune the behavior of the database engine for specific queries or workloads. This can significantly improve performance, especially for complex queries or large datasets.
 
 :::warning

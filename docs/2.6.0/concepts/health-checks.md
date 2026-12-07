@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.6.0/concepts/health-checks
 
+This is documentation for Serverpod 2.6.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Serverpod automatically performs health checks while running. It measures CPU and memory usage and the response time to the database. The metrics are stored in the database every minute in the serverpod\_health\_metric and serverpod\_health\_connection\_info tables. However, the best way to visualize the data is through Serverpod Insights, which gives you a graphical view.
 
 ## Adding custom metrics

@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/concepts/endpoints-and-apis/endpoint-inheritance
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/endpoints-and-apis/endpoint-inheritance.md).
+
 An endpoint can extend another endpoint, declared like any Dart class: `class ChildEndpoint extends ParentEndpoint`. Use inheritance to share behavior across endpoints, such as [auth requirements](https://docs.serverpod.dev/4.0.0/concepts/authentication/basics.md), to extend or reshape endpoints from modules, and to control what the generated client exposes.
 
 How the parent is marked decides what gets generated for it. An `abstract` parent is not exposed on the server, and a `@doNotGenerate` parent gets no client code. Your concrete subclass always gets a client, unless it opts out itself. The sections below walk through each case.

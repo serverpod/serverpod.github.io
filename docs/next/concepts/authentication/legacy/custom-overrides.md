@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/authentication/legacy/custom-overrides
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/legacy/custom-overrides.md).
+
 :::info
 This page documents the legacy `serverpod_auth` module. To move an existing app to the current authentication framework, see [Migrate from legacy auth](https://docs.serverpod.dev/next/upgrading/migrate-from-legacy-auth.md).
 :::

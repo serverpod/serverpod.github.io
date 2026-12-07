@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/get-started/remove-the-example-code
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/get-started/remove-the-example-code.md).
+
 Your project still contains the greeting example that `serverpod create` generated. Your app no longer uses it. Remove the example before you deploy, so you ship only the code your app uses.
 
 The example is spread across the Flutter app and the server, and those pieces depend on each other. Follow the steps below in order, and keep `serverpod start` running from the previous page.

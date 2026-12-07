@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.9.0/deployments/deploying-to-gce-terraform
 
+This is documentation for Serverpod 2.9.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Serverpod makes deploying your server to Cloud Engine easy using Github, Terraform, and Docker containers. Terraform will set up and manage your infrastructure while you use Github to build your Docker container and manage versions and deployments. Creating your project using `serverpod create` will automatically generate your deployment scripts. The default setup creates a minimal configuration, but you can easily modify the configuration to suit your needs.
 
 :::caution

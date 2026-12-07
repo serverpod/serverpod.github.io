@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/concepts/testing/configuration
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/testing/configuration.md).
+
 The `withServerpod` helper takes optional named arguments that control how the test server starts and how tests are isolated from each other.
 
 Some of the values below, such as `ServerpodRunMode` and `Constant`, come from `package:serverpod/serverpod.dart` rather than the generated test tools, so import it when you use them. The `serverDirectory` option takes a `Directory` from `dart:io`.

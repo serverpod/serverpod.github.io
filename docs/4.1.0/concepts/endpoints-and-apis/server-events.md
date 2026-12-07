@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/endpoints-and-apis/server-events
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/endpoints-and-apis/server-events.md).
+
 Serverpod has a built-in event system: post a message to a named channel, and every listener on that channel receives it, even on other servers in a cluster. It is how one user's action reaches everyone else, like the chat-room updates in [streaming's live example](https://docs.serverpod.dev/4.1.0/concepts/endpoints-and-apis/streaming.md#example-live-updates-for-a-filtered-query). You access it through `session.messages`.
 
 ## Send messages

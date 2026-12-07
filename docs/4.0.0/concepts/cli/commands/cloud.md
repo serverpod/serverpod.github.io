@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/concepts/cli/commands/cloud
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/cli/commands/cloud.md).
+
 `serverpod cloud` forwards everything after it to the Serverpod Cloud CLI (`scloud`), so you can manage Serverpod Cloud projects without installing `scloud` separately. For example, `serverpod cloud deploy` runs `scloud deploy`.
 
 - **Install:** If `scloud` is missing, `serverpod cloud` installs it with `dart install serverpod_cloud_cli`. An existing `scloud` from `dart install` or `dart pub global activate` is reused.

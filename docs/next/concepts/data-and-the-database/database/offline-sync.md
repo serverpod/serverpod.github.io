@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/data-and-the-database/database/offline-sync
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync.md).
+
 Offline sync lets your app read and write data with or without a connection. The `serverpod_offline_sync` module keeps that data up to date on the server and on every device that shares it. You mark a table with `database: sync`, then read and write its rows with the same generated model methods as any other table. To add offline sync to your project, see [Set up offline sync](https://docs.serverpod.dev/next/concepts/data-and-the-database/database/offline-sync/setup.md).
 
 ## When to use offline sync

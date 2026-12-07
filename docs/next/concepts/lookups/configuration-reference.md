@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/lookups/configuration-reference
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/lookups/configuration-reference.md).
+
 Every configuration option Serverpod's core library reads. Options come from three sources: the `config/<run-mode>.yaml` files, environment variables, and the `ServerpodConfig` Dart object. Environment variables override the YAML files. If you pass a `ServerpodConfig` to the `Serverpod` constructor, the server ignores the YAML files and environment variables. Command-line options such as `--mode` still override the values in your `ServerpodConfig`. For how to choose between them, see [Configuration](https://docs.serverpod.dev/next/concepts/server-fundamentals/configuration.md).
 
 ## Run options

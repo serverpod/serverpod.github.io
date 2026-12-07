@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.5.0/get-started/server-overview
 
+This is documentation for Serverpod 2.5.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 At first glance, the complexity of the server may seem daunting, but there are only a few directories and files you need to pay attention to. The rest of the files will be there when you need them in the future, e.g., when you want to deploy your server or if you want to set up continuous integration.
 
 These are the most important directories:

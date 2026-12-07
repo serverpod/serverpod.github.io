@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/concepts/authentication/providers/github/setup
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/providers/github/setup.md).
+
 Sign in with GitHub uses OAuth2 credentials from a **GitHub App** registered on GitHub.
 
 ## Prerequisites

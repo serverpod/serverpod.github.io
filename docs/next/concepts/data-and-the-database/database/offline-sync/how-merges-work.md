@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/data-and-the-database/database/offline-sync/how-merges-work
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/how-merges-work.md).
+
 The server and every device merge changes with the same rules, so every copy ends up with the same data. These rules tell you which edit wins, and why a value or a row may look wrong.
 
 ## Which edit wins

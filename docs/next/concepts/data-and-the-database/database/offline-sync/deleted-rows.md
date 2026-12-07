@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/data-and-the-database/database/offline-sync/deleted-rows
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/deleted-rows.md).
+
 A delete hides a synced row instead of removing it, so the delete can sync to other devices and be undone. You can read hidden rows, list what users deleted, and restore rows.
 
 ## What hides a row

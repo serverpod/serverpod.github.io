@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.4.0/get-started
 
+This is documentation for Serverpod 2.4.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 This page will help you understand how a Serverpod project is structured, how to make calls to endpoints, and how to communicate with the database.
 
 [Watch the video](https://www.youtube-nocookie.com/embed/FwttjcKyWFk)

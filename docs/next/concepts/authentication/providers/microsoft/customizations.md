@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/authentication/providers/microsoft/customizations
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/providers/microsoft/customizations.md).
+
 This page covers configuration options for the Microsoft identity provider beyond the basic setup, on both the server and the app. It also shows how to customize the sign-in UI. You can use the `MicrosoftSignInWidget` to display the Microsoft sign-in flow in your own custom UI, or the `MicrosoftAuthController` to build a completely custom authentication interface.
 
 ## Server configuration

@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.3.0/get-started-with-mini
 
+This is documentation for Serverpod 2.3.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Serverpod Mini is a slimmer version of Serverpod that does not need to be connected to a Postgres database. Before you begin, make sure that you have **[Flutter](https://flutter.dev/docs/get-started/install)** and **[Serverpod](https://docs.serverpod.dev/)** installed.
 
 [Watch the video](https://www.youtube-nocookie.com/embed/dSBK4JOZRyI)

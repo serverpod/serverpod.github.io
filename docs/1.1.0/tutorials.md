@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/1.1.0/tutorials
 
+This is documentation for Serverpod 1.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 The Serverpod tutorials teach you how to use Serverpod to build a backend for your Flutter app. We are actively working on developing more samples and tutorials. Let us know what you want to learn about or if you wish to contribute.
 
 ## Tutorial videos

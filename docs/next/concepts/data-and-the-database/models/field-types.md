@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/data-and-the-database/models/field-types
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/data-and-the-database/models/field-types.md).
+
 Every model field has a YAML type that becomes a Dart type, a JSON encoding, and, on a [table](https://docs.serverpod.dev/next/concepts/data-and-the-database/database/tables.md) model, a database column. This catalog lists the mapping, allowed defaults, query operators, and storage caveats for each type. For the model file format, see [Working with models](https://docs.serverpod.dev/next/concepts/data-and-the-database/models.md).
 
 ## Overview

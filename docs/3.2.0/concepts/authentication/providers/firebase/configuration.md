@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.2.0/concepts/authentication/providers/firebase/configuration
 
+This is documentation for Serverpod 3.2.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/providers/firebase/configuration.md).
+
 This page covers configuration options for the Firebase identity provider beyond the basic setup.
 
 ## Configuration options

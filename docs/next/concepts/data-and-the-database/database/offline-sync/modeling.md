@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/data-and-the-database/database/offline-sync/modeling
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling.md).
+
 A synced table gets edits from many devices, so the way you model it decides what users see after a merge. Synced tables have rules, and `serverpod generate` checks most of them. A few patterns, covered in the sections below, also keep edits from being lost, mixed, or duplicated.
 
 ## Rules for synced tables

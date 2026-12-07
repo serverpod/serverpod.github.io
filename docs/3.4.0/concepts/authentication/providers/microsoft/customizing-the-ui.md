@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.4.0/concepts/authentication/providers/microsoft/customizing-the-ui
 
+This is documentation for Serverpod 3.4.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 When using the Microsoft identity provider, you can customize the UI to your liking. You can use the `MicrosoftSignInWidget` to display the Microsoft Sign-In flow in your own custom UI, or you can use the `MicrosoftAuthController` to build a completely custom authentication interface.
 
 :::info

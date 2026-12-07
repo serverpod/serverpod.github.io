@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/1.0.0/deployments/general
 
+This is documentation for Serverpod 1.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Serverpod comes with a set of Terraform scripts that makes it very easy to deploy your server. We currently support deployments to AWS but hope to support more platforms (like Google Cloud) in the future.
 
 ## Configuration files

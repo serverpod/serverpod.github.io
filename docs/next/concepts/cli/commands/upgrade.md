@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/cli/commands/upgrade
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/cli/commands/upgrade.md).
+
 `serverpod upgrade` updates the Serverpod CLI to the latest version.
 
 For the version-specific steps when moving between major releases, see the [Upgrade to 4.0](https://docs.serverpod.dev/next/upgrading/upgrade-to-four.md) guide.

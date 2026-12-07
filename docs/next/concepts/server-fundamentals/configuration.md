@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/server-fundamentals/configuration
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md).
+
 Configuration decides what your server listens on, which database and Redis (an in-memory store Serverpod can use for pub/sub and caching) it connects to, and how it behaves in each run mode, so the same code runs locally, in staging, and in production without edits. Serverpod reads configuration from three sources: the `config/<run-mode>.yaml` files, environment variables, and a `ServerpodConfig` Dart object passed to the `Serverpod` constructor. Environment variables override matching keys in the YAML files, and a Dart object replaces both.
 
 With no configuration at all, Serverpod falls back to built-in defaults, so you can start with nothing and add configuration as you need it.

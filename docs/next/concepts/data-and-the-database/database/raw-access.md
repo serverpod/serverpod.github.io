@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/data-and-the-database/database/raw-access
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/data-and-the-database/database/raw-access.md).
+
 Serverpod provides methods to execute raw SQL queries directly on the database for advanced scenarios. They are available on `session.db`.
 
 ## `unsafeQuery`

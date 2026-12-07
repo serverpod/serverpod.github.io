@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/cli/commands/runner
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/cli/commands/runner.md).
+
 The `serverpod runner` command manages the development stack of a server project: the background process that runs the server, database, and Flutter apps for [`serverpod start`](https://docs.serverpod.dev/next/concepts/cli/commands/start.md). Use it to start the stack without the interactive terminal, attach to it later, print its addresses, or stop it. See [Run the stack in the background](https://docs.serverpod.dev/next/concepts/server-fundamentals/running-your-server.md#run-the-stack-in-the-background).
 
 ## Usage

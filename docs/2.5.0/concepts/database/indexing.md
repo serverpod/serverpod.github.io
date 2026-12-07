@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.5.0/concepts/database/indexing
 
+This is documentation for Serverpod 2.5.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 For performance reasons, you may want to add indexes to your database tables. These are added in the YAML-files defining the serializable objects.
 
 ### Add an index

@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.9.0/upgrading/upgrade-to-two-point-two
 
+This is documentation for Serverpod 2.9.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Serverpod 2.2 includes new test tools that make it easy to create tests for endpoint methods. For new projects they are configured by default, but existing projects need to go through some steps to enable it (see below). The full documentation of this feature can also be found [here](https://docs.serverpod.dev/2.9.0/concepts/testing/get-started.md).
 
 ## Add test tools to existing projects

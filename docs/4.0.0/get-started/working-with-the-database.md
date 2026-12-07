@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/get-started/working-with-the-database
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/get-started/working-with-the-database.md).
+
 Right now your recipes disappear when the Flutter app reloads. Here you'll store them in the database so they persist, and list previously generated recipes in the app. Serverpod maps your model to a table and gives you a type-safe API to read and write rows, without writing any SQL.
 
 Keep `serverpod start` running from the previous page.

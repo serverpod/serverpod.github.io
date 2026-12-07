@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/authentication/providers/anonymous/setup
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/providers/anonymous/setup.md).
+
 :::warning
 The anonymous identity provider is **experimental**. It doesn't support account linking yet. To move an anonymous user's data to an account from another provider, merge the accounts. See [Merging accounts](https://docs.serverpod.dev/4.1.0/concepts/authentication/working-with-users.md#merging-accounts).
 :::

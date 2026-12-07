@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.3.0/concepts/testing/advanced-examples
 
+This is documentation for Serverpod 3.3.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/testing/advanced-examples.md).
+
 ## Run unit and integration tests separately
 
 To run unit and integration tests separately, the `"integration"` tag can be used as a filter. See the following examples:

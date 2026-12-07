@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/authentication/providers/passkey/setup
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/providers/passkey/setup.md).
+
 Passkeys provide a passwordless authentication method using WebAuthn/FIDO2 standards. They offer a secure, phishing-resistant way for users to sign in using biometric authentication, security keys, or device PINs.
 
 :::warning

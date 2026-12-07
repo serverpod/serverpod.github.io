@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/1.2.0/concepts/database/raw-access
 
+This is documentation for Serverpod 1.2.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Sometimes more advanced tasks need to be performed on the database. For those occasions, it's possible to run raw SQL queries on the database.
 
 Use the `unsafeQuery` method when querying for simple data. The method returns a `List<List<dynamic>>` with rows and columns and is useful if you want a simple result without joining any data.

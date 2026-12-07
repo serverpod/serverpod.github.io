@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.4.0/concepts/authentication/providers/microsoft/setup
 
+This is documentation for Serverpod 3.4.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/providers/microsoft/setup.md).
+
 To set up **Sign in with Microsoft**, you must create an app registration on [Microsoft Entra ID (formerly Azure AD)](https://portal.azure.com/) and configure your Serverpod application accordingly.
 
 :::caution

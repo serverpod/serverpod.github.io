@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.2.0/concepts/database/models
 
+This is documentation for Serverpod 3.2.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 It's possible to map serializable models to tables in your database. To do this, add the `table` key to your yaml file:
 
 ```yaml

@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/authentication/web-authentication
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/web-authentication.md).
+
 Browsers have no secure storage: anything kept in `localStorage`, `sessionStorage`, or IndexedDB is readable by any JavaScript running on the page, so a single XSS vulnerability can steal a signed-in user's token and replay it from anywhere. Serverpod's cookie mode keeps web tokens in `httpOnly` cookies instead, which scripts cannot read. Cookie mode is opt-in and recommended for any app with signed-in users on the web.
 
 Native and desktop apps are unaffected: they keep their tokens in secure OS storage (such as the Keychain) and need no changes.

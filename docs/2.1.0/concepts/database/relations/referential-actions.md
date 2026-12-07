@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.1.0/concepts/database/relations/referential-actions
 
+This is documentation for Serverpod 2.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 In Serverpod, the behavior of update and delete for relations can be precisely defined using the onUpdate and onDelete properties. These properties map directly to the corresponding referential actions in PostgreSQL.
 
 ## Available referential actions

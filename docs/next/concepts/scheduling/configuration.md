@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/scheduling/configuration
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/scheduling/configuration.md).
+
 You configure future calls in your Serverpod config files or through environment variables. The options and their environment-variable names are listed in full in the [Configuration reference](https://docs.serverpod.dev/next/concepts/lookups/configuration-reference.md).
 
 | Option                         | Default | Controls                                                     |

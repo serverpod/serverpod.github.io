@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.3.0/concepts/scheduling/recurring-task
 
+This is documentation for Serverpod 3.3.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 The recommended way to achieve cron-like scheduling is by scheduling a future call inside another.
 To set this up, extend the `FutureCall` class and define two methods.
 

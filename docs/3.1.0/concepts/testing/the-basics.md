@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.1.0/concepts/testing/the-basics
 
+This is documentation for Serverpod 3.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 ## Set up a test scenario
 
 The `withServerpod` helper provides a `sessionBuilder` that helps with setting up different scenarios for tests. To modify the session builder's properties, call its `copyWith` method. It takes the following named parameters:

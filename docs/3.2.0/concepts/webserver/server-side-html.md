@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.2.0/concepts/webserver/server-side-html
 
+This is documentation for Serverpod 3.2.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 For simple HTML pages, you can use `WidgetRoute` and `TemplateWidget`. The
 `WidgetRoute` provides an entry point for handling requests and returns a
 `WebWidget`. The `TemplateWidget` (which extends `WebWidget`) renders web pages

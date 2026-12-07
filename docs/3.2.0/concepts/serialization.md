@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.2.0/concepts/serialization
 
+This is documentation for Serverpod 3.2.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 For most purposes, you will want to use Serverpod's native serialization. However, there may be cases where you want to serialize more advanced objects. With Serverpod, you can pass any serializable objects as long as they conform to three simple rules:
 
 1. Your objects must have a method called `toJson()` which returns a JSON serialization of the object.

@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.2.0/concepts/webserver/request-data
 
+This is documentation for Serverpod 3.2.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Once a route matches, you'll need to extract data from the request. Relic
 provides type-safe accessors for path parameters, query parameters, headers,
 and the request body.

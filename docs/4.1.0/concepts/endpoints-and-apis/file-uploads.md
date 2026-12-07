@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/endpoints-and-apis/file-uploads
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/endpoints-and-apis/file-uploads.md).
+
 Let your users upload avatars, documents, or any other files. The app sends the file straight to storage instead of through your endpoint methods, which keeps large files out of your API calls. Out of the box, your server stores files in the database, which works well for development. In production, configure Google Cloud Storage, AWS S3, or Cloudflare R2 instead. To keep files on local disk or a NAS, see [Custom cloud storage](https://docs.serverpod.dev/4.1.0/concepts/endpoints-and-apis/custom-cloud-storage.md).
 
 ## Upload a file

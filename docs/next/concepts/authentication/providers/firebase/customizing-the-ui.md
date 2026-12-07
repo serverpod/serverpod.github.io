@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/authentication/providers/firebase/customizing-the-ui
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/providers/firebase/customizing-the-ui.md).
+
 When using the Firebase identity provider, you build your authentication UI on top of [`firebase_auth`](https://pub.dev/packages/firebase_auth), optionally with [`firebase_ui_auth`](https://pub.dev/packages/firebase_ui_auth) for the pre-built sign-in screens. The [`FirebaseAuthController`](https://pub.dev/documentation/serverpod_auth_idp_flutter_firebase/latest/serverpod_auth_idp_flutter_firebase/FirebaseAuthController-class.html) handles syncing the authenticated Firebase user with your Serverpod backend. This page breaks down the gate widget shown in the [setup guide](https://docs.serverpod.dev/next/concepts/authentication/providers/firebase/setup.md#present-the-authentication-ui) and then covers building a fully custom UI with `firebase_auth` directly.
 
 ## Anatomy of the gate widget

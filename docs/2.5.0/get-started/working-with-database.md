@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.5.0/get-started/working-with-database
 
+This is documentation for Serverpod 2.5.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 A core feature of Serverpod is to query the database easily. Serverpod provides an ORM that supports type and null safety.
 
 ## Connecting to the database

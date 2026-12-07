@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.1.0/contribute
 
+This is documentation for Serverpod 2.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/contribute.md).
+
 Serverpod is built by the community for the community. Pull requests are very much welcome. If you are making something more significant than just a tiny bug fix, please get in touch with Serverpod's lead developer [Viktor Lidholt](https://www.linkedin.com/in/viktorlidholt/) before you get started. This makes sure that your contribution aligns with Serverpod's overall vision and roadmap and that multiple persons don't do the same work.
 
 [Watch the video](https://www.youtube-nocookie.com/embed/V3CqPx4jykE)

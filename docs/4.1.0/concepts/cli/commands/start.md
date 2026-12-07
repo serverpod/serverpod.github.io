@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/cli/commands/start
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/cli/commands/start.md).
+
 The `serverpod start` command runs your project in development mode. It generates the latest code, starts the server with hot reload, and launches your companion Flutter apps, all in a single interactive terminal.
 
 ```bash

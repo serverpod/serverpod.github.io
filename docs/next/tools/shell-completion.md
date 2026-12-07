@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/tools/shell-completion
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/tools/shell-completion.md).
+
 As a `serverpod` user, you can enable command line completion in most shells. The Serverpod CLI supports completion through [Carapace](https://carapace.sh/), which provides tab-completion for commands, options, and their values in bash, zsh, fish, PowerShell, and more.
 
 ## Installing completion

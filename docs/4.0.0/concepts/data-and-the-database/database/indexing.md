@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/concepts/data-and-the-database/database/indexing
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/data-and-the-database/database/indexing.md).
+
 Queries that [filter](https://docs.serverpod.dev/4.0.0/concepts/data-and-the-database/database/filtering.md) or [sort](https://docs.serverpod.dev/4.0.0/concepts/data-and-the-database/database/sorting.md) a large table slow down as rows accumulate, because the database has to scan every row. An index lets the database look up the matching rows directly instead. You declare indexes in the model file, and the next [migration](https://docs.serverpod.dev/4.0.0/concepts/data-and-the-database/database/migrations.md) creates them in the database.
 
 ## Add an index

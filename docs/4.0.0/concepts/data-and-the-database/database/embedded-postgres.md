@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/concepts/data-and-the-database/database/embedded-postgres
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/data-and-the-database/database/embedded-postgres.md).
+
 New projects run an embedded PostgreSQL in the `development` and `test` run modes. It is a real PostgreSQL server that Serverpod starts and stops together with your server, so local development gets the same database engine as production without installing PostgreSQL or running Docker.
 
 It is meant for local development and testing only. There are no backups, no replication, and nothing supervising the process, so staging and production connect to a managed or separately operated PostgreSQL instead. See [Connection](https://docs.serverpod.dev/4.0.0/concepts/data-and-the-database/database/connection.md) for those setups.

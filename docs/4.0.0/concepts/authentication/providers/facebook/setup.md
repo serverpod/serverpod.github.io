@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/concepts/authentication/providers/facebook/setup
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/providers/facebook/setup.md).
+
 Sign in with Facebook uses a **Facebook Login app** and the external `serverpod_auth_idp_flutter_facebook` package. Unlike providers built into the core auth module, Facebook sign-in needs this extra package, which wraps the native Facebook SDK to handle the flow on iOS, Android, web, and macOS.
 
 ## Prerequisites

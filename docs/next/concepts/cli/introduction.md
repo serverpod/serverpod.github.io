@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/cli/introduction
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/cli/introduction.md).
+
 The Serverpod CLI (`serverpod`) creates projects, generates server and client code, and manages your database migrations from the command line. This reference covers every command, option, and flag.
 
 ## Install the CLI

@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.4.0/tools/run-scripts
 
+This is documentation for Serverpod 3.4.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/tools/run-scripts.md).
+
 The `serverpod run` command allows you to define and execute custom scripts from your `pubspec.yaml`. This is useful for common tasks like starting the server, running tests, or building executables.
 
 To define scripts, add them to your server's `pubspec.yaml` under the `serverpod/scripts` section:

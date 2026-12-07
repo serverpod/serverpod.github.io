@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/concepts/data-and-the-database/database/transactions
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/data-and-the-database/database/transactions.md).
+
 A transaction bundles several database operations into one unit that either fully succeeds or fully fails. Other concurrent operations never see the intermediate states. If any step fails, none of the steps affect the database.
 
 Serverpod handles database transactions through the `session.db.transaction` method. The method takes a callback function that receives a transaction object.

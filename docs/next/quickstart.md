@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/quickstart
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/quickstart.md).
+
 Build and deploy a full-stack Flutter and Serverpod app, hosted on the web, in 10–15 minutes.
 
 ## Prerequisites

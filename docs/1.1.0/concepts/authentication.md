@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/1.1.0/concepts/authentication
 
+This is documentation for Serverpod 1.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Serverpod comes with built-in user management and authentication. You can either build your custom authentication method or use the `serverpod_auth` module. The module makes it easy to authenticate with email or social sign-ins.
 
 ## The basics

@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.6.0/get-started/serializing-data
 
+This is documentation for Serverpod 2.6.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Serverpod makes it easy to generate serializable classes that can be passed between server and client or used to communicate with the database.
 
 The structure for your serialized classes is defined in `.spy.yaml` files anywhere in the `lib` directory. Run `serverpod generate` in the home directory of the server to build the Dart code for the classes and make them accessible to both the server and client.

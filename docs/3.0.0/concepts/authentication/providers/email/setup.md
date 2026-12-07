@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.0.0/concepts/authentication/providers/email/setup
 
+This is documentation for Serverpod 3.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/providers/email/setup.md).
+
 To properly configure Sign in with Email, you must connect your Serverpod to an external service that can send the emails. One convenient option is the [mailer](https://pub.dev/packages/mailer) package, which can send emails through any SMTP service. Most email providers, such as Resend, Sendgrid or Mandrill, support SMTP.
 
 :::caution

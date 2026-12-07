@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/tools/lsp
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/tools/lsp.md).
+
 The [Language Server Protocol (LSP)](https://microsoft.github.io/language-server-protocol/) is a standardized protocol designed to provide development environments with language-specific functionalities. Serverpod's language server understands your model files (`.spy.yaml`, `.spy.yml`, and `.spy`) and gives your editor:
 
 - **Diagnostics.** Errors in model files are reported as you type, and refreshed when files change on disk, for example after a `git checkout`.

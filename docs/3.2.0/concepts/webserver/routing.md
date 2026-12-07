@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.2.0/concepts/webserver/routing
 
+This is documentation for Serverpod 3.2.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Routes are the foundation of your web server, directing incoming HTTP requests
 to the right handlers. While simple routes work well for basic APIs, Serverpod
 provides powerful routing features for complex applications: HTTP method

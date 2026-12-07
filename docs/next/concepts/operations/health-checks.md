@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/operations/health-checks
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/operations/health-checks.md).
+
 When your server runs behind a host that can restart it or route traffic away from it, that host needs a way to ask how the server is doing. Serverpod answers three such questions over HTTP, at URLs that match what container platforms like Kubernetes expect.
 
 This page covers two separate things that share the word "health":

@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/authentication/token-managers/server-side-sessions-token-manager
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/token-managers/server-side-sessions-token-manager.md).
+
 The `ServerSideSessionsTokenManager` validates each token against a server-side session, a database record of who is signed in on which device. The database stores only a hash of the session key, never the token itself, which stays in the app. These auth sessions are unrelated to the `Session` object that endpoint methods receive, which is the context of a single request. This token manager provides:
 
 - Stateful authentication (database queries for validation).

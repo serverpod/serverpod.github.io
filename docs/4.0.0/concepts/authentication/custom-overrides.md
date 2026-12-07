@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/concepts/authentication/custom-overrides
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/custom-overrides.md).
+
 The `serverpod_auth_idp` module covers most authentication needs, but you can replace it when you have requirements it does not meet. A custom override means two things: a server-side handler that turns a token into a signed-in user, and an app-side provider that sends that token with every request. This page covers both.
 
 ## Server setup

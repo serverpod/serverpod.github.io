@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/authentication/legacy/setup
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/legacy/setup.md).
+
 The legacy `serverpod_auth` module adds user management and sign-in with email, Google, Apple, and Firebase to existing Serverpod projects. New projects should use the [current authentication module](https://docs.serverpod.dev/4.1.0/concepts/authentication/setup.md) instead. To move an existing app off this module, see [Migrate from legacy auth](https://docs.serverpod.dev/4.1.0/upgrading/migrate-from-legacy-auth.md). It is also possible to build a [custom authentication implementation](https://docs.serverpod.dev/4.1.0/concepts/authentication/legacy/custom-overrides.md).
 
 ![Sign-in with Serverpod](https://github.com/serverpod/serverpod/raw/main/misc/images/sign-in.png)

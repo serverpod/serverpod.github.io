@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.6.0/concepts/server-events
 
+This is documentation for Serverpod 2.6.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Serverpod framework comes with a built-in event messaging system. This enables efficient message exchange within and across servers, making it ideal for scenarios where shared state is needed, such as coordinating streams or managing data across a server cluster.
 
 The event message system is accessed on the `Session` object through the field `messages`.

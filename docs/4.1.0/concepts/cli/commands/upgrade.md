@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/cli/commands/upgrade
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/cli/commands/upgrade.md).
+
 `serverpod upgrade` updates the Serverpod CLI to the latest version.
 
 For the version-specific steps when moving between major releases, see the [Upgrade to 4.0](https://docs.serverpod.dev/4.1.0/upgrading/upgrade-to-four.md) guide.

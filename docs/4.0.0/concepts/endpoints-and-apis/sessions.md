@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/concepts/endpoints-and-apis/sessions
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/endpoints-and-apis/sessions.md).
+
 Every endpoint method receives a `Session` object. It is the entry point for the database, cache, file storage, and messaging system. Serverpod creates and closes sessions automatically for endpoint calls. For background work, you create one yourself, most easily with [`withSession`](#create-a-session-for-background-work).
 
 :::note

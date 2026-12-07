@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.8.0/serverpod-mini
 
+This is documentation for Serverpod 2.8.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 ## Serverpod or Serverpod Mini?
 
 Serverpod Mini is a lightweight version of Serverpod that is perfect for small projects or when you want to try out Serverpod without setting up a Postgres database. If you start with Mini, you can upgrade to the full version of Serverpod anytime.

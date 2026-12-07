@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.9.0/concepts/authentication/working-with-users
 
+This is documentation for Serverpod 2.9.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/working-with-users.md).
+
 It's a common task to read or update user information on your server. You can always retrieve the id of a signed-in user through the session object.
 
 ```dart

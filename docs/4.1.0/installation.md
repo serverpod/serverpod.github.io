@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/installation
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/installation.md).
+
 ### Set up with an AI agent
 
 If you use a coding agent such as Claude Code, Cursor, or Codex, you can configure your development environment with it. Give it this prompt, and the agent will install only what is missing and verify the results.

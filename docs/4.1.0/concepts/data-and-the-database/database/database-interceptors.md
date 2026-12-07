@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/data-and-the-database/database/database-interceptors
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/data-and-the-database/database/database-interceptors.md).
+
 A database interceptor lets you wrap every database operation of a session in the same behavior, such as query tracing, tenant scoping, or a guard that rejects writes in a protected environment. Serverpod calls the interceptor once when it creates a session, passing the session and the framework database, and whatever the interceptor returns becomes `session.db` for the rest of that session.
 
 Register the interceptor when you construct `Serverpod`:

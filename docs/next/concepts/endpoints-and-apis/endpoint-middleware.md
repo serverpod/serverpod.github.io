@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/endpoints-and-apis/endpoint-middleware
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/endpoints-and-apis/endpoint-middleware.md).
+
 Middleware wraps every request to the API server, before and after your endpoints, making it suitable for logging, caching, and rate limiting. Serverpod middleware follows the middleware interface of [Relic](https://docs.dartrelic.dev/reference/middleware), the HTTP server framework Serverpod is built on. To add middleware to web server routes instead, scoped to path prefixes, see [Web server middleware](https://docs.serverpod.dev/next/concepts/web-server/web-server-middleware.md).
 
 ## Add middleware to your server

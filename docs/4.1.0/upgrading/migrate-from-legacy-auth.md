@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/upgrading/migrate-from-legacy-auth
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/upgrading/migrate-from-legacy-auth.md).
+
 This guide is for apps still running `serverpod_auth_server` on Serverpod 3.4 or later. At the end, your server runs the new modular auth stack. Email users sign in with their old passwords, and existing sessions keep working. Plan for about an hour, plus migration runtime.
 
 Two limits apply:

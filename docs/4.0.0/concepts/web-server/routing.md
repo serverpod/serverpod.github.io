@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/concepts/web-server/routing
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/web-server/routing.md).
+
 Routing decides which of your `Route` classes answers an incoming HTTP request. This page covers the matching rules, HTTP method filtering, path parameters, wildcards, fallback handling, and virtual hosts.
 
 ## Route classes

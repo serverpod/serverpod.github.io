@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/operations/logging
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/operations/logging.md).
+
 Logging is how you find out what your server did after it did it: which calls ran, which queries were slow, and what failed. Serverpod records this for you, and you add your own messages on top.
 
 There are three kinds of record, and the difference matters for everything below:

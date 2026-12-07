@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/deployments/custom-hosting/hosting-elsewhere
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/deployments/custom-hosting/hosting-elsewhere.md).
+
 You can host Serverpod anywhere, running Dart directly or through a Docker container.
 
 ## Required services

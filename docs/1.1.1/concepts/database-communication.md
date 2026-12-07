@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/1.1.1/concepts/database-communication
 
+This is documentation for Serverpod 1.1.1, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Serverpod makes it easy to communicate with your database using strictly typed objects without a single SQL line. But, if you need to do more complex tasks, you can always do direct SQL calls. You define your database mappings right in the protocol yaml files.
 
 ## Database mappings

@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.7.0/concepts/authentication/setup
 
+This is documentation for Serverpod 2.7.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/setup.md).
+
 Serverpod comes with built-in user management and authentication. It is possible to build a [custom authentication implementation](https://docs.serverpod.dev/2.7.0/concepts/authentication/custom-overrides.md), but the recommended way to authenticate users is to use the `serverpod_auth` module. The module makes it easy to authenticate with email or social sign-ins and currently supports signing in with email, Google, Apple, and Firebase.
 
 Future versions of the authentication module will include more options. If you write another authentication module, please consider [contributing](https://docs.serverpod.dev/contribute.md) your code.

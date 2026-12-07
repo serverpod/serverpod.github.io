@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/operations/exception-monitoring
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/operations/exception-monitoring.md).
+
 When something throws in production you want to hear about it without reading log tables. Serverpod can hand every exception to code you provide, so you can forward it to a monitoring service such as [Sentry](https://sentry.io/), [Highlight](https://www.highlight.io/), or [Datadog](https://www.datadoghq.com/).
 
 This works for exceptions thrown in your own code and for exceptions the framework raises itself, including failures during startup and shutdown.

@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/concepts/authentication/providers/google/troubleshooting
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/providers/google/troubleshooting.md).
+
 This page helps you identify common Sign in with Google failures, explains why they occur, and shows how to resolve them. For platform-specific issues with the underlying Flutter package, see the [google\_sign\_in\_android troubleshooting guide](https://pub.dev/packages/google_sign_in_android#troubleshooting).
 
 ## Setup checklist

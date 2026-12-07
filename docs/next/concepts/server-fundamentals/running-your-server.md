@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/server-fundamentals/running-your-server
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/server-fundamentals/running-your-server.md).
+
 As you build, one command runs your server, database, and app together. When you save a file, it regenerates code and hot reloads your running server and app. The `serverpod start` command generates the latest code first, then runs everything inside a single interactive terminal.
 
 Run it from your project's root folder or one of its package folders:

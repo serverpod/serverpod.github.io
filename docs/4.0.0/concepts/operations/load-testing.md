@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/concepts/operations/load-testing
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/operations/load-testing.md).
+
 You need to know what happens when many clients call your backend at once: whether latency climbs, whether the database pool saturates, and whether errors appear before you ship. Serverpod does not ship a load-testing tool, so you drive the same HTTP API your generated client uses (with Locust, or with that client itself) against a production-like server, then read Insights, health probes, session logs, and Postgres.
 
 The [test tools](https://docs.serverpod.dev/4.0.0/concepts/testing/get-started.md) are a different job. They boot an in-process server in `test` mode and roll the database back after each test, which is how you check correctness, not throughput.

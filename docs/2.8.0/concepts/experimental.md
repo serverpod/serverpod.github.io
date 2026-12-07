@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.8.0/concepts/experimental
 
+This is documentation for Serverpod 2.8.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 :::warning
 Be cautious when using experimental features in production environments, as their stability is uncertain and they may receive breaking changes in upcoming releases.
 :::

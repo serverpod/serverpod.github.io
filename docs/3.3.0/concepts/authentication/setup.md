@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.3.0/concepts/authentication/setup
 
+This is documentation for Serverpod 3.3.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/setup.md).
+
 Serverpod comes with built-in user management and authentication. It is possible to build a [custom authentication implementation](https://docs.serverpod.dev/3.3.0/concepts/authentication/custom-overrides.md), but the recommended way to authenticate users is to use the `serverpod_auth_idp` module. The module makes it easy to authenticate with email, social sign-ins and more.
 
 The list of identity providers is continuously growing and new providers are added as they are developed. If you want to contribute a new provider, please consider [contributing](https://docs.serverpod.dev/contribute.md) your code. See the [identity providers configuration](#identity-providers-configuration) section for details on all available providers.

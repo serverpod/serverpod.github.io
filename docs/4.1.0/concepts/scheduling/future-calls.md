@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/scheduling/future-calls
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/scheduling/future-calls.md).
+
 A future call is a method that Serverpod runs later. You define it on a class, generate the type-safe code, and schedule it from anywhere you have access to the server. This page covers the one-off cases: run once after a delay, or once at a specific time. For repeating schedules, see [Recurring tasks](https://docs.serverpod.dev/4.1.0/concepts/scheduling/recurring-tasks.md).
 
 ## Define a future call

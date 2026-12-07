@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/cli/env_vars
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/cli/env_vars.md).
+
 These environment variables affect the `serverpod` command:
 
 - **`SERVERPOD_HOME`** points to the Serverpod framework directory. It is only required when running the CLI in development mode, from a checkout of the Serverpod repository. A normal installation does not need it.

@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.0.0/concepts/authentication/token-managers/server-side-sessions-token-manager
 
+This is documentation for Serverpod 3.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/token-managers/server-side-sessions-token-manager.md).
+
 The `ServerSideSessionsTokenManager` uses session-based tokens stored in the database. This token manager provides:
 
 - Stateful authentication (database queries for validation).

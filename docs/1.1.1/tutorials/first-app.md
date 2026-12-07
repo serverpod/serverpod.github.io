@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/1.1.1/tutorials/first-app
 
+This is documentation for Serverpod 1.1.1, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 You will build a simple note-taking app in this tutorial. You will learn the fundamental building blocks of Serverpod that enable you to create powerful and scalable server-side applications with ease.
 
 We are assuming you have all the tools setup and ready to go. If not, please follow the [Installing Serverpod](https://docs.serverpod.dev/) guide to get up and running.

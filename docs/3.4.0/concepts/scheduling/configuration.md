@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.4.0/concepts/scheduling/configuration
 
+This is documentation for Serverpod 3.4.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/scheduling/configuration.md).
+
 Future calls can be configured using options defined in the configuration files or environment variables. For a detailed list of configuration options, refer to the [Configuration](https://docs.serverpod.dev/3.4.0/concepts/configuration.md) page.
 
 Below is an example of how you can configure future calls in a YAML file:

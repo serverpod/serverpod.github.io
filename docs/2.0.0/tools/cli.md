@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.0.0/tools/cli
 
+This is documentation for Serverpod 2.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 The Serverpod Command Line Interface (CLI) provides a suite of tools to facilitate Serverpod development. Here's a detailed breakdown of its usage, global options, and available commands:
 
 ## Usage

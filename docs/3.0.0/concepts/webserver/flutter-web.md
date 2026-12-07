@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.0.0/concepts/webserver/flutter-web
 
+This is documentation for Serverpod 3.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Serverpod can serve your Flutter web application directly, allowing you to host both your API and web frontend from the same server. `FlutterRoute` handles the specifics of serving Flutter web apps, including WASM multi-threading headers and SPA-style routing.
 
 ## Basic setup

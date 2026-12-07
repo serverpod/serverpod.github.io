@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.9.0/concepts/testing/get-started
 
+This is documentation for Serverpod 2.9.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/testing/get-started.md).
+
 Serverpod provides simple but feature rich test tools to make testing your backend a breeze.
 
 :::info

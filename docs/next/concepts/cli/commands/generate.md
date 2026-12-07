@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/cli/commands/generate
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/cli/commands/generate.md).
+
 `serverpod generate` reads your model and endpoint definitions and generates the server and client Dart code that connects them. Run it whenever you add or change a model or an endpoint.
 
 Pass `--watch` to regenerate automatically as you edit, or `--force` to rebuild after hand-editing generated files. For what gets generated, see [Working with endpoints](https://docs.serverpod.dev/next/concepts/endpoints-and-apis.md) and [Models](https://docs.serverpod.dev/next/concepts/data-and-the-database/models.md).

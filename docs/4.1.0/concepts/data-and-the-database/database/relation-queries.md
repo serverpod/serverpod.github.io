@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/data-and-the-database/database/relation-queries
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/data-and-the-database/database/relation-queries.md).
+
 The Serverpod query framework supports filtering on, sorting on, and including relational data structures. In SQL this is often achieved using a join operation. The functionality is available if there exists any [one-to-one](https://docs.serverpod.dev/4.1.0/concepts/data-and-the-database/database/relations/one-to-one.md) or [one-to-many](https://docs.serverpod.dev/4.1.0/concepts/data-and-the-database/database/relations/one-to-many.md) object relations between two models.
 
 ## Include relational data

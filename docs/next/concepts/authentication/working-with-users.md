@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/authentication/working-with-users
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/working-with-users.md).
+
 The authentication module provides convenient ways to work with your authenticated users and their related profile data.
 
 ## Authenticated users

@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.3.0/tutorials/real-time-communication
 
+This is documentation for Serverpod 2.3.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/tutorials/real-time-communication.md).
+
 Have you ever found real-time communication in apps challenging? It doesn't have to be. Today, we're diving into how to build a collaborative drawing experience using Flutter and Serverpod. We'll call our app Pixorama - a fun and interactive project inspired by Reddit's r/place. Pixorama lets users draw together on a shared grid, with every pixel placed updating in real-time across all connected devices.
 
 [Watch the video](https://www.youtube-nocookie.com/embed/iCDeAvuMj8I)

@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/contribute
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/contribute.md).
+
 Serverpod is built by the community, for the community. We believe the best software comes from collaboration, where many people contribute their ideas and skills. That's why we strive to make contributing as easy as possible and share our plans for future development in our public roadmap.
 
 [Watch the video](https://www.youtube-nocookie.com/embed/V3CqPx4jykE)

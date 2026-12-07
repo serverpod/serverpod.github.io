@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/data-and-the-database/database/offline-sync/spaces
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/spaces.md).
+
 Every synced row belongs to one space. A space's members are the users who sync its rows. To share data, your server creates a shared space and gives users a role in it. Their devices then write rows into that space.
 
 ## Personal and shared spaces

@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/concepts/lookups/experimental-and-legacy-features
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/lookups/experimental-and-legacy-features.md).
+
 Most Serverpod features are stable. An experimental feature can change in a breaking way, or be removed, in a future version. A legacy feature keeps working, and new projects use its replacement.
 
 Each feature below links to the page that documents it:

@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/endpoints-and-apis/caching
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/endpoints-and-apis/caching.md).
+
 Some work is expensive to repeat: a query that joins several tables, a result assembled from many rows, or a value fetched from another service. Caching stores the result under a key so the next request can read it back instead of doing the work again.
 
 Serverpod's caches are reached from the [`Session`](https://docs.serverpod.dev/4.1.0/concepts/endpoints-and-apis/sessions.md) object, alongside the database and messaging. Anything you cache must be serializable: the primitives (`int`, `String`, `bool`, `double`, `DateTime`, `Duration`, `ByteData`, `UuidValue`, `Uri`, `BigInt`), collections of them, and your own [models](https://docs.serverpod.dev/4.1.0/concepts/data-and-the-database/models.md). Use a model rather than a hand-written class: one with a `toJson` stores fine and throws on read, one without fails immediately with `JsonUnsupportedObjectError`.

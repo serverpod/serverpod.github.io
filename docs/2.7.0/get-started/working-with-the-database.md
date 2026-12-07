@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.7.0/get-started/working-with-the-database
 
+This is documentation for Serverpod 2.7.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 In this section, we will build upon the models we created in the previous section and add a database to store our favorite recipes that we create in the app.
 
 ## Object relation mapping

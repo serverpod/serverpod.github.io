@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.0.0/concepts/caching
 
+This is documentation for Serverpod 3.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Accessing the database can be expensive for complex queries or if you need to run many different queries for a specific task. Serverpod makes it easy to cache frequently requested objects in the memory of your server. Any serializable object can be cached. Objects can be stored in the Redis cache if your Serverpod is hosted across multiple servers in a cluster.
 
 Caches can be accessed through the `Session` object. This is an example of an endpoint method for requesting data about a user:

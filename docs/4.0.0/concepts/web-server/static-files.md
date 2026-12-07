@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/concepts/web-server/static-files
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/web-server/static-files.md).
+
 The `StaticRoute` class serves files from disk: images, CSS, JavaScript, fonts, or any other asset, with automatic content-type detection for common file formats. This page covers serving directories and single files, cache headers, and cache busting.
 
 ## Serving static files

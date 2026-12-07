@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.4.0/concepts/database/raw-access
 
+This is documentation for Serverpod 2.4.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 The library provides methods to execute raw SQL queries directly on the database for advanced scenarios.
 
 ## `unsafeQuery`

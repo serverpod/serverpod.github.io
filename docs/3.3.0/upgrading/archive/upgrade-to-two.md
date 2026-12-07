@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.3.0/upgrading/archive/upgrade-to-two
 
+This is documentation for Serverpod 3.3.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/upgrading/archive/upgrade-to-two.md).
+
 ## Changes to authentication
 
 The base auth implementation has been removed from Serverpod core and moved into the `serverpod_auth` package. If you are not using authentication at all this change does not impact you. If you are using the auth module already the transition is simple.

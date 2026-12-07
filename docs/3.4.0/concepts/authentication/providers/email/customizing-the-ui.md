@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.4.0/concepts/authentication/providers/email/customizing-the-ui
 
+This is documentation for Serverpod 3.4.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/providers/email/customizing-the-ui.md).
+
 When using the email identity provider, you can customize the UI to your liking. You can use the `EmailSignInWidget` to display the email authentication flow in your own custom UI, or you can use the `EmailAuthController` to build a completely custom authentication interface.
 
 :::info

@@ -22,8 +22,8 @@
 
 
 <script src="https://widget.kapa.ai/kapa-widget.bundle.js" data-website-id="9ae02024-c2cf-4f58-b2d9-7ca3961dc1ef" data-project-name="Serverpod" data-project-color="#020F24" data-project-logo="https://avatars.githubusercontent.com/u/48181558?s=200&amp;v=4" async></script><link rel="stylesheet" href="/assets/css/styles.eb04832b.css">
-<script src="/assets/js/runtime~main.4fdd6744.js" defer="defer"></script>
-<script src="/assets/js/main.9d81e895.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.08287017.js" defer="defer"></script>
+<script src="/assets/js/main.30fc47f8.js" defer="defer"></script>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WG5VRRKX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -37,8 +37,9 @@
 <p>The server directory is auto-detected from the current working directory. Pass <code>--server-dir</code> explicitly in monorepos that contain more than one server project.</p>
 <p>The bridge drives a running session, so start one with <code>serverpod start</code> before asking an agent to use these tools. The bridge itself can stay connected while the session stops and starts.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="set-up-your-editor">Set up your editor<a href="#set-up-your-editor" class="hash-link" aria-label="Direct link to Set up your editor" title="Direct link to Set up your editor" translate="no">​</a></h2>
-<p>The <code>serverpod create</code> command writes the MCP configuration for the editors you select, so a new project needs no manual setup. Run <code>serverpod create .</code> in an existing project to add the same files.</p>
+<p>The <code>serverpod create</code> command writes the MCP configuration for the editors you select, so a new project needs no manual setup. Each editor gets its own file:</p>
 <table><thead><tr><th>Editor</th><th>File</th></tr></thead><tbody><tr><td>Claude</td><td><code>.mcp.json</code></td></tr><tr><td>Cursor</td><td><code>.cursor/mcp.json</code></td></tr><tr><td>VS Code</td><td><code>.vscode/mcp.json</code></td></tr><tr><td>Antigravity</td><td><code>.agents/plugins/serverpod-local/mcp_config.json</code></td></tr><tr><td>Codex</td><td><code>.codex/config.toml</code></td></tr><tr><td>OpenCode</td><td><code>opencode.json</code></td></tr></tbody></table>
+<p>For an existing project, register the servers by hand as described in <a class="" href="/4.0.0/upgrading/upgrade-to-four#register-the-mcp-servers">Register the MCP servers</a>. Don&#x27;t run <code>serverpod create .</code> there, because it overwrites your server and config files.</p>
 <p>In Cursor, once the file is created, open <strong>Customize</strong> in the sidebar and click <strong>MCPs</strong>. There, make sure both the <code>serverpod</code> and <code>dart</code> servers are turned on.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="set-up-any-other-mcp-client">Set up any other MCP client<a href="#set-up-any-other-mcp-client" class="hash-link" aria-label="Direct link to Set up any other MCP client" title="Direct link to Set up any other MCP client" translate="no">​</a></h3>
 <p>Serverpod registers two servers, its own bridge and the Dart MCP server. Any client that speaks MCP over stdio can run them, so write these two commands in whatever format your client expects.</p>

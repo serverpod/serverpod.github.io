@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/upgrading/upgrade-to-postgis
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/upgrading/upgrade-to-postgis.md).
+
 New Serverpod projects already include PostGIS, both in the embedded PostgreSQL and in the Docker image. This guide is for older Docker setups and external PostgreSQL servers. To use geography fields in your models there, you need a PostgreSQL instance with the PostGIS extension installed.
 
 :::info

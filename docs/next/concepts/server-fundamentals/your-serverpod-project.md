@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/server-fundamentals/your-serverpod-project
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/server-fundamentals/your-serverpod-project.md).
+
 A Serverpod project is one workspace holding three Dart packages: your server, a generated client, and your Flutter app. You write data models and endpoints on the server; Serverpod generates everything between them, so your app calls the server through typed Dart methods instead of hand-written networking code. Knowing what lives where makes every other page in this section easier to follow.
 
 Running `serverpod create myproject` generates one workspace with three packages:

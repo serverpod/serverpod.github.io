@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/endpoints-and-apis/streaming
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/endpoints-and-apis/streaming.md).
+
 Some features need the server to push data to the app the moment it changes: chat, multiplayer games, live dashboards. Streaming methods cover this: an endpoint method that returns or receives a Dart `Stream`, transmitted over a shared WebSocket connection that Serverpod manages for you.
 
 For a real-world example, check out [Pixorama](https://pixorama.live). It's a multi-user drawing experience that showcases Serverpod's real-time capabilities. Its complete source code is available.

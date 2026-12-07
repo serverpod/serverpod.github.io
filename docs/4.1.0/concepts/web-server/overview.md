@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/web-server/overview
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/web-server/overview.md).
+
 Serverpod comes with a built-in web server that runs beside the API server. It serves anything that speaks plain HTTP: REST APIs and webhooks, static files, server-rendered HTML with templates or [Jaspr](https://jaspr.site), and single-page apps including Flutter web. Web requests get the same [`Session`](https://docs.serverpod.dev/4.1.0/concepts/endpoints-and-apis/sessions.md) your endpoint methods receive, with full access to your database and business logic. The web server is built on the [Relic](https://github.com/serverpod/relic) framework, and its routing engine, middleware system, and typed headers are available directly.
 
 The web server and the API server answer different callers. [Endpoints](https://docs.serverpod.dev/4.1.0/concepts/endpoints-and-apis.md) are the typed methods your own app calls through the generated client. Web server **routes** serve everyone else: browsers, webhooks, third-party services, and anything that needs a URL. If you are building a feature for your Flutter app, write an endpoint. If something outside your app needs to reach your server over HTTP, write a route.

@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.4.0/concepts/authentication/providers/firebase/admin-operations
 
+This is documentation for Serverpod 3.4.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/providers/firebase/admin-operations.md).
+
 The Firebase identity provider provides admin operations through `FirebaseIdpAdmin` for managing Firebase-authenticated accounts. These operations are useful for administrative tasks and account management.
 
 ## Accessing the FirebaseIdpAdmin

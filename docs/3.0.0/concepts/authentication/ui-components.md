@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.0.0/concepts/authentication/ui-components
 
+This is documentation for Serverpod 3.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/ui-components.md).
+
 The authentication system provides a comprehensive set of UI components and controllers for building authentication interfaces. These components handle the complete authentication flow, including sign-in, registration, and password management.
 
 ## Overview

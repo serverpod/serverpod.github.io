@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.5.0/deployments/deploying-to-gcr-console
 
+This is documentation for Serverpod 2.5.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 If your server does not maintain a state and you aren't using future calls, running your Serverpod on Google Cloud Run can be a great option. Cloud Run is the easiest way to deploy your server but may be less flexible as your application grows. Check the [Choosing deployment strategy](https://docs.serverpod.dev/2.5.0/deployments/deployment-strategy.md) page for more information on choosing the best solution for your needs.
 
 ## Before you begin

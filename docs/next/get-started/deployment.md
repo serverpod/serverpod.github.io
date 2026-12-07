@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/get-started/deployment
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/get-started/deployment.md).
+
 Your recipe app runs locally. The last step is to put it online. The recommended path is [Serverpod Cloud](https://docs.serverpod.dev/cloud.md), which hosts your server and database with zero configuration.
 
 ## Deploy to Serverpod Cloud

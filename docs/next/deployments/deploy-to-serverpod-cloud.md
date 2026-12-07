@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/deployments/deploy-to-serverpod-cloud
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/deployments/deploy-to-serverpod-cloud.md).
+
 [Serverpod Cloud](https://docs.serverpod.dev/cloud.md) is the recommended way to host a Serverpod server. It is a fully managed platform built and maintained by the Serverpod team, designed specifically for Serverpod apps. You deploy in minutes with zero configuration, and there is no VM setup, container configuration, or infrastructure to orchestrate yourself.
 
 :::info

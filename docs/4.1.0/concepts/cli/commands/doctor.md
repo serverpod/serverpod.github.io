@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/cli/commands/doctor
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/cli/commands/doctor.md).
+
 The `serverpod doctor` command checks that Flutter, Dart, Git, and the Serverpod CLI are installed in compatible versions and selected by your `PATH`, and that pub.dev is reachable. For each check that fails, it prints what to do about it.
 
 The command exits with an error when any check fails. Pass `--json` to get the results as JSON, for example in a script.

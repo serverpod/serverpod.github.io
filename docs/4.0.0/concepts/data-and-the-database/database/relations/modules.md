@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/concepts/data-and-the-database/database/relations/modules
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/data-and-the-database/database/relations/modules.md).
+
 Serverpod [modules](https://docs.serverpod.dev/4.0.0/concepts/server-fundamentals/modules.md) usually come with predefined tables and data structures. Sometimes it can be useful to extend them with your data structures by creating a relation to the module tables. Relations to modules come with a restriction: you do not own the module's table definition, so you cannot change its structure.
 
 Since you do not directly control the models inside the modules, it is recommended to create a so-called "bridge" table linking the module's model to your own. This is set up the same way as a normal [one-to-one](https://docs.serverpod.dev/4.0.0/concepts/data-and-the-database/database/relations/one-to-one.md) relation. For example, to attach your own profile data to the signed-in user from the [authentication module](https://docs.serverpod.dev/4.0.0/concepts/authentication/basics.md):

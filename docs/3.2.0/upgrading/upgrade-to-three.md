@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.2.0/upgrading/upgrade-to-three
 
+This is documentation for Serverpod 3.2.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 :::note
 The new authentication module has separate migration documentation. This guide covers only core framework changes.
 :::

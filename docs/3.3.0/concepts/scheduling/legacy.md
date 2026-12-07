@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.3.0/concepts/scheduling/legacy
 
+This is documentation for Serverpod 3.3.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 :::warning
 This approach is error prone since it involves manually registering and scheduling future calls using string identifiers. The recommended way to interact with the future calls feature is through the [type-safe API](https://docs.serverpod.dev/3.3.0/concepts/scheduling/setup.md).
 :::

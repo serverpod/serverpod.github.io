@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/concepts/testing/writing-tests
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/testing/writing-tests.md).
+
 Every test you write with the test tools uses the same few pieces. The `withServerpod` callback hands you two of them:
 
 - **`sessionBuilder`** describes the server state a call runs under, such as who is signed in. You pass it to endpoint calls, and you can build it into a `Session` when you need one directly.

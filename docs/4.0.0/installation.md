@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/installation
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/installation.md).
+
 ### Install with one command (macOS and Linux)
 
 On macOS (Apple silicon) and Linux (x86\_64), one command sets up everything Serverpod needs:

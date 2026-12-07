@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.1.0/concepts/file-uploads
 
+This is documentation for Serverpod 2.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Serverpod has built-in support for handling file uploads. Out of the box, your server is configured to use the database for storing files. This works well for testing but may not be performant in larger-scale applications. You should set up your server to use Google Cloud Storage or S3 in production scenarios.
 
 ## How to upload a file

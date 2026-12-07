@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.3.0/tools/insights
 
+This is documentation for Serverpod 3.3.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/tools/insights.md).
+
 Serverpod has a companion app. It is currently available for Mac and Windows, but Linux is coming soon. The app has support for viewing your server's logs and health metrics, but we are adding many more features in version 1.2. You must use a version of the app that matches the version of Serverpod you use in your project, or not all features may work correctly.
 
 ![Serverpod Insights](https://docs.serverpod.dev/img/serverpod-insights.webp)

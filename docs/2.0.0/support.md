@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.0.0/support
 
+This is documentation for Serverpod 2.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/support.md).
+
 If you get stuck, you can get support through our Github community. The authors of Serverpod are checking in pretty much every day and helping out as much as we can.
 
 **[You find the public discussion board here.](https://github.com/serverpod/serverpod/discussions)**

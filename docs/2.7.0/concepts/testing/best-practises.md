@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.7.0/concepts/testing/best-practises
 
+This is documentation for Serverpod 2.7.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 ## Imports
 
 While it's possible to import types and test helpers from the `serverpod_test`, it's completely redundant. The generated file exports everything that is needed. Adding an additional import is just unnecessary noise and will likely also be flagged as duplicated imports by the Dart linter.

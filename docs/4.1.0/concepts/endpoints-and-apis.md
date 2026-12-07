@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/endpoints-and-apis
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/endpoints-and-apis.md).
+
 Endpoints are how your app talks to your server: you write a method on the server, and Serverpod generates a typed Dart method your app calls directly, with no REST layer, JSON parsing, or API contract to maintain. This page covers defining endpoints, calling them from your app, and pointing the app at each environment. The rest of this section builds on it, page by page: [sessions](https://docs.serverpod.dev/4.1.0/concepts/endpoints-and-apis/sessions.md), [error handling](https://docs.serverpod.dev/4.1.0/concepts/endpoints-and-apis/error-handling-and-exceptions.md), [streaming](https://docs.serverpod.dev/4.1.0/concepts/endpoints-and-apis/streaming.md), [server events](https://docs.serverpod.dev/4.1.0/concepts/endpoints-and-apis/server-events.md), and [file uploads](https://docs.serverpod.dev/4.1.0/concepts/endpoints-and-apis/file-uploads.md). See [Related](#related) for the full map.
 
 For the client code to be generated:

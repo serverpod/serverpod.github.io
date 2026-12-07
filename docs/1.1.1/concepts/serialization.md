@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/1.1.1/concepts/serialization
 
+This is documentation for Serverpod 1.1.1, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Serverpod makes it easy to generate serializable classes that can be passed between server and client or used to communicate with the database.
 
 ## Serverpod's native serialization

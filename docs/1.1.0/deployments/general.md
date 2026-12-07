@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/1.1.0/deployments/general
 
+This is documentation for Serverpod 1.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 You can host Serverpod anywhere, running Dart directly or through a Docker container. This page contains helpful information if you want to deploy Serverpod on a custom platform.
 
 ## Required services

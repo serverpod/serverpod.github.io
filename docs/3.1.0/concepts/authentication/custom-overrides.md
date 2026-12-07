@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.1.0/concepts/authentication/custom-overrides
 
+This is documentation for Serverpod 3.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/custom-overrides.md).
+
 It is recommended to use the `serverpod_auth_idp` package but if you have special requirements not fulfilled by it, you can implement your authentication module. Serverpod is designed to make it easy to add custom authentication overrides.
 
 ## Server setup

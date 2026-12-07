@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/get-started/models-and-data
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/get-started/models-and-data.md).
+
 On the [previous page](https://docs.serverpod.dev/next/get-started/creating-endpoints.md) your endpoint returned a plain string. Here you'll define a `Recipe` model so the server returns structured, typed data instead. You define the model once in YAML, and Serverpod generates the Dart class plus all the serialization needed between server and client.
 
 Keep `serverpod start` running from the previous page.

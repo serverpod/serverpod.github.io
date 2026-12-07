@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/cli/commands/quickstart
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/cli/commands/quickstart.md).
+
 `serverpod quickstart` creates a new Serverpod project with a small set of options, suited to a quick experiment or a simple app. It is a streamlined version of `serverpod create`.
 
 Choose a template with `--template`:

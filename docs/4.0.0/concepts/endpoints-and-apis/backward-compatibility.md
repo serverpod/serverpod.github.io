@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/concepts/endpoints-and-apis/backward-compatibility
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/endpoints-and-apis/backward-compatibility.md).
+
 As your app evolves, features will be added or changed. Your users may still run older versions of the app, since not everyone updates and app store updates take time. Therefore it may be essential to make updates to your server compatible with older app versions.
 
 Following a simple set of rules, your server will stay compatible with older app versions:

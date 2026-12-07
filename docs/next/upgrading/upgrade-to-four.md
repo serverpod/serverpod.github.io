@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/upgrading/upgrade-to-four
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/upgrading/upgrade-to-four.md).
+
 Serverpod 4.0 (Jetstream) adds `serverpod start`, one command that runs your server, database, and Flutter app together with hot reload. Upgrade your 3.4 project to 4.0, then run it with `serverpod start`.
 
 The upgrade itself takes about 15 minutes: update the CLI and your dependencies, regenerate your code, and create one migration.

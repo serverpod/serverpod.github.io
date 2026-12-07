@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/upgrading/archive/upgrade-to-three
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/upgrading/archive/upgrade-to-three.md).
+
 :::note
 The new authentication module has separate migration documentation. This guide covers only core framework changes.
 :::

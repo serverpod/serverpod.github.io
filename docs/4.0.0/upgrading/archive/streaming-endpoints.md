@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/upgrading/archive/streaming-endpoints
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/upgrading/archive/streaming-endpoints.md).
+
 :::warning
 Streaming endpoints were deprecated in Serverpod 3.0 and removed in 4.0. Use [streaming methods](https://docs.serverpod.dev/4.0.0/concepts/endpoints-and-apis/streaming.md#streaming-methods) instead. This page documents the old API for projects that have not ported off it yet.
 :::

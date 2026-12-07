@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/operations/overview
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/operations/overview.md).
+
 Once your server is written, the work shifts from building features to running them. This section covers what you need after deployment: seeing what the server is doing, proving to a host that it is healthy, securing the traffic it accepts, finding out when something breaks, scaling past a single process, and measuring it under load.
 
 Everything here works the same whether you deploy to [Serverpod Cloud](https://docs.serverpod.dev/4.1.0/deployments/deploy-to-serverpod-cloud.md) or [host it yourself](https://docs.serverpod.dev/4.1.0/deployments/custom-hosting/choosing-a-strategy.md), though the two differ in how much is set up for you.

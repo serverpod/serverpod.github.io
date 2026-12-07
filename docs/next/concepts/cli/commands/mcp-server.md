@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/cli/commands/mcp-server
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/cli/commands/mcp-server.md).
+
 `serverpod mcp-server` starts a Model Context Protocol bridge to the `serverpod start` runner of a server project. An agent can use it to create and apply migrations, reload the server and Flutter app, and read logs.
 
 The server directory is auto-detected from the current working directory. Pass `--server-dir` explicitly in monorepos that contain more than one server project.
@@ -10,7 +12,7 @@ The bridge drives a running session, so start one with `serverpod start`, or wit
 
 ## Set up your editor
 
-The `serverpod create` command writes the MCP configuration for the editors you select, so a new project needs no manual setup. Run `serverpod create .` in an existing project to add the same files.
+The `serverpod create` command writes the MCP configuration for the editors you select, so a new project needs no manual setup. Each editor gets its own file:
 
 | Editor      | File                                              |
 | ----------- | ------------------------------------------------- |
@@ -20,6 +22,8 @@ The `serverpod create` command writes the MCP configuration for the editors you 
 | Antigravity | `.agents/plugins/serverpod-local/mcp_config.json` |
 | Codex       | `.codex/config.toml`                              |
 | OpenCode    | `opencode.json`                                   |
+
+For an existing project, register the servers by hand as described in [Register the MCP servers](https://docs.serverpod.dev/next/upgrading/upgrade-to-four.md#register-the-mcp-servers). Don't run `serverpod create .` there, because it overwrites your server and config files.
 
 In Cursor, once the file is created, open **Customize** in the sidebar and click **MCPs**. There, make sure both the `serverpod` and `dart` servers are turned on.
 

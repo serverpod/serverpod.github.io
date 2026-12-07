@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.0.0/concepts/webserver/single-page-apps
 
+This is documentation for Serverpod 3.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Single Page Applications (SPAs) handle routing on the client side, which requires special server configuration. When users navigate to a route like `/dashboard` or `/settings`, the browser requests that path from the server. Since these aren't real files, the server needs to return the main `index.html` file so the client-side router can handle the route.
 
 Serverpod provides `SpaRoute` to handle this pattern automatically.

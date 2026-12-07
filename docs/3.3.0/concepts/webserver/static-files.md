@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.3.0/concepts/webserver/static-files
 
+This is documentation for Serverpod 3.3.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Static assets like images, CSS, and JavaScript files are essential for web
 applications. The `StaticRoute.directory()` method makes it easy to serve entire
 directories with automatic content-type detection for common file formats.

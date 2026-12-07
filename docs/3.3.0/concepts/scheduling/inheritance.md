@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.3.0/concepts/scheduling/inheritance
 
+This is documentation for Serverpod 3.3.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/scheduling/inheritance.md).
+
 Inheritance gives you the possibility to modify the behavior of `FutureCall` classes defined in other Serverpod modules. If the parent `FutureCall` class was marked as `abstract`, no code is generated for it.
 
 Currently, there are the following possibilities to extend another `FutureCall` class:

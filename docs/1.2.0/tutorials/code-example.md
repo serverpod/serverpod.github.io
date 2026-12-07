@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/1.2.0/tutorials/code-example
 
+This is documentation for Serverpod 1.2.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Looking at examples can be a great way to learn. Here we collect samples created by the Serverpod team and the community.
 
 - **[Notes app](https://github.com/serverpod/notes)**: A simple note-taking app showcasing how to create and interact with endpoints and the database.

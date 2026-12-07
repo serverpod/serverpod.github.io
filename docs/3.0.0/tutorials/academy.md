@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.0.0/tutorials/academy
 
+This is documentation for Serverpod 3.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Welcome to Serverpod Academy. This is your gateway to mastering Serverpod through structured, hands-on learning experiences.
 
 :::warning

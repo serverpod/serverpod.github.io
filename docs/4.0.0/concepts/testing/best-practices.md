@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/concepts/testing/best-practices
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/testing/best-practices.md).
+
 ## Imports
 
 The generated test tools file re-exports the test helpers, so importing `serverpod_test` as well brings in the same names twice and adds noise for no gain.

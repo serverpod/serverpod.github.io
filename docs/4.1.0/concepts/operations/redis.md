@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.1.0/concepts/operations/redis
 
+This is documentation for Serverpod 4.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/operations/redis.md).
+
 Turn Redis on when more than one Serverpod instance must share a cache, pass messages, or revoke authentication together. Redis is optional. Without it, those features stay local to each process, so a second instance does not see the first instance's cache or events. This page covers enabling Redis, the password, the development Docker instance, and connecting a client such as RedisInsight. For using the cache and messages once Redis is up, see [Caching](https://docs.serverpod.dev/4.1.0/concepts/endpoints-and-apis/caching.md) and [Server events](https://docs.serverpod.dev/4.1.0/concepts/endpoints-and-apis/server-events.md).
 
 Whether a new project includes Redis configuration depends on how you created it:

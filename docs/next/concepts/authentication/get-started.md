@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/authentication/get-started
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/get-started.md).
+
 When you create a project with `serverpod create`, email sign-in is already built in. The server is configured, the database is ready, and your app is connected to it. You only need to turn on the sign-in screen and run the app.
 
 This guide walks you through that, then shows how to test signing up and signing in.

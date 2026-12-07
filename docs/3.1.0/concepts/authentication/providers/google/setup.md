@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/3.1.0/concepts/authentication/providers/google/setup
 
+This is documentation for Serverpod 3.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/providers/google/setup.md).
+
 To set up Sign in with Google, you will need a Google account for your organization and set up a new project. You will also need to add the `serverpod_auth_idp_flutter` package to your app and do some additional setup depending on each platform.
 
 :::note

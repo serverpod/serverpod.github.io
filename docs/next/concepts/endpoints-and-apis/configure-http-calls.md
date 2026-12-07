@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/endpoints-and-apis/configure-http-calls
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/endpoints-and-apis/configure-http-calls.md).
+
 Two situations call for customizing how your app sends requests: a web app that must include cookies on cross-origin calls, and apps that want the platform-native network stacks on iOS and Android. Both are handled by the `httpClientOverride` parameter on the generated `Client`, which swaps the underlying HTTP transport. The `serverUrl` in the examples below is the resolved server address from [calling endpoints](https://docs.serverpod.dev/next/concepts/endpoints-and-apis.md#call-an-endpoint-from-your-app).
 
 ## Include CORS credentials on web

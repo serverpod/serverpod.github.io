@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/4.0.0/concepts/lookups/model-reference
 
+This is documentation for Serverpod 4.0.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/lookups/model-reference.md).
+
 Every keyword available in a Serverpod model file, and whether it applies to a `class`, `exception`, or `enum`. For how each one works, see [Working with models](https://docs.serverpod.dev/4.0.0/concepts/data-and-the-database/models.md).
 
 | **Keyword**                                                                                                                                          | Note                                                                                                                                                                                                                                                                   | [class](https://docs.serverpod.dev/4.0.0/concepts/data-and-the-database/models.md#class) | [exception](https://docs.serverpod.dev/4.0.0/concepts/data-and-the-database/models.md#exception) | [enum](https://docs.serverpod.dev/4.0.0/concepts/data-and-the-database/models.md#enum) |

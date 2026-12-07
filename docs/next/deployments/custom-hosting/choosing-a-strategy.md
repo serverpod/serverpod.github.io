@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/deployments/custom-hosting/choosing-a-strategy
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/deployments/custom-hosting/choosing-a-strategy.md).
+
 You can run a Serverpod server anywhere that supports a Dart process or a Docker container: a managed server cluster, a serverless platform, or your own machine. This page covers the trade-offs. For the managed path, see [Serverpod Cloud](https://docs.serverpod.dev/cloud.md).
 
 ## Server cluster or serverless?

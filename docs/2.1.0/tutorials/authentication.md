@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/2.1.0/tutorials/authentication
 
+This is documentation for Serverpod 2.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
+
 Our comprehensive Authentication series is designed to guide you seamlessly through the process of setting up and utilizing the auth module within Serverpod. Each part of this series is tailored to introduce and explain different aspects of authentication, aiming to make it a straightforward process, regardless of your experience level. We recommend starting with the first one to complete the setup of the auth module before moving on to specific providers.
 
 - **[Setup & Email and Password](https://medium.com/serverpod/getting-started-with-serverpod-authentication-part-1-72c25280e6e9)**: This part covers the integration of the auth module into your project, and lays out the steps to establish Email and Password authentication.

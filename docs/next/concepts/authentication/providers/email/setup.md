@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/authentication/providers/email/setup
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/providers/email/setup.md).
+
 Sign in with Email offers two ways to sign in:
 
 - **One-time code.** The user enters their email and the code sent to it. A new email gets an account.

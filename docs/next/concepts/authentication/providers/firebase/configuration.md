@@ -2,6 +2,8 @@
 
 https://docs.serverpod.dev/next/concepts/authentication/providers/firebase/configuration
 
+This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/providers/firebase/configuration.md).
+
 This page covers additional configuration options for the Firebase identity provider beyond the basic setup.
 
 ## Loading credentials with FirebaseIdpConfig
