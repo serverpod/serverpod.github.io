@@ -22,7 +22,7 @@
 
 
 <script src="https://widget.kapa.ai/kapa-widget.bundle.js" data-website-id="9ae02024-c2cf-4f58-b2d9-7ca3961dc1ef" data-project-name="Serverpod" data-project-color="#020F24" data-project-logo="https://avatars.githubusercontent.com/u/48181558?s=200&amp;v=4" async></script><link rel="stylesheet" href="/assets/css/styles.eb04832b.css">
-<script src="/assets/js/runtime~main.a5b03fbf.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.34585cb0.js" defer="defer"></script>
 <script src="/assets/js/main.9d81e895.js" defer="defer"></script>
 </head>
 <body>
@@ -36,7 +36,7 @@
 <p>A delete hides a synced row instead of removing it, so the delete can sync to other devices and be undone. You can read hidden rows, list what users deleted, and restore rows.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-hides-a-row">What hides a row<a href="#what-hides-a-row" class="hash-link" aria-label="Direct link to What hides a row" title="Direct link to What hides a row" translate="no">​</a></h2>
 <p>A row is hidden for one of three reasons. Offline sync stores the reason as a <code>CrdtDataRowVisibility</code> value:</p>
-<table><thead><tr><th>Reason</th><th>Visibility</th></tr></thead><tbody><tr><td>A user deleted it, on any device.</td><td><code>userDelete</code></td></tr><tr><td>A user deleted its parent, and <code>Cascade</code> deleted it too.</td><td><code>userCascadeDelete</code></td></tr><tr><td>A merge hid it, because its parent was deleted on another device or is missing.</td><td><code>foreignKeyCascade</code></td></tr></tbody></table>
+<table><thead><tr><th>Reason</th><th><code>CrdtDataRowVisibility</code> value</th></tr></thead><tbody><tr><td>A user deleted it, on any device.</td><td><code>userDelete</code></td></tr><tr><td>A user deleted its parent, and <code>Cascade</code> deleted it too.</td><td><code>userCascadeDelete</code></td></tr><tr><td>A merge hid it, because its parent was deleted on another device or is missing.</td><td><code>foreignKeyCascade</code></td></tr></tbody></table>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="delete-rows">Delete rows<a href="#delete-rows" class="hash-link" aria-label="Direct link to Delete rows" title="Direct link to Delete rows" translate="no">​</a></h2>
 <p>Delete a synced row with the usual <a class="" href="/concepts/data-and-the-database/database/crud#delete">delete methods</a>, such as <code>deleteRow</code>. When the row is a parent, the relation&#x27;s <code>onDelete</code> action applies, as in any database:</p>
 <table><thead><tr><th><code>onDelete</code></th><th>When the parent has visible children</th></tr></thead><tbody><tr><td><code>Restrict</code>, <code>NoAction</code>, or none</td><td>The delete throws.</td></tr><tr><td><code>Cascade</code></td><td>The children are hidden too.</td></tr><tr><td><code>SetNull</code> or <code>SetDefault</code></td><td>Each child&#x27;s foreign key is set to <code>null</code> or its default, as an edit that syncs.</td></tr></tbody></table>

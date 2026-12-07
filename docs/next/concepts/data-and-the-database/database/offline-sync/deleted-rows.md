@@ -8,11 +8,11 @@ A delete hides a synced row instead of removing it, so the delete can sync to ot
 
 A row is hidden for one of three reasons. Offline sync stores the reason as a `CrdtDataRowVisibility` value:
 
-| Reason                                                                          | Visibility          |
-| ------------------------------------------------------------------------------- | ------------------- |
-| A user deleted it, on any device.                                               | `userDelete`        |
-| A user deleted its parent, and `Cascade` deleted it too.                        | `userCascadeDelete` |
-| A merge hid it, because its parent was deleted on another device or is missing. | `foreignKeyCascade` |
+| Reason                                                                          | `CrdtDataRowVisibility` value |
+| ------------------------------------------------------------------------------- | ----------------------------- |
+| A user deleted it, on any device.                                               | `userDelete`                  |
+| A user deleted its parent, and `Cascade` deleted it too.                        | `userCascadeDelete`           |
+| A merge hid it, because its parent was deleted on another device or is missing. | `foreignKeyCascade`           |
 
 ## Delete rows
 
