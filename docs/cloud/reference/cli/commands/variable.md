@@ -12,6 +12,8 @@ See [Passwords, secrets, and environment variables](https://docs.serverpod.dev/c
 Manage Serverpod Cloud environment variables and secrets for a project.
 
 Usage: scloud variable <subcommand> [arguments]
+
+Options:
 -h, --help    Print this usage information.
 
 Available subcommands:
@@ -21,7 +23,9 @@ Available subcommands:
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/variable
+
 
 ```
 
@@ -32,16 +36,24 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 ```console
 Lists all environment variables and secrets for the project.
 
-Usage: scloud variable list [arguments]
--h, --help                   Print this usage information.
--p, --project (mandatory)    The ID of the project.
-                             Can be omitted for existing projects that are linked (see the "project
-                             link" command) or if a global project context is set (see the "settings
-                             set projectContext" command).
+Usage: scloud variable list --project=<project>
+
+Options:
+-h, --help       Print this usage information.
+-p, --project    The ID of the project.
+                 Can be omitted for existing projects that are linked (see the "project link"
+                 command) or if a global project context is set (see the "settings set
+                 projectContext" command).
+                 env "SERVERPOD_CLOUD_PROJECT_ID"
+                 key "scloud:/project/projectId"
+                 key "settings:/project_context"
+                 (mandatory)
 
 Run "scloud help" to see global options.
 
+
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/variable
+
 
 ```
 
@@ -50,23 +62,30 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 ```console
 Set an environment variable or secret (create or update).
 
-Usage: scloud variable set [arguments]
--h, --help                   Print this usage information.
--p, --project (mandatory)    The ID of the project.
-                             Can be omitted for existing projects that are linked (see the "project
-                             link" command) or if a global project context is set (see the "settings
-                             set projectContext" command).
-    --name (mandatory)       The name of the environment variable. Can be passed as the first
-                             argument.
-    --[no-]secret            Store the value as a secret. The value is encrypted and masked. Without
-                             this flag the value is unmasked and visible.
+Usage: scloud variable set <name> (<value> | --from-file=<from-file>) --project=<project>
+       [--[no-]secret]
+
+Options:
+-h, --help       Print this usage information.
+-p, --project    The ID of the project.
+                 Can be omitted for existing projects that are linked (see the "project link"
+                 command) or if a global project context is set (see the "settings set
+                 projectContext" command).
+                 env "SERVERPOD_CLOUD_PROJECT_ID"
+                 key "scloud:/project/projectId"
+                 key "settings:/project_context"
+                 (mandatory)
+{0}, --name      The name of the environment variable. Can be passed as the first argument.
+                 (mandatory)
+--[no-]secret    Store the value as a secret. The value is encrypted and masked. Without this flag
+                 the value is unmasked and visible.
 
 Value
-    --value                  The value of the environment variable. Can be passed as the second
-                             argument.
-    --from-file              The name of the file with the environment variable value.
+{1}, --value     The value of the environment variable. Can be passed as the second argument.
+--from-file      The name of the file with the environment variable value.
 
 Run "scloud help" to see global options.
+
 
 
 Examples
@@ -86,6 +105,7 @@ Examples
 
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/variable
 
+
 ```
 
 #### `unset`
@@ -93,16 +113,23 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 ```console
 Remove an environment variable or secret.
 
-Usage: scloud variable unset [arguments]
--h, --help                   Print this usage information.
--p, --project (mandatory)    The ID of the project.
-                             Can be omitted for existing projects that are linked (see the "project
-                             link" command) or if a global project context is set (see the "settings
-                             set projectContext" command).
-    --name (mandatory)       The name of the environment variable. Can be passed as the first
-                             argument.
+Usage: scloud variable unset <name> --project=<project>
+
+Options:
+-h, --help       Print this usage information.
+-p, --project    The ID of the project.
+                 Can be omitted for existing projects that are linked (see the "project link"
+                 command) or if a global project context is set (see the "settings set
+                 projectContext" command).
+                 env "SERVERPOD_CLOUD_PROJECT_ID"
+                 key "scloud:/project/projectId"
+                 key "settings:/project_context"
+                 (mandatory)
+{0}, --name      The name of the environment variable. Can be passed as the first argument.
+                 (mandatory)
 
 Run "scloud help" to see global options.
+
 
 
 Examples
@@ -112,5 +139,6 @@ Examples
     $ scloud variable unset SERVICE_EMAIL
 
 See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/commands/variable
+
 
 ```
