@@ -53,7 +53,7 @@ Serverpod covers all common backend needs out of the box:
 - **Client-side database:** Use the same models in your Flutter app through a generated local database, including migrations.
 - **Authentication:** Built-in sign-in with Google, Apple, GitHub, Microsoft, Firebase, email/password, passkeys, and more. Anonymous and custom providers supported.
 - **Real-time streams:** Stream Dart objects to your app over WebSockets without writing connection-management code.
-- **Deployment:** Deploy to Serverpod Cloud, or self-host with Docker, Terraform, or your own infrastructure. No vendor lock-in.
+- **Deployment:** Deploy to Serverpod Cloud, or self-host with Docker or on your own infrastructure. No vendor lock-in.
 - **Logging and monitoring:** Inspect requests, exceptions, and slow queries with [Serverpod Insights](https://docs.serverpod.dev/tools/insights.md), the desktop app that ships with Serverpod.
 - **File uploads:** Store in Amazon S3, Google Cloud Storage, or your database.
 - **Task scheduling:** Schedule a method to run later with type-safe future calls. They persist across server restarts.
@@ -29184,7 +29184,7 @@ The bridge drives a running session, so start one with `serverpod start`, or wit
 
 ## Set up your editor
 
-The `serverpod create` command writes the MCP configuration for the editors you select, so a new project needs no manual setup. Run `serverpod create .` in an existing project to add the same files.
+The `serverpod create` command writes the MCP configuration for the editors you select, so a new project needs no manual setup. Each editor gets its own file:
 
 | Editor      | File                                              |
 | ----------- | ------------------------------------------------- |
@@ -29194,6 +29194,8 @@ The `serverpod create` command writes the MCP configuration for the editors you 
 | Antigravity | `.agents/plugins/serverpod-local/mcp_config.json` |
 | Codex       | `.codex/config.toml`                              |
 | OpenCode    | `opencode.json`                                   |
+
+For an existing project, register the servers by hand as described in [Register the MCP servers](https://docs.serverpod.dev/upgrading/upgrade-to-four.md#register-the-mcp-servers). Don't run `serverpod create .` there, because it overwrites your server and config files.
 
 In Cursor, once the file is created, open **Customize** in the sidebar and click **MCPs**. There, make sure both the `serverpod` and `dart` servers are turned on.
 
