@@ -139,7 +139,7 @@ The agent will start building your app. It will manage your database and perform
 
 ## Deploy your app to Serverpod Cloud
 
-Deploy your app to [Serverpod Cloud](https://docs.serverpod.dev/cloud.md), the hosting platform run by the Serverpod team, to make it publicly accessible. Your first project includes a one-month [free trial](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md#free-trial) with no credit card required.
+Deploy your app to [Serverpod Cloud](https://docs.serverpod.dev/cloud.md), the hosting platform run by the Serverpod team, to make it publicly accessible. Your first project can start with a one-month [free trial](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md#free-trial) with no credit card required.
 
 1. Create an account in the [Serverpod Cloud console](https://console.serverpod.dev/).
 

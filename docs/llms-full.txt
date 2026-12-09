@@ -51,7 +51,7 @@ Serverpod covers all common backend needs out of the box:
 - **Fast dev loop:** See your changes as you save. `serverpod start` regenerates code and hot reloads your server and app, and the `M` key creates and applies a database migration.
 - **Type-safe ORM:** Query Postgres or SQLite with Dart. Filters, relations, and joins are checked at compile time. Schema changes ship as versioned migrations.
 - **Client-side database:** Use the same models in your Flutter app through a generated local database, including migrations.
-- **Authentication:** Built-in sign-in with Google, Apple, GitHub, Microsoft, Firebase, email/password, passkeys, and more. Anonymous and custom providers supported.
+- **Authentication:** Built-in sign-in with Google, Apple, GitHub, Microsoft, Firebase, email/password, and more. Custom providers are also supported.
 - **Real-time streams:** Stream Dart objects to your app over WebSockets without writing connection-management code.
 - **Deployment:** Deploy to [Serverpod Cloud](https://docs.serverpod.dev/cloud.md), managed hosting run by the Serverpod team, or self-host with Docker or on your own infrastructure. No vendor lock-in.
 - **Logging and monitoring:** Inspect requests, exceptions, and slow queries with [Serverpod Insights](https://docs.serverpod.dev/tools/insights.md), the desktop app that ships with Serverpod.
@@ -323,7 +323,7 @@ The agent will start building your app. It will manage your database and perform
 
 ## Deploy your app to Serverpod Cloud
 
-Deploy your app to [Serverpod Cloud](https://docs.serverpod.dev/cloud.md), the hosting platform run by the Serverpod team, to make it publicly accessible. Your first project includes a one-month [free trial](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md#free-trial) with no credit card required.
+Deploy your app to [Serverpod Cloud](https://docs.serverpod.dev/cloud.md), the hosting platform run by the Serverpod team, to make it publicly accessible. Your first project can start with a one-month [free trial](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md#free-trial) with no credit card required.
 
 1. Create an account in the [Serverpod Cloud console](https://console.serverpod.dev/).
 
@@ -26519,6 +26519,10 @@ https://docs.serverpod.dev/concepts/scheduling/future-calls
 
 A future call is a method that Serverpod runs later. You define it on a class, generate the type-safe code, and schedule it from anywhere you have access to the server. This page covers the one-off cases: run once after a delay, or once at a specific time. For repeating schedules, see [Recurring tasks](https://docs.serverpod.dev/concepts/scheduling/recurring-tasks.md).
 
+:::note
+On Serverpod Cloud, future calls are available only on the Growth and Enterprise [plans](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md). They also aren't supported on projects that [scale to zero](https://docs.serverpod.dev/cloud/concepts/scale-to-zero.md) when idle.
+:::
+
 ## Define a future call
 
 Extend the `FutureCall` class and add the methods you want to invoke later.
@@ -26650,6 +26654,10 @@ Future calls have no execution timeout: a call runs until its method returns. If
 https://docs.serverpod.dev/concepts/scheduling/recurring-tasks
 
 A recurring task runs the same future call again and again on a schedule, such as a nightly cleanup or an hourly sync. Schedule one with `callRecurring`, choosing either a fixed interval or a [cron](https://en.wikipedia.org/wiki/Cron) expression. Serverpod schedules the next run automatically, so you set it up once.
+
+:::note
+On Serverpod Cloud, future calls, including recurring tasks, are available only on the Growth and Enterprise [plans](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md). They also aren't supported on projects that [scale to zero](https://docs.serverpod.dev/cloud/concepts/scale-to-zero.md) when idle.
+:::
 
 Define the future call the same way as any other, then schedule it with `callRecurring`. Give recurring calls an `identifier` so you can stop them later.
 
@@ -29781,7 +29789,7 @@ https://docs.serverpod.dev/deployments/deploy-to-serverpod-cloud
 
 :::info
 
-Your first project includes a one-month [free trial](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md#free-trial), with no credit card required.
+Your first project can start with a one-month [free trial](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md#free-trial), with no credit card required.
 
 :::
 

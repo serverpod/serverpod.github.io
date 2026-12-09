@@ -6,6 +6,10 @@ This is unreleased documentation for Serverpod Next version. For up-to-date docu
 
 A recurring task runs the same future call again and again on a schedule, such as a nightly cleanup or an hourly sync. Schedule one with `callRecurring`, choosing either a fixed interval or a [cron](https://en.wikipedia.org/wiki/Cron) expression. Serverpod schedules the next run automatically, so you set it up once.
 
+:::note
+On Serverpod Cloud, future calls, including recurring tasks, are available only on the Growth and Enterprise [plans](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md). They also aren't supported on projects that [scale to zero](https://docs.serverpod.dev/cloud/concepts/scale-to-zero.md) when idle.
+:::
+
 Define the future call the same way as any other, then schedule it with `callRecurring`. Give recurring calls an `identifier` so you can stop them later.
 
 ```dart

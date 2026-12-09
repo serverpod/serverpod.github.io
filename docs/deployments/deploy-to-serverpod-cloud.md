@@ -6,7 +6,7 @@ https://docs.serverpod.dev/deployments/deploy-to-serverpod-cloud
 
 :::info
 
-Your first project includes a one-month [free trial](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md#free-trial), with no credit card required.
+Your first project can start with a one-month [free trial](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md#free-trial), with no credit card required.
 
 :::
 
