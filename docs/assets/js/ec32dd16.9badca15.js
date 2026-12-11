@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkserverpod_docs=globalThis.webpackChunkserverpod_docs||[]).push([[38857],{64086(s){s.exports=JSON.parse('{"name":"docusaurus-plugin-content-docs","id":"app-studio"}')}}]);
