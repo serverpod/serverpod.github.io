@@ -23,7 +23,7 @@
 
 
 <script src="https://widget.kapa.ai/kapa-widget.bundle.js" data-website-id="9ae02024-c2cf-4f58-b2d9-7ca3961dc1ef" data-project-name="Serverpod" data-project-color="#020F24" data-project-logo="https://avatars.githubusercontent.com/u/48181558?s=200&amp;v=4" async></script><link rel="stylesheet" href="/assets/css/styles.e58b780c.css">
-<script src="/assets/js/runtime~main.a445b5e0.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.6f2485a5.js" defer="defer"></script>
 <script src="/assets/js/main.b98703df.js" defer="defer"></script>
 </head>
 <body>
@@ -46,7 +46,7 @@
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="execution-guarantees">Execution guarantees<a href="#execution-guarantees" class="hash-link" aria-label="Direct link to Execution guarantees" title="Direct link to Execution guarantees" translate="no">​</a></h2>
 <p>A scheduled call runs <strong>at least once</strong>. Across all your running server instances, one instance claims each call and normally runs it a single time. If that instance crashes partway through, the call is picked up and run again by another instance, so a call can occasionally run more than once. Write work that is safe to repeat (for example, check whether the email was already sent before sending it).</p>
-<p>If the method itself throws an exception, Serverpod logs the error and does not retry the call. You are responsible for retrying failed work: schedule a new call if the work needs to happen. Recurring calls are the exception, since the next run is always scheduled regardless of whether the current one succeeds.</p>
+<p>If the method itself throws an exception, Serverpod logs the error and removes the call. To have it run again, schedule it with a <a class="" href="/concepts/scheduling/future-calls#retry-failed-calls">retry policy</a>. Recurring calls are the exception, since the next run is always scheduled regardless of whether the current one succeeds.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="where-future-calls-run">Where future calls run<a href="#where-future-calls-run" class="hash-link" aria-label="Direct link to Where future calls run" title="Direct link to Where future calls run" translate="no">​</a></h2>
 <p>Which servers run future calls depends on their role, the mode a server is started in. Servers in the default <code>monolith</code> role run them, and future calls need a database. A server started in the <code>serverless</code> role does not run them. If you host in a serverless environment, run a separate scheduled process in the <code>maintenance</code> role to execute due calls. See <a class="" href="/concepts/server-fundamentals/running-your-server#choose-a-server-role">server roles</a> and <a class="" href="/deployments/custom-hosting/hosting-elsewhere">hosting elsewhere</a>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-each-page-covers">What each page covers<a href="#what-each-page-covers" class="hash-link" aria-label="Direct link to What each page covers" title="Direct link to What each page covers" translate="no">​</a></h2>

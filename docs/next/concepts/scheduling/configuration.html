@@ -23,7 +23,7 @@
 
 
 <script src="https://widget.kapa.ai/kapa-widget.bundle.js" data-website-id="9ae02024-c2cf-4f58-b2d9-7ca3961dc1ef" data-project-name="Serverpod" data-project-color="#020F24" data-project-logo="https://avatars.githubusercontent.com/u/48181558?s=200&amp;v=4" async></script><link rel="stylesheet" href="/assets/css/styles.e58b780c.css">
-<script src="/assets/js/runtime~main.a445b5e0.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.6f2485a5.js" defer="defer"></script>
 <script src="/assets/js/main.b98703df.js" defer="defer"></script>
 </head>
 <body>
@@ -58,6 +58,7 @@
 <li class="">Removing the method the call points to.</li>
 <li class="">Changing a future call method&#x27;s signature so the stored parameters no longer deserialize.</li>
 <li class="">Changing a model used as a parameter so the stored data no longer deserializes.</li>
+<li class="">Removing or changing a <a class="" href="/next/concepts/scheduling/future-calls#write-your-own-policy">retry policy</a> class so the stored policy no longer loads.</li>
 </ul>
 <p>A broken call fails at runtime when the server tries to execute it. You are responsible for keeping calls backward compatible, but Serverpod can detect and remove broken calls for you.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="check-for-broken-calls">Check for broken calls<a href="#check-for-broken-calls" class="hash-link" aria-label="Direct link to Check for broken calls" title="Direct link to Check for broken calls" translate="no">​</a></h3>

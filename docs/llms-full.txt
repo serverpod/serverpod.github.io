@@ -1765,6 +1765,18 @@ One Serverpod instance runs up to three servers, each on its own port in develop
 
 The scaffolded development config also reserves port 8090 for the database and 8091 for [Redis](https://docs.serverpod.dev/concepts/operations/redis.md).
 
+### The HTTP adapter
+
+All three servers accept connections through an HTTP adapter. The default is `native`, a native adapter from the `relic_native` package that handles more requests per second than Dart's built-in HTTP server. It runs on Linux, macOS, and Windows. On any other platform, Serverpod logs a warning and uses the built-in `dart:io` server instead. On a CPU without hardware AES, such as a Raspberry Pi 4 or some low-end Atom, Celeron, and Pentium models, the server crashes at startup instead of falling back, so set `httpAdapter` to `io` there.
+
+To run on the `dart:io` server everywhere, set `httpAdapter` in your config file, or set the `SERVERPOD_HTTP_ADAPTER` environment variable:
+
+```yaml
+httpAdapter: io
+```
+
+Your endpoints, routes, and middleware work the same on both adapters. The difference you can run into is TLS, when the server [serves HTTPS itself](https://docs.serverpod.dev/concepts/operations/security-and-tls.md#serve-https-from-the-server).
+
 ## The config and migrations directories
 
 The server's `config/` directory holds one YAML file per [run mode](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md#run-modes) (`development`, `test`, `staging`, `production`), the `passwords.yaml` secrets file scaffolded with generated per-environment secrets, and `generator.yaml`, which configures code generation. See [Configuration](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md) for all of them.
@@ -7390,6 +7402,17 @@ await User.db.find(
 
 In the example we fetch all users with a name not matching Alice or Bob. Rows with a `null` value in the column will be included in the result. If an empty set is used as an argument for the notInSet comparison, all rows will be included in the result.
 
+On a nullable column, the set can contain `null` to match rows without a value:
+
+```dart
+await User.db.find(
+  session,
+  where: (t) => t.nickname.inSet({'Ali', null})
+);
+```
+
+In the example we fetch all users whose nickname is Ali, and all users without a nickname. With `notInSet`, a set that contains `null` excludes the rows without a value instead of including them.
+
 ### Like
 
 Like performs pattern matching against `String` columns. The matcher is case-sensitive.
@@ -9302,12 +9325,31 @@ indexes:
 | `jsonbPathOps` | Supports only `@>` (containment)                   | Faster and smaller index when you only need containment queries |
 | `arrayOps`     | For array containment queries                      | Array-typed columns                                             |
 | `tsvectorOps`  | For full-text search                               | Text search with `tsvector` columns                             |
+| `trgmOps`      | Trigram matching on `String` fields                | `like` and `ilike` filters, and similarity searches in raw SQL  |
 
 :::tip
 If you only need containment queries (`@>`), use `jsonbPathOps`: it produces a smaller and faster index than the default `jsonbOps`.
 :::
 
 For details on configuring JSONB storage on your model fields, see [Storing serializable fields as JSONB](https://docs.serverpod.dev/concepts/data-and-the-database/database/tables.md#storing-serializable-fields-as-jsonb).
+
+### Speed up text searches
+
+A regular index cannot help a [`like` or `ilike` filter](https://docs.serverpod.dev/concepts/data-and-the-database/database/filtering.md#like) whose pattern starts with a wildcard, such as `%berry%`. A GIN index with the `trgmOps` operator class can. Every field in the index must be a `String`:
+
+```yaml
+class: Product
+table: product
+fields:
+  name: String
+indexes:
+  product_name_search_idx:
+    fields: name
+    type: gin
+    operatorClass: trgmOps
+```
+
+The index uses the `pg_trgm` Postgres extension, which the migration enables for you. If your database server does not have the extension available, the migration fails with a message saying so. See the [Postgres documentation](https://www.postgresql.org/docs/current/pgtrgm.html) for how to install it.
 
 ## Vector indexes
 
@@ -11018,6 +11060,10 @@ Offline sync is a [module](https://docs.serverpod.dev/concepts/server-fundamenta
    ```
 
 The `pub add` command picks the newest version that works with your project's Serverpod version.
+
+:::note
+If you build with an AI agent, the `serverpod-offline-sync` agent skill teaches it how to model and use synced tables. A project set up before Serverpod 4.2 doesn't have it. To add it, run `skills get --ide <editor>` from your project's root folder, as described in [Install the agent skills](https://docs.serverpod.dev/upgrading/upgrade-to-four.md#install-the-agent-skills).
+:::
 
 ## Mark the tables to sync
 
@@ -13749,6 +13795,7 @@ The email provider includes built-in rate limiting to prevent abuse, with some s
 
 - **Failed login attempts**: Limited to 5 attempts per 5 minutes
 - **Password reset attempts**: Limited to 3 attempts per hour
+- **Registration attempts**: Limited to 3 attempts per email per hour, which caps how many verification emails go to one address
 - **One-time code requests**: Limited to 5 requests per email per 15 minutes, reset by a successful sign-in
 - **Verification code attempts**: Limited to 3 attempts per code lifetime of 15 minutes
 
@@ -13764,6 +13811,10 @@ final emailIdpConfig = EmailIdpConfigFromPasswords(
   ),
   registrationVerificationCodeLifetime: Duration(minutes: 15),
   registrationVerificationCodeAllowedAttempts: 3,
+  maxRegistrationAttempts: RateLimit(
+    maxAttempts: 5,
+    timeframe: Duration(hours: 2),
+  ),
   passwordResetVerificationCodeLifetime: Duration(minutes: 15),
   passwordResetVerificationCodeAllowedAttempts: 3,
   failedLoginRateLimit: RateLimit(
@@ -23839,6 +23890,33 @@ await authController.resetPassword(email, verificationCode, password);
 
 After the password has been reset you have to call the `signIn` method to log in. This can be achieved by either letting the user type in the details again or chaining the `resetPassword` and `signIn` methods for a seamless UX.
 
+## Require the email for password resets
+
+The app sends the user's email along with the verification code when it resets a password, and the server only accepts a code that was issued to that user. Apps built with an older version of the auth packages send the code alone. The server still accepts those resets by default, so that older app builds keep working.
+
+Once your users are on an app build that sends the email, turn the older behavior off by setting `requireEmailForPasswordReset` in your `AuthConfig`:
+
+```dart
+auth.AuthConfig.set(auth.AuthConfig(
+  requireEmailForPasswordReset: true,
+  // ... the rest of your configuration ...
+));
+```
+
+:::warning
+With this option on, app builds that do not send the email can no longer reset passwords. They need Serverpod 4.2, 3.4.14, or 2.9.6 or later.
+:::
+
+If you call the endpoint directly instead of using `EmailAuthController`, pass the email yourself:
+
+```dart
+await client.modules.auth.email.resetPassword(
+  verificationCode,
+  password,
+  email: email,
+);
+```
+
 ## Password storage security
 
 Serverpod provides some additional configurable options to provide extra layers of security for stored password hashes.
@@ -26492,7 +26570,7 @@ You write a future call as a method on a class, generate the type-safe code, and
 
 A scheduled call runs **at least once**. Across all your running server instances, one instance claims each call and normally runs it a single time. If that instance crashes partway through, the call is picked up and run again by another instance, so a call can occasionally run more than once. Write work that is safe to repeat (for example, check whether the email was already sent before sending it).
 
-If the method itself throws an exception, Serverpod logs the error and does not retry the call. You are responsible for retrying failed work: schedule a new call if the work needs to happen. Recurring calls are the exception, since the next run is always scheduled regardless of whether the current one succeeds.
+If the method itself throws an exception, Serverpod logs the error and removes the call. To have it run again, schedule it with a [retry policy](https://docs.serverpod.dev/concepts/scheduling/future-calls.md#retry-failed-calls). Recurring calls are the exception, since the next run is always scheduled regardless of whether the current one succeeds.
 
 ## Where future calls run
 
@@ -26633,9 +26711,128 @@ await pod.futureCalls.cancel('an-identifying-string');
 
 Calls that share an identifier run independently. The identifier only groups them so you can cancel them together, and cancelling affects only calls that have not run yet.
 
+## Retry failed calls
+
+A call that throws is logged and removed, and it does not run again. To have Serverpod run it again, add a retry policy with `withRetryPolicy` when you schedule the call:
+
+```dart
+await pod.futureCalls
+    .callWithDelay(const Duration(hours: 1))
+    .withRetryPolicy(
+      const ExponentialBackoffRetryPolicy(
+        maxAttempts: 5,
+        initialDelay: Duration(seconds: 30),
+      ),
+    )
+    .example
+    .doWork();
+```
+
+This call is retried up to five times, waiting 30 seconds, then 1 minute, then 2 minutes, and so on. The `maxAttempts` value counts retries only, so the call runs at most six times. When the retries run out, the call is removed. Cancelling the call by its identifier also cancels its pending retries.
+
+Serverpod comes with these policies:
+
+| Policy                          | Delay before each retry                                                                                      |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `FixedDelayRetryPolicy`         | The same `delay` every time.                                                                                 |
+| `LinearBackoffRetryPolicy`      | An `initialDelay` that grows by `increment` each time, up to an optional `maxDelay`.                         |
+| `ExponentialBackoffRetryPolicy` | An `initialDelay` that is multiplied by `multiplier` (2 by default) each time, up to an optional `maxDelay`. |
+| `RandomDelayRetryPolicy`        | A random time between `min` and `max`.                                                                       |
+| `CustomDelaysRetryPolicy`       | The delays from a list, in order. The call is retried once per delay.                                        |
+
+Scheduling a call with a policy that cannot work, such as a `maxAttempts` below 1 or a negative delay, throws an `ArgumentError`.
+
+A retry policy works the same way with `callAtTime` and with [recurring tasks](https://docs.serverpod.dev/concepts/scheduling/recurring-tasks.md#failure-behavior).
+
+### Combine policies
+
+Use `ChainedRetryPolicies` to switch strategy after a number of retries. Each policy is used until it stops retrying, then the next one takes over:
+
+```dart
+await pod.futureCalls
+    .callWithDelay(const Duration(hours: 1))
+    .withRetryPolicy(
+      ChainedRetryPolicies([
+        // Three quick retries.
+        const FixedDelayRetryPolicy(
+          maxAttempts: 3,
+          delay: Duration(seconds: 10),
+        ),
+        // Then once an hour for a day.
+        const FixedDelayRetryPolicy(
+          maxAttempts: 24,
+          delay: Duration(hours: 1),
+        ),
+      ]),
+    )
+    .example
+    .doWork();
+```
+
+### Skip retries for errors that will not go away
+
+Some failures are not worth retrying, such as invalid input. Override `shouldRetry` on your future call class and return `false` for those errors. The call is then removed, whatever the policy says.
+
+```dart
+class ExampleFutureCall extends FutureCall {
+  Future<void> doWork(Session session) async {
+    // ...
+  }
+
+  @override
+  bool shouldRetry(Session session, FutureCallRetryContext context) {
+    return context.error is! FormatException;
+  }
+}
+```
+
+The `context` holds the `error` and `stackTrace` of the failed run, and `retryAttempt`, which is the number of retries that have already run. Serverpod calls `shouldRetry` only for calls scheduled with a retry policy.
+
+:::warning
+Serverpod calls `shouldRetry` on a different instance of your class than the one that ran the method, so fields you set during the run are not available. Decide from `context.error` instead.
+:::
+
+### Write your own policy
+
+For a delay pattern the built-in policies do not cover, extend `FutureCallRetryPolicy`. Return the delay before the next retry from `nextDelay`, or `null` to stop retrying:
+
+```dart
+class BusinessHoursRetryPolicy extends FutureCallRetryPolicy {
+  final int maxAttempts;
+
+  BusinessHoursRetryPolicy({required this.maxAttempts});
+
+  factory BusinessHoursRetryPolicy.fromJson(Map<String, dynamic> json) {
+    return BusinessHoursRetryPolicy(maxAttempts: json['maxAttempts'] as int);
+  }
+
+  @override
+  Duration? nextDelay(FutureCallRetryContext context) {
+    if (context.retryAttempt >= maxAttempts) return null;
+
+    final now = DateTime.now().toUtc();
+    if (now.hour >= 8 && now.hour < 17) return const Duration(minutes: 15);
+
+    // Outside business hours, wait until 08:00 UTC.
+    var nextOpening = DateTime.utc(now.year, now.month, now.day, 8);
+    if (!nextOpening.isAfter(now)) {
+      nextOpening = nextOpening.add(const Duration(days: 1));
+    }
+    return nextOpening.difference(now);
+  }
+
+  @override
+  Map<String, dynamic> toJson() => {'maxAttempts': maxAttempts};
+}
+```
+
+Serverpod stores the policy in the database with the scheduled call, so the class must be public and have a `toJson` method and a `fromJson` constructor that takes a `Map<String, dynamic>`. Generate the code after adding the class, the same way as for a new future call, so that Serverpod can load the policy when a retry is due. If you later remove the class or change it so a stored policy no longer loads, calls scheduled with it become [broken calls](https://docs.serverpod.dev/concepts/scheduling/configuration.md#broken-future-calls).
+
+The policy is saved again after each failed run. A policy can keep state between retries in its own fields, as long as `toJson` and `fromJson` include them.
+
 ## Inspect scheduled calls
 
-Scheduled calls are stored in the `serverpod_future_call` database table. You can query it to see what is pending, which helps when debugging why a call did or did not run.
+Scheduled calls are stored in the `serverpod_future_call` database table. You can query it to see what is pending, which helps when debugging why a call did or did not run. For a call with a retry policy, the `failedAttempts` column counts the runs that have failed so far.
 
 ## Execution timeout
 
@@ -26723,11 +26920,27 @@ This is why recurring calls should always be given an identifier when scheduled.
 
 ## Failure behavior
 
-Serverpod schedules the next run before it invokes the current one, so a recurring task keeps going even if one run throws. A failed run is logged and skipped, and the schedule continues. This is the opposite of a one-off call, which is not retried after a failure.
+Serverpod schedules the next run before it invokes the current one, so a recurring task keeps going even if one run throws. A failed run is logged and skipped, and the schedule continues.
+
+To retry a failed run before the next scheduled one, add a [retry policy](https://docs.serverpod.dev/concepts/scheduling/future-calls.md#retry-failed-calls) after the schedule. The retries run alongside the schedule, and every later run uses the same policy:
+
+```dart
+await pod.futureCalls
+    .callRecurring(identifier: 'nightly-cleanup')
+    .every(const Duration(hours: 24))
+    .withRetryPolicy(
+      const FixedDelayRetryPolicy(
+        maxAttempts: 3,
+        delay: Duration(minutes: 5),
+      ),
+    )
+    .example
+    .cleanUp();
+```
 
 ## Reschedule manually
 
-For an interval that changes from run to run, schedule the next call from inside the current one instead of using `callRecurring`. The call reschedules itself with whatever delay you compute:
+For an interval that depends on the result of each run, such as polling until a job finishes, schedule the next call from inside the current one instead of using `callRecurring`. The call reschedules itself with whatever delay you compute:
 
 ```dart
 class ExampleFutureCall extends FutureCall {
@@ -26747,7 +26960,7 @@ class ExampleFutureCall extends FutureCall {
 }
 ```
 
-Because this pattern reschedules from inside the method, a run that throws before it schedules the next one stops the loop. Prefer `callRecurring` for fixed schedules.
+Because this pattern reschedules from inside the method, a run that throws before it schedules the next one stops the loop. To have a failed run tried again, schedule each call with a [retry policy](https://docs.serverpod.dev/concepts/scheduling/future-calls.md#retry-failed-calls). Prefer `callRecurring` for fixed schedules.
 
 ## Related
 
@@ -26921,6 +27134,7 @@ A scheduled call becomes broken when the code needed to run it no longer matches
 - Removing the method the call points to.
 - Changing a future call method's signature so the stored parameters no longer deserialize.
 - Changing a model used as a parameter so the stored data no longer deserializes.
+- Removing or changing a [retry policy](https://docs.serverpod.dev/concepts/scheduling/future-calls.md#write-your-own-policy) class so the stored policy no longer loads.
 
 A broken call fails at runtime when the server tries to execute it. You are responsible for keeping calls backward compatible, but Serverpod can detect and remove broken calls for you.
 
@@ -27324,7 +27538,36 @@ Serverpod can also terminate TLS itself, which is useful when there is nothing i
 
 ## Serve HTTPS from the server
 
-Pass a `SecurityContextConfig` when you create the server, with a certificate chain and private key for each server you want to secure:
+Pass a `SecurityContextConfig.pem` when you create the server, with a certificate chain and private key in PEM format for each server you want to secure:
+
+```dart
+final certificate = PemCertificate.fromFiles(
+  certificateChain: 'path/to/server_cert.pem',
+  privateKey: 'path/to/server_key.pem',
+  password: 'password',
+);
+
+Serverpod(
+  args,
+  securityContextConfig: SecurityContextConfig.pem(
+    apiServer: certificate,
+    webServer: certificate,
+    insightsServer: certificate,
+  ),
+);
+```
+
+The certificate chain file holds the server's certificate first, followed by any intermediate certificates. Leave out `password` when the private key is not encrypted. To load the PEM data from somewhere other than files, such as a secret store, pass the bytes to the `PemCertificate` constructor instead.
+
+A Serverpod instance runs [three servers](https://docs.serverpod.dev/concepts/server-fundamentals/your-serverpod-project.md#the-three-servers), and each takes its own certificate, so you can secure them independently.
+
+:::note
+On the default [HTTP adapter](https://docs.serverpod.dev/concepts/server-fundamentals/your-serverpod-project.md#the-http-adapter), the server accepts TLS 1.3 connections only. If you have clients that need an older TLS version, set `httpAdapter: io` in your configuration.
+:::
+
+### With a SecurityContext
+
+The default `SecurityContextConfig` constructor takes a `dart:io` `SecurityContext` for each server. Use it when your code already builds a `SecurityContext`, or the certificate is not in PEM format.
 
 ```dart
 final securityContext = SecurityContext()
@@ -27335,13 +27578,11 @@ Serverpod(
   args,
   securityContextConfig: SecurityContextConfig(
     apiServer: securityContext,
-    webServer: securityContext,
-    insightsServer: securityContext,
   ),
 );
 ```
 
-A Serverpod instance runs [three servers](https://docs.serverpod.dev/concepts/server-fundamentals/your-serverpod-project.md#the-three-servers), and each takes its own context, so you can secure them independently.
+A server configured this way runs on the `dart:io` HTTP adapter, whatever `httpAdapter` is set to. With the default `native` setting, it logs a warning about this at startup.
 
 ## Trust the server's certificate from your app
 
@@ -29632,6 +29873,7 @@ Ports, hosts, and connection settings for the API, Insights, and web servers, th
 | SERVERPOD\_REDIS\_REQUIRE\_SSL                        | redis.requireSsl                    | false     | Indicates if SSL is required for the Redis connection                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | SERVERPOD\_MAX\_REQUEST\_SIZE                         | maxRequestSize                      | 524288    | The maximum size of API requests in bytes. Also caps file uploads that post to the API server.                                                                                                                                                                                                                                                                                                                                                                                                   |
 | SERVERPOD\_VALIDATE\_HEADERS                          | validateHeaders                     | true      | Validate HTTP headers using the typed API. Set to `false` to accept headers without the required formatting, for example an unwrapped token in the Authorization header.                                                                                                                                                                                                                                                                                                                         |
+| SERVERPOD\_HTTP\_ADAPTER                              | httpAdapter                         | native    | The [HTTP adapter](https://docs.serverpod.dev/concepts/server-fundamentals/your-serverpod-project.md#the-http-adapter) the API, Insights, and web servers run on. Either `native` or `io`. With `native`, a platform without a native library falls back to `io`.                                                                                                                                                                                                                                |
 | SERVERPOD\_ALLOWED\_ORIGINS                           | allowedOrigins                      | -         | Browser origins allowed to make credentialed cross-origin calls, as `scheme://host[:port]`. A YAML list, or comma-separated in the environment variable. Required when `authCookie` is set. When set, browser WebSocket connections for [streaming](https://docs.serverpod.dev/concepts/endpoints-and-apis/streaming.md) from other origins are also rejected, with or without `authCookie`. See [Web authentication](https://docs.serverpod.dev/concepts/authentication/web-authentication.md). |
 | SERVERPOD\_AUTH\_COOKIE\_NAME                         | authCookie.name                     | -         | Name of the auth cookie. Defaults to `serverpod_auth`. Setting any `authCookie` field enables cookie auth for web clients; an empty `authCookie` section is read as unset.                                                                                                                                                                                                                                                                                                                       |
 | SERVERPOD\_AUTH\_COOKIE\_REFRESH\_NAME                | authCookie.refreshName              | -         | Name of the JWT refresh cookie. Defaults to `<name>_refresh`.                                                                                                                                                                                                                                                                                                                                                                                                                                    |

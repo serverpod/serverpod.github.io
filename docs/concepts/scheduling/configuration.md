@@ -70,6 +70,7 @@ A scheduled call becomes broken when the code needed to run it no longer matches
 - Removing the method the call points to.
 - Changing a future call method's signature so the stored parameters no longer deserialize.
 - Changing a model used as a parameter so the stored data no longer deserializes.
+- Removing or changing a [retry policy](https://docs.serverpod.dev/concepts/scheduling/future-calls.md#write-your-own-policy) class so the stored policy no longer loads.
 
 A broken call fails at runtime when the server tries to execute it. You are responsible for keeping calls backward compatible, but Serverpod can detect and remove broken calls for you.
 
