@@ -2,16 +2,31 @@
 
 https://docs.serverpod.dev/app-studio/quickstart
 
-Build your idea into a full-stack app with App Studio and your AI coding editor, then deploy it to production. You finish with an app that is live on the web.## Before you startYou need:* A Mac with Apple silicon or a Windows PC.
+Build your idea into a full-stack app with App Studio and your AI coding editor, then deploy it to production. You finish with an app that is live on the web.## Before you startYou need:* A Mac with Apple silicon, a Windows PC, or a Linux PC.
 * An AI coding editor (Antigravity, Claude Code, Codex, Cursor, OpenCode, or VS Code).
 * A [Serverpod Cloud account](https://console.serverpod.dev/). Your first project can start with a one-month [free trial](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md#free-trial).## Set up App Studio1) **Download and open App Studio**
 
+   **macOS**
+
    [Download for macOS](https://serverpod.dev/appstudio-download/macos)
+
+   Unzip the download, move App Studio to the **Applications** folder, and open it.
+
+   **Windows**
+
    [Download for Windows](https://serverpod.dev/appstudio-download/windows)
 
-   On macOS, unzip the download, move App Studio to the **Applications** folder, and open it.
+   Run the installer and open App Studio.
 
-   On Windows, run the installer and open App Studio.
+   **Linux**
+
+   [Download for Linux](https://serverpod.dev/appstudio-download/linux)
+
+   - Right-click the AppImage you downloaded and select **Properties**.
+   - Turn on **Executable as Program** or **Allow executing file as program**.
+   - Open App Studio.
+
+   If Git or curl isn't installed, App Studio shows a command to install them. Copy the command, run it in a terminal, then click **Check again**.
 
 2) **Review the required tools**
 
@@ -24,6 +39,10 @@ Build your idea into a full-stack app with App Studio and your AI coding editor,
    **Windows**
 
    Developer Mode, Git for Windows, Flutter, and Serverpod
+
+   **Linux**
+
+   System packages, Flutter, and Serverpod
 
 3) **Install the tools**
 
