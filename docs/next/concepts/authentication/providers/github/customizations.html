@@ -23,7 +23,7 @@
 
 
 <script src="https://widget.kapa.ai/kapa-widget.bundle.js" data-website-id="9ae02024-c2cf-4f58-b2d9-7ca3961dc1ef" data-project-name="Serverpod" data-project-color="#020F24" data-project-logo="https://avatars.githubusercontent.com/u/48181558?s=200&amp;v=4" async></script><link rel="stylesheet" href="/assets/css/styles.d8689f2b.css">
-<script src="/assets/js/runtime~main.9e702cb1.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.26c2eb13.js" defer="defer"></script>
 <script src="/assets/js/main.6bef2380.js" defer="defer"></script>
 </head>
 <body>
@@ -86,7 +86,7 @@
 <p>Alternatively, pass them at build time using <code>--dart-define</code>. The GitHub sign-in provider supports the following environment variables:</p>
 <ul>
 <li class=""><code>GITHUB_CLIENT_ID</code>: Your GitHub OAuth client ID.</li>
-<li class=""><code>GITHUB_REDIRECT_URI</code>: The callback URI. Use the value matching the platform you build for: a reverse-DNS scheme for mobile, <code>https://your-domain.com/auth/callback</code> for Serverpod-hosted Flutter web, or the full <code>auth.html</code> URL for separately-hosted Flutter web.</li>
+<li class=""><code>GITHUB_REDIRECT_URI</code>: The OAuth callback URI for your target platform. Use a reverse-DNS URI scheme for mobile apps, <code>https://your-domain.com/auth/callback</code> for Flutter web hosted on Serverpod, or the full <code>auth.html</code> URL for separately hosted Flutter web apps.</li>
 </ul>
 <p>If <code>clientId</code> and <code>redirectUri</code> are not supplied when initializing the service, the provider automatically falls back to these environment variables.</p>
 <p><strong>Example usage:</strong></p>
@@ -100,13 +100,13 @@
 </ul>
 <div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 22h4"></path></svg></span>tip</div><div class="admonitionContent_BuS1"><p>You can also set these environment variables in your IDE&#x27;s run configuration or CI/CD pipeline to avoid passing them manually each time.</p></div></div>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="separately-hosted-flutter-web">Separately-hosted Flutter web<a href="#separately-hosted-flutter-web" class="hash-link" aria-label="Direct link to Separately-hosted Flutter web" title="Direct link to Separately-hosted Flutter web" translate="no">​</a></h3>
-<p>Use this flow when your Flutter web app and Serverpod are on different origins. Common cases: <code>flutter run -d chrome</code> locally with Serverpod on a separate port, or a CDN-hosted Flutter build with a separate API server.</p>
+<p>Use this flow when your Flutter web app and Serverpod are on different origins. Common cases are <code>flutter run -d chrome</code> locally with Serverpod on a separate port, and a CDN-hosted Flutter build with a separate API server.</p>
 <ol>
 <li class="">
 <p>Place a static <code>auth.html</code> file in your Flutter project&#x27;s <code>web/</code> folder. A single copy is shared across every identity provider that uses an OAuth2 redirect, so create it once. Follow <a class="" href="/next/concepts/authentication/setup#web-callback-page-authhtml">Web callback page (<code>auth.html</code>)</a> in the authentication setup guide.</p>
 </li>
 <li class="">
-<p>Run Flutter on a fixed port. The examples use <code>49660</code>, but any free port works; keep it consistent everywhere:</p>
+<p>Run Flutter on a fixed port. The examples use <code>49660</code>, but any free port works. Keep it the same everywhere:</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">flutter run </span><span class="token parameter variable" style="color:#36acaa">-d</span><span class="token plain"> chrome --web-port</span><span class="token operator" style="color:#393A34">=</span><span class="token number" style="color:#36acaa">49660</span><br></div></code></pre></div></div>
 </li>
 <li class="">

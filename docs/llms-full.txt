@@ -13935,7 +13935,7 @@ SignInWidget(
 
 ## Using the `EmailOtpSignInWidget`
 
-The `EmailOtpSignInWidget` handles the complete email sign-in flow: requesting and verifying the one-time code, signing in to an existing account, and creating an account for a new email. It can also offer password sign-in and password reset.
+The `EmailOtpSignInWidget` handles the complete email sign-in flow. It requests and verifies the one-time code, signs in to an existing account, and creates an account for a new email. It can also offer password sign-in and password reset.
 
 You can customize the widget's behavior using its constructor parameters:
 
@@ -14355,7 +14355,7 @@ final admin = emailIdp.admin;
 
 ## Account management
 
-The admin API provides methods for managing email accounts:
+The admin API provides methods for managing email accounts.
 
 ### Finding accounts
 
@@ -14531,7 +14531,7 @@ All platforms require a Web application OAuth client (used by the server). iOS a
 
    ![Project configuration wizard](https://docs.serverpod.dev/img/authentication/providers/google/4b-project-configuration.png)
 
-3. **Branding**: After completing the wizard, navigate to the [Branding](https://console.cloud.google.com/auth/branding) page from the sidebar. Fill in the remaining fields: app logo, app homepage link, privacy policy link, terms of service link, developer contact email, and **authorized domains**. These details appear on the OAuth consent screen shown to users during sign-in.
+3. **Branding**: After completing the wizard, navigate to the [Branding](https://console.cloud.google.com/auth/branding) page from the sidebar. Fill in the app logo, app homepage link, privacy policy link, terms of service link, developer contact email, and **authorized domains**. These details appear on the OAuth consent screen shown to users during sign-in.
 
    Add the **root domain** you will deploy under to **Authorized domains**. Google stores only the top private domain, so a single root entry covers every subdomain you deploy under it.
 
@@ -14539,7 +14539,7 @@ All platforms require a Web application OAuth client (used by the server). iOS a
 
    ![Branding configuration](https://docs.serverpod.dev/img/authentication/providers/google/10-branding.png)
 
-4. **Data access**: Navigate to the [Data Access](https://console.cloud.google.com/auth/scopes) page and add the required scopes: `.../auth/userinfo.email` and `.../auth/userinfo.profile`.
+4. **Data access**: Navigate to the [Data Access](https://console.cloud.google.com/auth/scopes) page and add the required scopes `.../auth/userinfo.email` and `.../auth/userinfo.profile`.
 
    ![Scopes configuration](https://docs.serverpod.dev/img/authentication/providers/google/1-scopes.png)
 
@@ -14644,7 +14644,7 @@ Start the server from your server project directory (for example, `my_project_se
 serverpod start
 ```
 
-Then create and apply the migration for the provider's tables: in the `serverpod start` terminal, press **M** to create and apply the migration.
+Then press **M** in the `serverpod start` terminal to create and apply the migration for the provider's tables.
 
 :::warning
 Skipping the migration will cause the server to crash at runtime when the Google provider tries to read or write user data. More detailed instructions can be found in the general [identity providers setup section](https://docs.serverpod.dev/concepts/authentication/setup.md#identity-providers-configuration).
@@ -14726,11 +14726,11 @@ Without the URL scheme, the OAuth callback never returns to your app and sign-in
 5. On Android, the sign-in SDK also needs to know your server's client ID. Pass the [Web application OAuth client](#create-the-server-oauth-client-web-application)'s ID as `serverClientId` when you initialize the client (covered in [Initialize the Google sign-in service](#initialize-the-google-sign-in-service) below). You can also pass it at build time with `--dart-define`. See [Configuring client IDs on the app](https://docs.serverpod.dev/concepts/authentication/providers/google/customizations.md#configuring-client-ids-on-the-app).
 
 :::note
-If your app uses Firebase (the `com.google.gms.google-services` Gradle plugin), you can skip step 5: the plugin supplies the server client ID from `google-services.json`. Re-download that file after creating the Web application client so it includes the web client entry.
+If your app uses Firebase (the `com.google.gms.google-services` Gradle plugin), you can skip step 5, because the plugin supplies the server client ID from `google-services.json`. Re-download that file after creating the Web application client so it includes the web client entry.
 :::
 
 :::warning
-When testing against a local server, the Android emulator cannot reach `localhost`: sign-in completes, but the endpoint call fails with a connection error. See [troubleshooting](https://docs.serverpod.dev/concepts/authentication/providers/google/troubleshooting.md#endpoint-calls-fail-on-android-with-connection-refused) for pointing the app at your machine.
+When testing against a local server, the Android emulator cannot reach `localhost`. Sign-in completes, but the endpoint call fails with a connection error. See [troubleshooting](https://docs.serverpod.dev/concepts/authentication/providers/google/troubleshooting.md#endpoint-calls-fail-on-android-with-connection-refused) for pointing the app at your machine.
 :::
 
 ### Web
@@ -14908,7 +14908,7 @@ The running app does not include your `initializeGoogleSignIn` call until you re
 - **Web:** Serverpod serves the built app, so run the `flutter build web` command from [Web](#web) again, then hard-reload the browser. Until then, the Google button stays hidden.
 - **Android and iOS:** hot reload does not re-run `initializeClient()`, so hot restart the app by pressing **R** in the `serverpod start` terminal, or rerun `flutter run`. Before you restart, Android sign-in fails with [serverClientId must be provided](https://docs.serverpod.dev/concepts/authentication/providers/google/troubleshooting.md#sign-in-fails-on-android-with-serverclientid-must-be-provided).
 
-The `SignInWidget` renders the standard Google sign-in button:
+The `SignInWidget` renders the standard Google sign-in button.
 
 ![Google sign-in button](https://docs.serverpod.dev/img/authentication/providers/google/3-button.png)
 
@@ -14920,13 +14920,13 @@ If you run into issues, see the [troubleshooting guide](https://docs.serverpod.d
 
 ## Publishing to production
 
-Before going live, complete the following steps:
+Before going live, complete the following steps.
 
 ### 1. Verify your authorized domain
 
 Google's **Authorized domains** field on the [Branding](https://console.cloud.google.com/auth/branding) page accepts only the **top private domain** (the root). Once the root is verified, every subdomain under it is automatically authorized, and you do not need to add each project subdomain separately.
 
-If you deploy on Serverpod Cloud under a `*.serverpod.space` subdomain, `serverpod.space` is already verified by Serverpod. Add `serverpod.space` to **Authorized domains** in the Google Auth Platform; no DNS verification is required on your end.
+If you deploy on Serverpod Cloud under a `*.serverpod.space` subdomain, `serverpod.space` is already verified by Serverpod. Add `serverpod.space` to **Authorized domains** in the Google Auth Platform. No DNS verification is required on your end.
 
 For a custom domain, verify ownership of your root domain (for example, `example.com`) at [Google Search Console](https://search.google.com/search-console) by adding the DNS TXT record Google provides. After verification completes, add the root to **Authorized domains** in the Google Auth Platform.
 
@@ -14949,7 +14949,7 @@ Production runs out of the `production:` section of `passwords.yaml`, which is s
 
 The production `googleClientSecret` reuses the same web client ID and secret from setup, but lists your production redirect URI rather than the development one. If you use a different OAuth client for production, [create another web client](#create-the-server-oauth-client-web-application) first and use its values below.
 
-Pick the path that matches your deployment:
+Pick the path that matches your deployment.
 
 #### Self-hosted
 
@@ -14984,7 +14984,7 @@ Run this from your linked server project directory, or pass `--project <project-
 
 The Android OAuth client you created during setup uses your debug SHA-1 fingerprint. Release builds are signed with a different key, so you need to add the release SHA-1 as well.
 
-If you use Google Play App Signing (the default for new apps), get the SHA-1 from the Play Console: **Setup** > **App integrity** > **App signing key certificate**. Make sure to use the **app signing key** SHA-1, not the upload key SHA-1.
+If you use Google Play App Signing (the default for new apps), get the SHA-1 from the Play Console under **Setup** > **App integrity** > **App signing key certificate**. Make sure to use the **app signing key** SHA-1, not the upload key SHA-1.
 
 If you manage your own release keystore, get the SHA-1 from it directly:
 
@@ -15237,11 +15237,11 @@ flutter run -d chrome \
   --dart-define="GOOGLE_WEB_REDIRECT_URI=<your_redirect_uri>"
 ```
 
-Use the redirect URI that matches the environment you are building for: the integrated-route URL (e.g., `http://localhost:8082/auth/callback`) when Serverpod serves your web app, or your production URL (e.g., `https://my-awesome-project.serverpod.space/auth/callback`). For `flutter run -d chrome`, where the app runs on its own origin, use the [separately-hosted flow](#separately-hosted-flutter-web) instead.
+Set `<your_redirect_uri>` to the integrated-route URL (e.g., `http://localhost:8082/auth/callback`) when Serverpod serves your web app locally, or to your production URL (e.g., `https://my-awesome-project.serverpod.space/auth/callback`). For `flutter run -d chrome`, where the app runs on its own origin, use the [separately-hosted flow](#separately-hosted-flutter-web) instead.
 
 ### Separately-hosted Flutter web
 
-Use this flow when your Flutter web app and Serverpod are on different origins. Common cases: `flutter run -d chrome` locally with Serverpod on a separate port, or a CDN-hosted Flutter build with a separate API server.
+Use this flow when your Flutter web app and Serverpod are on different origins. Common cases are `flutter run -d chrome` locally with Serverpod on a separate port, and a CDN-hosted Flutter build with a separate API server.
 
 1. Place a static `auth.html` file in your Flutter project's `web/` folder. A single copy is shared across every identity provider that uses an OAuth2 redirect, so create it once. Follow [Web callback page (`auth.html`)](https://docs.serverpod.dev/concepts/authentication/setup.md#web-callback-page-authhtml) in the authentication setup guide.
 
@@ -15509,7 +15509,7 @@ Go through this before investigating a specific error. Most problems come from a
 **Resolution:** In the Google Auth Platform, navigate to **Clients**, select your Web application client, and verify that the URIs under **Authorized JavaScript origins** and **Authorized redirect URIs** match what your app actually uses:
 
 - **Authorized JavaScript origins** must contain your Flutter web app's origin (for example, `http://localhost:49660` locally, or `https://my-awesome-project.serverpod.space` in production).
-- **Authorized redirect URIs** must contain the full callback URL: the route URL from [Web setup](https://docs.serverpod.dev/concepts/authentication/providers/google/setup.md#web) (for example, `https://my-awesome-project.serverpod.space/auth/callback`), or the full `auth.html` URL if you use the [separately-hosted Flutter web](https://docs.serverpod.dev/concepts/authentication/providers/google/customizations.md#separately-hosted-flutter-web) fallback (for example, `http://localhost:49660/auth.html` locally).
+- **Authorized redirect URIs** must contain the full callback URL. That is the route URL from [Web setup](https://docs.serverpod.dev/concepts/authentication/providers/google/setup.md#web) (for example, `https://my-awesome-project.serverpod.space/auth/callback`), or the full `auth.html` URL if you use the [separately-hosted Flutter web](https://docs.serverpod.dev/concepts/authentication/providers/google/customizations.md#separately-hosted-flutter-web) fallback (for example, `http://localhost:49660/auth.html` locally).
 
 The same callback URL must also appear in `client.auth.initializeGoogleSignIn(..., redirectUri: ...)` in your Flutter app.
 
@@ -15619,7 +15619,7 @@ Every line of the JSON must be indented by at least one level more than `googleC
 
 **Problem:** Sign-in fails on Android with `GoogleSignInException(code GoogleSignInExceptionCode.clientConfigurationError, serverClientId must be provided on Android, null)`.
 
-**Cause:** On Android, the `google_sign_in` SDK requires the server (Web application) client ID, and nothing supplies it. A plain Flutter project does not read `google-services.json`: that file is consumed by the `com.google.gms.google-services` Gradle plugin, which only Firebase-based projects apply.
+**Cause:** On Android, the `google_sign_in` SDK requires the server (Web application) client ID, and nothing supplies it. A plain Flutter project does not read `google-services.json`. That file is consumed by the `com.google.gms.google-services` Gradle plugin, which only Firebase-based projects apply.
 
 **Resolution:** Pass the Web application client ID when initializing, as shown in [Initialize the Google sign-in service](https://docs.serverpod.dev/concepts/authentication/providers/google/setup.md#initialize-the-google-sign-in-service):
 
@@ -15807,7 +15807,7 @@ Register the value you will use for `appleRedirectUri`, the server callback rout
 
    ![Register a New Key: review screen](https://docs.serverpod.dev/img/authentication/providers/apple/8-key-register.png)
 
-4. Download the `.p8` key file immediately: **you can only download it once**. Note the **Key ID** shown on this page.
+4. Download the `.p8` key file immediately, because **you can only download it once**. Note the **Key ID** shown on this page.
 
    ![Download Your Key: one-time download warning with Key ID visible](https://docs.serverpod.dev/img/authentication/providers/apple/8-key-download.png)
 
@@ -15908,7 +15908,7 @@ Start the server from your server project directory (for example, `my_project_se
 serverpod start
 ```
 
-Then create and apply the migration for the provider's tables: in the `serverpod start` terminal, press **M** to create and apply the migration.
+Then press **M** in the `serverpod start` terminal to create and apply the migration for the provider's tables.
 
 :::note
 Skipping the migration will cause the server to crash at runtime when the Apple provider tries to read or write user data. More detailed instructions can be found in the general [identity providers setup section](https://docs.serverpod.dev/concepts/authentication/setup.md#identity-providers-configuration).
@@ -16026,7 +16026,7 @@ AppleSignInWidget(
 )
 ```
 
-This renders a Sign in with Apple button like this:
+This renders a Sign in with Apple button.
 
 ![Sign in with Apple button](https://docs.serverpod.dev/img/authentication/providers/apple/3-button.png)
 
@@ -16060,7 +16060,7 @@ Production runs out of the `production:` section of `passwords.yaml`, which is s
 
 Most credentials, like the Team ID, Key ID, and `.p8` private key, can be reused from development. The values that typically differ are the URLs (`appleRedirectUri` and `appleWebRedirectUri`), which should point at your production domain rather than your development tunnel. If you use a different App ID or Service ID for production, register them in the [Apple Developer Portal](https://developer.apple.com/account/resources/identifiers/list) first and use those identifiers below.
 
-Pick the path that matches your deployment:
+Pick the path that matches your deployment.
 
 #### Self-hosted
 
@@ -16184,11 +16184,11 @@ pod.configureAppleIdpRoutes(
 );
 ```
 
-- `revokedNotificationRoutePath` (default: `'/hooks/apple-notification'`): The path Apple calls when a user revokes authorization. Register this URL in your Apple Developer Portal for server-to-server notifications.
-- `webAuthenticationCallbackRoutePath` (default: `'/auth/apple/callback'`): The path Apple redirects to after the user completes web-based sign-in. Must match the return URL registered on your Service ID.
+- `revokedNotificationRoutePath` (defaults to `'/hooks/apple-notification'`): The path Apple calls when a user revokes authorization. Register this URL in your Apple Developer Portal for server-to-server notifications.
+- `webAuthenticationCallbackRoutePath` (defaults to `'/auth/apple/callback'`): The path Apple redirects to after the user completes web-based sign-in. Must match the return URL registered on your Service ID.
 
 :::note
-When a user revokes access from their Apple ID settings, Apple sends a notification to `revokedNotificationRoutePath`. Registering the route is enough: Serverpod revokes the Apple authorization and the tokens it issued through Apple sign-in for that user. Clean up only your own derived records.
+When a user revokes access from their Apple ID settings, Apple sends a notification to `revokedNotificationRoutePath`. Registering the route is enough. Serverpod then revokes the Apple authorization and the tokens it issued through Apple sign-in for that user. Clean up only your own derived records.
 :::
 
 ### AppleIdpConfig parameters
@@ -16678,7 +16678,7 @@ Before following this guide, make sure you have:
 
 ### Configure Facebook Login
 
-After creating your app, click the **Customize** button next to **"Authenticate and request data from users with Facebook Login"** on the **Dashboard** or **Use cases** page. This opens the customization page with the following menu options:
+After creating your app, click the **Customize** button next to **"Authenticate and request data from users with Facebook Login"** on the **Dashboard** or **Use cases** page. This opens the customization page with the menu options below.
 
 ![Use Case Customize](https://docs.serverpod.dev/img/authentication/providers/facebook/1-use-case-customize.png)
 
@@ -16793,7 +16793,7 @@ Start the server from your server project directory (for example, `my_project_se
 serverpod start
 ```
 
-Then create and apply the migration for the provider's tables: in the `serverpod start` terminal, press **M** to create and apply the migration.
+Then press **M** in the `serverpod start` terminal to create and apply the migration for the provider's tables.
 
 :::warning
 Skipping the migration will cause the server to crash at runtime when the Facebook provider tries to read or write user data. More detailed instructions can be found in the general [identity providers setup section](https://docs.serverpod.dev/concepts/authentication/setup.md#identity-providers-configuration).
@@ -17043,8 +17043,8 @@ Go to **Use cases** > **Customize** > **Settings** and configure the following:
 
 - Confirm **Login with the JavaScript SDK** is set to **Yes** (from the [Settings step](#2-settings) above). Web sign-in fails with "JSSDK Option is Not Toggled" without it.
 - Under **Allowed Domains for the JavaScript SDK**, add all domains where your app will be accessible:
-  - Your development domain: `http://localhost:PORT` (for example, `http://localhost:8082` when serving the Flutter web build from Serverpod).
-  - Your production domain: `https://yourdomain.com`.
+  - **Your development domain:** `http://localhost:PORT` (for example, `http://localhost:8082` when serving the Flutter web build from Serverpod).
+  - **Your production domain:** `https://yourdomain.com`.
 
 This enables Facebook authentication on these domains. Without it, Facebook sign-in fails due to CORS restrictions.
 
@@ -17553,7 +17553,7 @@ Go through this before investigating a specific error. Most problems come from a
 
 - [ ] Created an app with the **Authenticate and request data from users with Facebook Login** use case at [Facebook for Developers](https://developers.facebook.com/apps).
 - [ ] Requested the permissions you need under **Use cases** > **Customize** > **Permissions and features** (`email` and `public_profile` are enough for basic sign-in).
-- [ ] For web and macOS: set **Login with the JavaScript SDK** to **Yes** and added every serving origin to **Allowed Domains for the JavaScript SDK**.
+- [ ] For web and macOS, set **Login with the JavaScript SDK** to **Yes** and added every serving origin to **Allowed Domains for the JavaScript SDK**.
 - [ ] Copied the **App ID** and **App secret** (**App settings** > **Basic**) and the **Client token** (**App settings** > **Advanced**).
 - [ ] Switched the app to **Live** mode (or added your account as a tester) so non-role users can sign in.
 
@@ -17586,7 +17586,7 @@ Go through this before investigating a specific error. Most problems come from a
 
 **Cause:** The origin serving your Flutter web app is not listed in **Allowed Domains for the JavaScript SDK**.
 
-**Resolution:** Add every serving origin to **Use cases** > **Customize** > **Settings** > **Allowed Domains for the JavaScript SDK**, including `https://www.facebook.com`, your development origin (e.g., `http://localhost:8082`), and your production domain. The Facebook JavaScript SDK only works over `https` in production; `localhost` over `http` loads but logs a console warning. See [Web](https://docs.serverpod.dev/concepts/authentication/providers/facebook/setup.md#web).
+**Resolution:** Add every serving origin to **Use cases** > **Customize** > **Settings** > **Allowed Domains for the JavaScript SDK**, including `https://www.facebook.com`, your development origin (e.g., `http://localhost:8082`), and your production domain. The Facebook JavaScript SDK only works over `https` in production. Locally, it loads over `http://localhost` but logs a console warning. See [Web](https://docs.serverpod.dev/concepts/authentication/providers/facebook/setup.md#web).
 
 ## iOS sign-in fails after denying tracking permission
 
@@ -17638,7 +17638,7 @@ See [iOS](https://docs.serverpod.dev/concepts/authentication/providers/facebook/
 
 **Resolution:**
 
-- Confirm the `email` permission is requested (it is included by default; see [Accessing Facebook APIs](https://docs.serverpod.dev/concepts/authentication/providers/facebook/customizations.md#accessing-facebook-apis)).
+- Confirm the `email` permission is requested. It is included by default (see [Accessing Facebook APIs](https://docs.serverpod.dev/concepts/authentication/providers/facebook/customizations.md#accessing-facebook-apis)).
 - If you do not strictly need an email, keep the default validator, which only checks `userIdentifier`. Avoid rejecting accounts without an email unless you must. See [Custom account validation](https://docs.serverpod.dev/concepts/authentication/providers/facebook/customizations.md#custom-account-validation).
 - Surface a helpful message to the user instead of failing silently.
 
@@ -17756,7 +17756,7 @@ While enabling providers, you may see a **Firebase App Check** option in the sid
 
 ### Store the service account key
 
-Open `config/passwords.yaml` in your server project. Projects created with `serverpod create` already have `development:`, `staging:`, and `production:` sections; if yours doesn't, add a `development:` section. Then add the `firebaseServiceAccountKey` key under `development:` using the contents of the JSON file you downloaded:
+Open `config/passwords.yaml` in your server project. Projects created with `serverpod create` already have `development:`, `staging:`, and `production:` sections. If yours doesn't, add a `development:` section. Then add the `firebaseServiceAccountKey` key under `development:` using the contents of the JSON file you downloaded:
 
 ```yaml
 development:
@@ -17832,7 +17832,7 @@ Start the server from your server project directory (e.g., `my_project_server/`)
 serverpod start
 ```
 
-Then create and apply the migration for the provider's tables: in the `serverpod start` terminal, press **M** to create and apply the migration.
+Then press **M** in the `serverpod start` terminal to create and apply the migration for the provider's tables.
 
 :::note
 Skipping the migration will cause the server to crash at runtime when the Firebase provider tries to read or write user data. More detailed instructions can be found in the general [identity providers setup section](https://docs.serverpod.dev/concepts/authentication/setup.md#identity-providers-configuration).
@@ -18040,11 +18040,11 @@ Before going live, complete every step below. Skipping any of these is the most 
 
 ### 1. Decide which Firebase project production should use
 
-Most teams keep a separate Firebase project for production so dev experiments do not affect real users. If that is your setup, create the production Firebase project now and generate a fresh service account key from it (same steps as in [Generate a service account key](#generate-a-service-account-key) above). You can also reuse your dev Firebase project in production; in that case the service account key carries over and you can skip straight to step 2.
+Most teams keep a separate Firebase project for production so dev experiments do not affect real users. If that is your setup, create the production Firebase project now and generate a fresh service account key from it (same steps as in [Generate a service account key](#generate-a-service-account-key) above). You can also reuse your dev Firebase project in production. In that case, the service account key carries over and you can skip straight to step 2.
 
 ### 2. Add the production service account key
 
-Production credentials are added alongside your `development:` ones, not swapped in. Dev keeps using the `development:` key when you run locally, and production uses whatever you wire up below. Pick the path that matches your deployment:
+Production credentials are added alongside your `development:` ones, not swapped in. Dev keeps using the `development:` key when you run locally, and production uses whatever you wire up below. Pick the path that matches your deployment.
 
 #### Self-hosted
 
@@ -18068,7 +18068,7 @@ In the Firebase Console, go to **Authentication** > **Settings** > **Authorized 
 
 Depending on which sign-in methods and platforms you support, complete the steps that apply:
 
-- **Android (Google sign-in via Firebase):** Add your release SHA-1 fingerprint to the Android app in your Firebase project. If you use **Google Play App Signing** (the default for new apps), get the SHA-1 from the Play Console: **Setup** > **App integrity** > **App signing key certificate**. Use the **app signing key** SHA-1, not the upload key SHA-1. If you manage your own release keystore, run `keytool -list -v -keystore your-release-key.jks -alias your-key-alias`. Then re-run `flutterfire configure` so `google-services.json` is updated.
+- **Android (Google sign-in via Firebase):** Add your release SHA-1 fingerprint to the Android app in your Firebase project. If you use **Google Play App Signing** (the default for new apps), get the SHA-1 from the Play Console under **Setup** > **App integrity** > **App signing key certificate**. Use the **app signing key** SHA-1, not the upload key SHA-1. If you manage your own release keystore, run `keytool -list -v -keystore your-release-key.jks -alias your-key-alias`. Then re-run `flutterfire configure` so `google-services.json` is updated.
 - **iOS (phone or Apple sign-in):** Verify your bundle identifier is registered with the Firebase iOS app, and that `GoogleService-Info.plist` is included in the Xcode project's Runner target. Phone authentication also requires you to upload an APNs authentication key in **Project settings** > **Cloud Messaging**.
 - **Web:** Add every domain that will host your app (including custom domains and preview URLs) to the **Authorized domains** list from [step 3](#3-authorize-your-production-domain).
 
@@ -18092,7 +18092,7 @@ This page covers additional configuration options for the Firebase identity prov
 
 The [setup guide](https://docs.serverpod.dev/concepts/authentication/providers/firebase/setup.md) uses `FirebaseIdpConfigFromPasswords`, which loads the service account key from `passwords.yaml` for you. When you need to load credentials from a different source (a file path, a secrets manager, or just a project ID), use `FirebaseIdpConfig` directly and pass a `FirebaseServiceAccountCredentials` instance.
 
-The `FirebaseServiceAccountCredentials` class provides four constructors. These are the only supported ways to construct it:
+The `FirebaseServiceAccountCredentials` class provides four constructors. These are the only supported ways to construct it.
 
 **From a JSON string** (use this when reading the JSON from a secrets manager or environment variable):
 
@@ -18277,7 +18277,7 @@ When using the Firebase identity provider, you build your authentication UI on t
 
 ## Anatomy of the gate widget
 
-The [setup guide](https://docs.serverpod.dev/concepts/authentication/providers/firebase/setup.md#present-the-authentication-ui) shows a `SignInScreen` widget that wraps your app and only renders the `child` once the user is authenticated. Three pieces drive that flow:
+The [setup guide](https://docs.serverpod.dev/concepts/authentication/providers/firebase/setup.md#present-the-authentication-ui) shows a `SignInScreen` widget that wraps your app and only renders the `child` once the user is authenticated. Three pieces drive that flow.
 
 ### FirebaseAuthController
 
@@ -18431,7 +18431,7 @@ Refer to the [firebase\_auth documentation](https://pub.dev/packages/firebase_au
 
 ### Listening to Firebase auth state changes
 
-For apps that need to react to Firebase auth state changes automatically (e.g., the user signs in on another device, or the session is restored after an app restart), subscribe to [`FirebaseAuth.instance.authStateChanges()`](https://pub.dev/documentation/firebase_auth/latest/firebase_auth/FirebaseAuth/authStateChanges.html). The stream emits the current `User` whenever Firebase's auth state changes; pass that user to `controller.login()` to sync with Serverpod.
+For apps that need to react to Firebase auth state changes automatically (e.g., the user signs in on another device, or the session is restored after an app restart), subscribe to [`FirebaseAuth.instance.authStateChanges()`](https://pub.dev/documentation/firebase_auth/latest/firebase_auth/FirebaseAuth/authStateChanges.html). The stream emits the current `User` whenever Firebase's auth state changes. Pass that user to `controller.login()` to sync with Serverpod.
 
 ```dart
 firebase_auth.FirebaseAuth.instance.authStateChanges().listen((user) async {
@@ -18586,7 +18586,7 @@ Go through this before investigating a specific error. Most problems come from a
 
 - [ ] Install **`firebase_core`**, **`firebase_auth`**, and **`serverpod_auth_idp_flutter_firebase`** in your Flutter project.
 - [ ] Run **`flutterfire configure`** so `firebase_options.dart` is generated.
-- [ ] Verify the platform config files are in place: `GoogleService-Info.plist` (iOS, in the Runner target) and `google-services.json` (Android, in `android/app/`).
+- [ ] Verify that `GoogleService-Info.plist` (iOS, in the Runner target) and `google-services.json` (Android, in `android/app/`) are in place.
 - [ ] Import `firebase_options.dart` and call **`Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)`** before creating the Serverpod client.
 - [ ] Call **`client.auth.initializeFirebaseSignIn()`** after `client.auth.initialize()` inside `initializeClient()` in your Flutter app's `lib/client.dart`.
 - [ ] Call **`controller.login(user)`** after Firebase authentication completes.
@@ -18707,8 +18707,8 @@ client.auth.initializeFirebaseSignIn();
 **Resolution:**
 
 1. [Install the Firebase CLI](https://firebase.google.com/docs/cli#install_the_firebase_cli).
-2. Log in: `firebase login`
-3. Install FlutterFire CLI: `dart pub global activate flutterfire_cli`
+2. Log in with `firebase login`.
+3. Install the FlutterFire CLI with `dart pub global activate flutterfire_cli`.
 4. Run `flutterfire configure` and select the correct project when prompted.
 
 See the [FlutterFire CLI documentation](https://firebase.flutter.dev/docs/cli/) for more details.
@@ -18746,9 +18746,9 @@ Use a valid reverse-DNS identifier for your app. If you have already created the
 **Resolution:**
 
 1. Re-run `flutterfire configure` and ensure you select all platforms you want to support.
-2. For **iOS**: Verify that `GoogleService-Info.plist` is included in the Xcode project's Runner target.
-3. For **Android**: Verify that `google-services.json` is in `android/app/`.
-4. For **Web**: Verify that the Firebase config is loaded in `web/index.html` or via `firebase_options.dart`.
+2. For **iOS**, verify that `GoogleService-Info.plist` is included in the Xcode project's Runner target.
+3. For **Android**, verify that `google-services.json` is in `android/app/`.
+4. For **Web**, verify that the Firebase config is loaded in `web/index.html` or via `firebase_options.dart`.
 
 ## `Firebase.initializeApp()` throws `channel-error` on web in production
 
@@ -18766,7 +18766,7 @@ flutter build web
 For Serverpod Cloud projects, add `flutter clean` ahead of `flutter build web` in your `flutter_build` script (or whatever `scripts.pre_deploy` runs).
 
 :::tip
-To make minified stack traces readable while you debug an issue like this, build **locally** with `flutter build web --source-maps` and load that build (or the resulting `.map` file) in your browser's dev tools. Do **not** deploy the `.map` file to a public-facing host: it contains your full Dart source. If you need readable production stack traces continuously, upload source maps to an error-monitoring service (Sentry, Datadog) rather than serving them next to `main.dart.js`.
+To make minified stack traces readable while you debug an issue like this, build **locally** with `flutter build web --source-maps` and load that build (or the resulting `.map` file) in your browser's dev tools. Do **not** deploy the `.map` file to a public-facing host, because it contains your full Dart source. If you need readable production stack traces continuously, upload source maps to an error-monitoring service (Sentry, Datadog) rather than serving them next to `main.dart.js`.
 :::
 
 ---
@@ -18922,7 +18922,7 @@ Start the server from your server project directory (e.g., `my_project_server/`)
 serverpod start
 ```
 
-Then create and apply the migration for the provider's tables: in the `serverpod start` terminal, press **M** to create and apply the migration.
+Then press **M** in the `serverpod start` terminal to create and apply the migration for the provider's tables.
 
 :::warning
 Skipping the migration will cause the server to crash at runtime when the GitHub provider tries to read or write user data. More detailed instructions can be found in the general [identity providers setup section](https://docs.serverpod.dev/concepts/authentication/setup.md#identity-providers-configuration).
@@ -19033,7 +19033,7 @@ Future<void> initializeClient() async {
 }
 ```
 
-Replace `your-github-client-id` with the **Client ID** from your GitHub App, and `redirectUri` with the matching callback URL you registered: a reverse-DNS custom scheme for mobile, or the route URL from [Web](#web) for Flutter web. Swap the redirect URI for your production URL when deploying.
+Replace `your-github-client-id` with the **Client ID** from your GitHub App, and `redirectUri` with the matching callback URL you registered. For mobile, use the reverse-DNS custom scheme. For Flutter web, use the route URL from [Web](#web). Swap the redirect URI for your production URL when deploying.
 
 :::tip
 To keep these values out of `client.dart` and vary them per build, read them from `--dart-define`. See [Configuring client IDs on the app](https://docs.serverpod.dev/concepts/authentication/providers/github/customizations.md#configuring-client-ids-on-the-app) for the pattern.
@@ -19047,7 +19047,7 @@ To customize the GitHub button or build a fully custom UI, see [Customizations](
 
 ## Publishing to production
 
-Before going live, complete the following steps:
+Before going live, complete the following steps.
 
 ### 1. Add the production callback URL
 
@@ -19284,7 +19284,7 @@ This approach is useful when you need different `redirectUri` values per platfor
 Alternatively, pass them at build time using `--dart-define`. The GitHub sign-in provider supports the following environment variables:
 
 - `GITHUB_CLIENT_ID`: Your GitHub OAuth client ID.
-- `GITHUB_REDIRECT_URI`: The callback URI. Use the value matching the platform you build for: a reverse-DNS scheme for mobile, `https://your-domain.com/auth/callback` for Serverpod-hosted Flutter web, or the full `auth.html` URL for separately-hosted Flutter web.
+- `GITHUB_REDIRECT_URI`: The OAuth callback URI for your target platform. Use a reverse-DNS URI scheme for mobile apps, `https://your-domain.com/auth/callback` for Flutter web hosted on Serverpod, or the full `auth.html` URL for separately hosted Flutter web apps.
 
 If `clientId` and `redirectUri` are not supplied when initializing the service, the provider automatically falls back to these environment variables.
 
@@ -19314,11 +19314,11 @@ You can also set these environment variables in your IDE's run configuration or 
 
 ### Separately-hosted Flutter web
 
-Use this flow when your Flutter web app and Serverpod are on different origins. Common cases: `flutter run -d chrome` locally with Serverpod on a separate port, or a CDN-hosted Flutter build with a separate API server.
+Use this flow when your Flutter web app and Serverpod are on different origins. Common cases are `flutter run -d chrome` locally with Serverpod on a separate port, and a CDN-hosted Flutter build with a separate API server.
 
 1. Place a static `auth.html` file in your Flutter project's `web/` folder. A single copy is shared across every identity provider that uses an OAuth2 redirect, so create it once. Follow [Web callback page (`auth.html`)](https://docs.serverpod.dev/concepts/authentication/setup.md#web-callback-page-authhtml) in the authentication setup guide.
 
-2. Run Flutter on a fixed port. The examples use `49660`, but any free port works; keep it consistent everywhere:
+2. Run Flutter on a fixed port. The examples use `49660`, but any free port works. Keep it the same everywhere:
 
    ```bash
    flutter run -d chrome --web-port=49660
@@ -19469,8 +19469,8 @@ Go through this before investigating a specific error. Most problems come from a
 
 #### GitHub Developer Settings
 
-- [ ] Created a **GitHub App** at [Developer Settings](https://github.com/settings/apps) (or an **OAuth App** if you specifically need one; OAuth Apps allow only a single Callback URL).
-- [ ] Registered every redirect URI you actually use under **Callback URL**: reverse-DNS custom schemes for mobile (e.g., `com.example.yourapp://auth`), and the appropriate web URL: `https://your-domain.com/auth/callback` for Serverpod-hosted Flutter web, or `https://your-domain.com/auth.html` for separately-hosted Flutter web. GitHub Apps accept up to 10 entries; OAuth Apps accept only one.
+- [ ] Created a **GitHub App** at [Developer Settings](https://github.com/settings/apps) (or an **OAuth App** if you specifically need one, though OAuth Apps allow only a single Callback URL).
+- [ ] Registered every redirect URI you actually use under **Callback URL**. That includes reverse-DNS custom schemes for mobile (e.g., `com.example.yourapp://auth`) and the web URL, which is `https://your-domain.com/auth/callback` for Serverpod-hosted Flutter web or `https://your-domain.com/auth.html` for separately-hosted Flutter web. GitHub Apps accept up to 10 entries, and OAuth Apps accept only one.
 - [ ] Set **Account permissions > Email addresses** to **Read-only** if you need the user's email.
 - [ ] Disabled **Active** under the Webhook section, unless you actually use webhooks for non-auth reasons.
 - [ ] Set **Where can this GitHub App be installed?** to **Any account** if users outside your account need to sign in.
@@ -19497,7 +19497,7 @@ Go through this before investigating a specific error. Most problems come from a
 
 **Cause:** The `redirectUri` your Flutter app sent to GitHub does not exactly match any of the **Callback URL** entries on your GitHub App.
 
-**Resolution:** Open your GitHub App's settings and verify the **Callback URL** entries match your app's `redirectUri` exactly. The match is strict: scheme, host, port, path, casing, and trailing slashes all count.
+**Resolution:** Open your GitHub App's settings and verify the **Callback URL** entries match your app's `redirectUri` exactly. The match is strict, so scheme, host, port, path, casing, and trailing slashes all count.
 
 Common mistakes:
 
@@ -19739,7 +19739,7 @@ You need to configure redirect URIs for each platform you want to support.
 
 1. Select **Web** as the platform.
 
-2. Add your redirect URI, typically in the format: `https://yourdomain.com/auth.html`
+2. Add your redirect URI, such as `https://yourdomain.com/auth.html`.
 
    ![Web Redirect URI](https://docs.serverpod.dev/img/authentication/providers/microsoft/7-web-redirect-uri.png)
 
@@ -20322,7 +20322,7 @@ Go through this before investigating a specific error. Most problems come from a
 
 - [ ] Created an app registration in [Microsoft Entra ID](https://portal.azure.com/).
 - [ ] Chose **Supported account types** that cover everyone who should sign in, and that match your `tenant` setting.
-- [ ] Registered every redirect URI you actually use under **Authentication**, each under the right platform: **Web** for `https://your-domain.com/auth.html`, **iOS / macOS** with your bundle ID, and **Android** with your package name and signature hash.
+- [ ] Registered every redirect URI you actually use under **Authentication**, each under the right platform (**Web** for `https://your-domain.com/auth.html`, **iOS / macOS** with your bundle ID, and **Android** with your package name and signature hash).
 - [ ] Created a client secret and copied its **Value** (not the Secret ID). Microsoft only shows it once.
 
 #### Server
@@ -20347,7 +20347,7 @@ Go through this before investigating a specific error. Most problems come from a
 
 **Cause:** The `redirectUri` your Flutter app sent to Microsoft does not exactly match any redirect URI registered on your app registration, or the URI is registered under the wrong platform.
 
-**Resolution:** Open your app registration's **Authentication** page and verify the registered redirect URIs match your app's `redirectUri` exactly. The match is strict: scheme, host, port, path, casing, and trailing slashes all count.
+**Resolution:** Open your app registration's **Authentication** page and verify the registered redirect URIs match your app's `redirectUri` exactly. The match is strict, so scheme, host, port, path, casing, and trailing slashes all count.
 
 Common mistakes:
 

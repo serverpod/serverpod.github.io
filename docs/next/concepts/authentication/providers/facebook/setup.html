@@ -23,7 +23,7 @@
 
 
 <script src="https://widget.kapa.ai/kapa-widget.bundle.js" data-website-id="9ae02024-c2cf-4f58-b2d9-7ca3961dc1ef" data-project-name="Serverpod" data-project-color="#020F24" data-project-logo="https://avatars.githubusercontent.com/u/48181558?s=200&amp;v=4" async></script><link rel="stylesheet" href="/assets/css/styles.d8689f2b.css">
-<script src="/assets/js/runtime~main.9e702cb1.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.26c2eb13.js" defer="defer"></script>
 <script src="/assets/js/main.6bef2380.js" defer="defer"></script>
 </head>
 <body>
@@ -66,7 +66,7 @@
 <li class="">Click through to the <strong>Overview</strong> page and go to your app <strong>Dashboard</strong>.</li>
 </ol>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="configure-facebook-login">Configure Facebook Login<a href="#configure-facebook-login" class="hash-link" aria-label="Direct link to Configure Facebook Login" title="Direct link to Configure Facebook Login" translate="no">​</a></h3>
-<p>After creating your app, click the <strong>Customize</strong> button next to <strong>&quot;Authenticate and request data from users with Facebook Login&quot;</strong> on the <strong>Dashboard</strong> or <strong>Use cases</strong> page. This opens the customization page with the following menu options:</p>
+<p>After creating your app, click the <strong>Customize</strong> button next to <strong>&quot;Authenticate and request data from users with Facebook Login&quot;</strong> on the <strong>Dashboard</strong> or <strong>Use cases</strong> page. This opens the customization page with the menu options below.</p>
 <p><img decoding="async" loading="lazy" alt="Use Case Customize" src="/assets/images/1-use-case-customize-74b4f81d016f74c00ac11ed4a6738656.png" width="1991" height="367" class="img_ev3q"></p>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="1-permissions-and-features">1. Permissions and features<a href="#1-permissions-and-features" class="hash-link" aria-label="Direct link to 1. Permissions and features" title="Direct link to 1. Permissions and features" translate="no">​</a></h4>
 <p>Configure the permissions your application will request:</p>
@@ -134,7 +134,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="start-the-server">Start the server<a href="#start-the-server" class="hash-link" aria-label="Direct link to Start the server" title="Direct link to Start the server" translate="no">​</a></h3>
 <p>Start the server from your server project directory (for example, <code>my_project_server/</code>):</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">serverpod start</span><br></div></code></pre></div></div>
-<p>Then create and apply the migration for the provider&#x27;s tables: in the <code>serverpod start</code> terminal, press <strong>M</strong> to create and apply the migration.</p>
+<p>Then press <strong>M</strong> in the <code>serverpod start</code> terminal to create and apply the migration for the provider&#x27;s tables.</p>
 <div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg></span>warning</div><div class="admonitionContent_BuS1"><p>Skipping the migration will cause the server to crash at runtime when the Facebook provider tries to read or write user data. More detailed instructions can be found in the general <a class="" href="/next/concepts/authentication/setup#identity-providers-configuration">identity providers setup section</a>.</p></div></div>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="client-side-configuration">Client-side configuration<a href="#client-side-configuration" class="hash-link" aria-label="Direct link to Client-side configuration" title="Direct link to Client-side configuration" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="install-required-packages">Install required packages<a href="#install-required-packages" class="hash-link" aria-label="Direct link to Install required packages" title="Direct link to Install required packages" translate="no">​</a></h3>
@@ -225,8 +225,8 @@
 <li class="">Confirm <strong>Login with the JavaScript SDK</strong> is set to <strong>Yes</strong> (from the <a href="#2-settings" class="">Settings step</a> above). Web sign-in fails with &quot;JSSDK Option is Not Toggled&quot; without it.</li>
 <li class="">Under <strong>Allowed Domains for the JavaScript SDK</strong>, add all domains where your app will be accessible:<!-- -->
 <ul>
-<li class="">Your development domain: <code>http://localhost:PORT</code> (for example, <code>http://localhost:8082</code> when serving the Flutter web build from Serverpod).</li>
-<li class="">Your production domain: <code>https://yourdomain.com</code>.</li>
+<li class=""><strong>Your development domain:</strong> <code>http://localhost:PORT</code> (for example, <code>http://localhost:8082</code> when serving the Flutter web build from Serverpod).</li>
+<li class=""><strong>Your production domain:</strong> <code>https://yourdomain.com</code>.</li>
 </ul>
 </li>
 </ul>
