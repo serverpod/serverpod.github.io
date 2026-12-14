@@ -200,7 +200,7 @@
 
 ## Serverpod Cloud documentation
 
-- [Introduction](https://docs.serverpod.dev/cloud.md): Serverpod Cloud is a managed hosting platform for Serverpod apps. Deploy from the command line. Cloud manages runtime, networking, database, and secrets.
+- [Serverpod Cloud](https://docs.serverpod.dev/cloud.md): Serverpod Cloud is managed hosting for Serverpod apps that runs your server, database, and file storage, and deploys with one command.
 - [Set up the Cloud CLI](https://docs.serverpod.dev/cloud/getting-started/installation.md): Run the Cloud CLI through the Serverpod CLI or install it on its own, then authenticate it with your account.
 - [Deploy your first app](https://docs.serverpod.dev/cloud/getting-started/launch.md): Run serverpod cloud launch to create a Cloud project, deploy your Serverpod server, and open it at a public URL. Takes about five minutes.
 - [Deployments](https://docs.serverpod.dev/cloud/concepts/deployments.md): A deploy ships your Serverpod app to Serverpod Cloud, and a restart applies new passwords and variables without uploading code.
