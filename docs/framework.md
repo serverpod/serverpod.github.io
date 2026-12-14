@@ -1,55 +1,113 @@
-# Introduction
+# Serverpod Framework
 
 https://docs.serverpod.dev/framework
 
-Serverpod is an open-source full-stack framework for Flutter, built from the ground up for agentic coding. You write your entire stack in Dart, define your data models in YAML, and call your server endpoints from your Flutter app through generated, type-safe Dart code. No REST contracts to maintain, no language-switching, and no boilerplate code.
+An open-source full-stack framework for Flutter, built from the ground up for agentic coding. Define your data in YAML and call your server from Flutter through generated, type-safe code.
 
-:::tip
+No REST contracts to maintain, no language switching, and no boilerplate code.
 
-If you are a Flutter developer, check out our **[Quickstart guide](https://docs.serverpod.dev/quickstart.md)** to get up and running in minutes. If you don't have Flutter installed and just want to try things out, get started with **[App Studio](https://docs.serverpod.dev/app-studio.md)**.
+[Quickstart](https://docs.serverpod.dev/quickstart.md)
+[How Serverpod works](https://docs.serverpod.dev/how-it-works.md)
 
-:::
+Don't have Flutter set up? Try [Serverpod App Studio](https://docs.serverpod.dev/app-studio.md) instead.
 
-[Watch the video](https://www.youtube-nocookie.com/embed/fQBlQUNxYWE)
-
-## Build with Dart everywhere
-
-Define an endpoint on the server:
-
-```dart
+```dart title="server / greeting_endpoint.dart"
 class GreetingEndpoint extends Endpoint {
-  Future<String> hello(Session session, String name) async {
+  Future<String> hello(
+    Session session,
+    String name,
+  ) async {
     return 'Hello, $name';
   }
 }
 ```
 
-Call it from your Flutter app:
+Serverpod generates the client
 
-```dart
-final greeting = await client.greeting.hello('World');
+```dart title="flutter / main.dart"
+final greeting =
+    await client.greeting.hello('World');
 print(greeting); // Hello, World
 ```
 
-Endpoint methods on the server become typed methods in your app. Serverpod handles serialization, transport, and the code generation in between.
+Endpoint methods on the server become typed methods in your app. Serverpod handles serialization, transport, and code generation.
 
-## Who Serverpod is for
+**Want to learn Serverpod step by step?**
 
-Serverpod is built for Flutter teams that want a Dart-only stack: solo developers, app agencies, startups, and small teams shipping production apps without juggling languages. If your app uses Flutter, your team already knows Dart. If you'd rather ship features than struggle with infrastructure, Serverpod is a good fit.
+[Build your first app](https://docs.serverpod.dev/get-started/creating-endpoints.md)
 
-## What's included
+[Watch the video](https://www.youtube-nocookie.com/embed/fQBlQUNxYWE)
 
-Serverpod covers all common backend needs out of the box:
+## Explore by feature
 
-- **Code generation:** Server endpoints and the app stay in sync automatically. Define a method on the server, call it from the app as if it were local Dart code.
-- **Fast dev loop:** See your changes as you save. `serverpod start` regenerates code and hot reloads your server and app, and the `M` key creates and applies a database migration.
-- **Type-safe ORM:** Query Postgres or SQLite with Dart. Filters, relations, and joins are checked at compile time. Schema changes ship as versioned migrations.
-- **Client-side database:** Use the same models in your Flutter app through a generated local database, including migrations.
-- **Authentication:** Built-in sign-in with Google, Apple, GitHub, Microsoft, Firebase, email/password, and more. Custom providers are also supported.
-- **Real-time streams:** Stream Dart objects to your app over WebSockets without writing connection-management code.
-- **Deployment:** Deploy to [Serverpod Cloud](https://docs.serverpod.dev/cloud.md), managed hosting run by the Serverpod team, or self-host with Docker or on your own infrastructure. No vendor lock-in.
-- **Logging and monitoring:** Inspect requests, exceptions, and slow queries with [Serverpod Insights](https://docs.serverpod.dev/tools/insights.md), the desktop app that ships with Serverpod.
-- **File uploads:** Store in Amazon S3, Google Cloud Storage, or your database.
-- **Task scheduling:** Schedule a method to run later with type-safe future calls. They persist across server restarts.
-- **Caching:** Cache primitives and serializable models in-memory or in Redis.
-- **Web server:** Serve REST APIs, webhooks, and web pages with the built-in [web server](https://docs.serverpod.dev/concepts/web-server/overview.md), based on [Relic](https://docs.dartrelic.dev/).
+### Endpoints and APIs
+
+Write server methods and call them from Flutter.
+
+- [Create an endpoint](https://docs.serverpod.dev/concepts/endpoints-and-apis.md)
+- [Handle errors](https://docs.serverpod.dev/concepts/endpoints-and-apis/error-handling-and-exceptions.md)
+- [Upload files](https://docs.serverpod.dev/concepts/endpoints-and-apis/file-uploads.md)
+
+### Data and the database
+
+Define models in YAML and query with a type-safe ORM.
+
+- [Define your models](https://docs.serverpod.dev/concepts/data-and-the-database/models.md)
+- [Read and write data](https://docs.serverpod.dev/concepts/data-and-the-database/database/crud.md)
+- [Add offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync.md)
+
+### Authentication
+
+Sign in with email, Google, Apple, GitHub, and more.
+
+- [Add sign-in](https://docs.serverpod.dev/concepts/authentication/get-started.md)
+- [Work with users](https://docs.serverpod.dev/concepts/authentication/working-with-users.md)
+- [Customize the sign-in screen](https://docs.serverpod.dev/concepts/authentication/ui-components.md)
+
+### Real-time and scheduling
+
+Stream data live and schedule tasks to run later.
+
+- [Stream data](https://docs.serverpod.dev/concepts/endpoints-and-apis/streaming.md)
+- [Schedule tasks](https://docs.serverpod.dev/concepts/scheduling/future-calls.md)
+- [Run recurring tasks](https://docs.serverpod.dev/concepts/scheduling/recurring-tasks.md)
+
+### Web server
+
+Serve REST APIs, webhooks, static files, and HTML.
+
+- [Add REST and webhooks](https://docs.serverpod.dev/concepts/web-server/routing.md)
+- [Serve static files](https://docs.serverpod.dev/concepts/web-server/static-files.md)
+- [Serve a Flutter web app](https://docs.serverpod.dev/concepts/web-server/flutter-web.md)
+
+### Testing
+
+Test endpoints with Serverpod's built-in test tools.
+
+- [Write your first test](https://docs.serverpod.dev/concepts/testing/get-started.md)
+- [Simulate sign-in and seed data](https://docs.serverpod.dev/concepts/testing/writing-tests.md)
+- [Testing best practices](https://docs.serverpod.dev/concepts/testing/best-practices.md)
+
+### Development tools
+
+Hot reload your server and app, and inspect your server in Serverpod Insights.
+
+- [Use hot reload](https://docs.serverpod.dev/concepts/server-fundamentals/running-your-server.md#save-a-file-to-hot-reload)
+- [Inspect with Insights](https://docs.serverpod.dev/tools/insights.md)
+- [Set up the language server](https://docs.serverpod.dev/tools/lsp.md)
+
+### Deploy and operate
+
+Deploy to Serverpod Cloud, or host it yourself.
+
+- [Deploy to Serverpod Cloud](https://docs.serverpod.dev/deployments/deploy-to-serverpod-cloud.md)
+- [Self-host your server](https://docs.serverpod.dev/deployments/custom-hosting/choosing-a-strategy.md)
+- [Run in production](https://docs.serverpod.dev/concepts/operations/overview.md)
+
+### Upgrading
+
+Move your project to the latest Serverpod version.
+
+- [Upgrade to Serverpod 4](https://docs.serverpod.dev/upgrading/upgrade-to-four.md)
+- [Serverpod 4 breaking changes](https://docs.serverpod.dev/upgrading/breaking-changes-in-four.md)
+- [See the changelog (opens in new tab)](https://pub.dev/packages/serverpod/changelog)
