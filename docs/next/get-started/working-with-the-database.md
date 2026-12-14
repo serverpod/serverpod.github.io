@@ -36,11 +36,11 @@ See the [Model reference](https://docs.serverpod.dev/next/concepts/lookups/model
 
 ## Create and apply the migration
 
-Changing the schema requires a [migration](https://docs.serverpod.dev/next/concepts/data-and-the-database/database/migrations.md): a set of SQL steps that bring the database up to date with your models. The `serverpod start` terminal has shortcuts for this, listed along the bottom. With that terminal focused:
+Changing the schema requires a [migration](https://docs.serverpod.dev/next/concepts/data-and-the-database/database/migrations.md), a set of SQL steps that bring the database up to date with your models. The `serverpod start` terminal has shortcuts for this, listed along the bottom.
 
 ![serverpod start tui](https://docs.serverpod.dev/img/getting-started/tui-logs.png)
 
-- Press **M** to create the migration and apply it, which creates the `recipes` table in your database.
+With that terminal focused, press **M** to create the migration and apply it, which creates the `recipes` table in your database.
 
 ## Save recipes to the database
 
@@ -204,7 +204,7 @@ In the `serverpod start` terminal:
 
 - Press **R** to hot restart.
 
-Generate a few recipes, then reload the page. They're still there, loaded from the database:
+Generate a few recipes, then reload the page. They're still there, loaded from the database.
 
 ![Final result](https://docs.serverpod.dev/img/getting-started/final-result.png)
 

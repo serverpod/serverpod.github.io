@@ -2,7 +2,7 @@
 
 https://docs.serverpod.dev/concepts/testing/advanced-examples
 
-These examples build on [Writing tests](https://docs.serverpod.dev/concepts/testing/writing-tests.md) and cover less common needs: separating unit and integration tests, testing business logic directly, multi-user stream interactions, future calls, connection limits, exception monitoring, the authentication module, and a missing passwords file.
+These examples build on [Writing tests](https://docs.serverpod.dev/concepts/testing/writing-tests.md) and cover less common needs. They include separating unit and integration tests, testing business logic directly, multi-user stream interactions, future calls, connection limits, exception monitoring, the authentication module, and a missing passwords file.
 
 ## Run unit and integration tests separately
 

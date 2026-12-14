@@ -23,7 +23,7 @@
 
 
 <script src="https://widget.kapa.ai/kapa-widget.bundle.js" data-website-id="9ae02024-c2cf-4f58-b2d9-7ca3961dc1ef" data-project-name="Serverpod" data-project-color="#020F24" data-project-logo="https://avatars.githubusercontent.com/u/48181558?s=200&amp;v=4" async></script><link rel="stylesheet" href="/assets/css/styles.d8689f2b.css">
-<script src="/assets/js/runtime~main.26c2eb13.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.5a9736bc.js" defer="defer"></script>
 <script src="/assets/js/main.6bef2380.js" defer="defer"></script>
 </head>
 <body>
@@ -77,7 +77,7 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="moved-and-renamed-sql-file">Moved and renamed SQL file<a href="#moved-and-renamed-sql-file" class="hash-link" aria-label="Direct link to Moved and renamed SQL file" title="Direct link to Moved and renamed SQL file" translate="no">​</a></h2>
 <p>Serverpod has moved and renamed the generated SQL file for the complete database schema. Instead of the file <code>generated/tables.pgsql</code>, Serverpod now includes it as a part of each migration located in the <code>migrations</code> directory, under the name <code>definition.sql</code>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="initialize-the-migration-system">Initialize the migration system<a href="#initialize-the-migration-system" class="hash-link" aria-label="Direct link to Initialize the migration system" title="Direct link to Initialize the migration system" translate="no">​</a></h2>
-<p>If your project was created before migrations were introduced in Serverpod, you need to run a one-time setup to make it compatible with the new migration system. There are two guides to help you upgrade: one for projects that don&#x27;t need to preserve any data and another for those that do.</p>
+<p>If your project was created before migrations were introduced in Serverpod, you need to run a one-time setup to make it compatible with the new migration system. There are two guides to help you upgrade, one for projects that don&#x27;t need to preserve any data and one for projects that do.</p>
 <p>The guides assume that you have already installed Serverpod 1.2 and that you have a project created with an earlier version of Serverpod.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="no-data-to-preserve">No data to preserve<a href="#no-data-to-preserve" class="hash-link" aria-label="Direct link to No data to preserve" title="Direct link to No data to preserve" translate="no">​</a></h3>
 <p>If it is not important to preserve the data that is in your database, you can simply remove the database and let the migration system create a new one.</p>

@@ -138,7 +138,7 @@ The installer checks what your machine already has, installs Flutter to `~/.serv
 curl -fsSL https://serverpod.dev/install.sh | sh -s -- --yes
 ```
 
-A Flutter you already have is used as it is when it is version 3.44.4 or later. An older one is reported with instructions to upgrade it; the installer never replaces a Flutter you manage yourself.
+A Flutter you already have is used as it is when it is version 3.44.4 or later. An older one is reported with instructions to upgrade it. The installer never replaces a Flutter you manage yourself.
 
 Open a new terminal when it finishes. Then check your setup with `serverpod doctor`.
 
@@ -223,7 +223,7 @@ $ dart pub global deactivate serverpod_cli
 $ serverpod doctor
 ```
 
-Add `--json` for machine-readable output. On macOS and Linux, `serverpod setup` fixes what doctor finds: it installs Flutter if none is found, installs the CLI if it is missing, and writes `~/.serverpod/env.sh` with the PATH entries Serverpod needs, sourced from your shell startup files. It asks before changing anything unless you pass `--yes`. Shells that read no startup file, such as the ones scripts and CI run `serverpod` in, need to source `~/.serverpod/env.sh` themselves.
+Add `--json` for machine-readable output. On macOS and Linux, `serverpod setup` fixes what doctor finds. It installs Flutter if none is found, installs the CLI if it is missing, and writes `~/.serverpod/env.sh` with the PATH entries Serverpod needs, sourced from your shell startup files. It asks before changing anything unless you pass `--yes`. Shells that read no startup file, such as the ones scripts and CI run `serverpod` in, need to source `~/.serverpod/env.sh` themselves.
 
 ### Install the VS Code extension (recommended)
 
@@ -514,7 +514,7 @@ final stored = await Company.db.findById(session, company.id!);
 
 These run on the same `session` your endpoint method receives. When you change a table model, press `M` in the `serverpod start` terminal to create the migration and apply it. Pending migrations also apply on startup.
 
-That database runs without setup on your part: Serverpod manages an embedded Postgres for you, with no Docker to configure. If you would rather manage Postgres yourself, you can change the configuration in the server's `config` directory.
+That database runs without setup on your part. Serverpod manages an embedded Postgres for you, with no Docker to configure. If you would rather manage Postgres yourself, you can change the configuration in the server's `config` directory.
 
 See [CRUD](https://docs.serverpod.dev/concepts/data-and-the-database/database/crud.md) for the generated query methods, [relations](https://docs.serverpod.dev/concepts/data-and-the-database/database/relations.md) for linking tables, and [transactions](https://docs.serverpod.dev/concepts/data-and-the-database/database/transactions.md) for atomic operations.
 
@@ -538,9 +538,9 @@ Ready to build something for real? Follow [Build your first app](https://docs.se
 
 https://docs.serverpod.dev/get-started/creating-endpoints
 
-You'll build a recipe generator: a Serverpod endpoint that takes a list of ingredients, asks Google's Gemini API for a recipe, and returns it to your Flutter app. Along the way you'll see that calling your server is as simple as calling a local method.
+You'll build a recipe generator with a Serverpod endpoint that takes a list of ingredients, sends them to Google's Gemini API to generate a recipe, and returns it to your Flutter app. Along the way, you'll see that calling your server is as simple as calling a local method.
 
-Prefer to have an AI agent build an app for you? Follow the [Quickstart](https://docs.serverpod.dev/quickstart.md) instead. This guide takes the hands-on path: you'll build the recipe app yourself, so you understand each piece.
+Prefer to have an AI agent build an app for you? Follow the [Quickstart](https://docs.serverpod.dev/quickstart.md) instead. This guide takes the hands-on path. You'll build the recipe app yourself, so you understand each piece.
 
 :::info
 The server is the right place for work you can't or shouldn't do in the Flutter app, such as calling an API secured by a secret key, accessing a database, or sending push notifications and emails. Here, it keeps your Gemini API key off the client.
@@ -590,7 +590,7 @@ From the project's root folder, start everything with one command:
 $ serverpod start
 ```
 
-`serverpod start` generates your code, starts the server with its built-in PostgreSQL database (no Docker required), and opens the Flutter app in your default browser. The app that opens is the default Serverpod starter: enter your name and click the send button (or press Enter), and the server responds with a greeting.
+`serverpod start` generates your code, starts the server with its built-in PostgreSQL database (no Docker required), and opens the Flutter app in your default browser. The app that opens is the default Serverpod starter. Enter your name and click the send button (or press Enter), and the server responds with a greeting.
 
 Leave `serverpod start` running. It watches your project, so every time you save a file it regenerates the necessary code and hot reloads the app. You'll rely on this for the rest of the guide instead of restarting anything by hand.
 
@@ -755,13 +755,13 @@ In the `serverpod start` terminal:
 
 - Press **R** to hot restart.
 
-Then enter some ingredients and tap **Generate Recipe**. The app calls your endpoint and displays the result:
+Then enter some ingredients and tap **Generate Recipe**. The app calls your endpoint and displays the result.
 
 ![Example Flutter App](https://docs.serverpod.dev/img/getting-started/endpoint-chrome-result.png)
 
 ## Next steps
 
-You've created an endpoint and called it from your app, passing a string back and forth. Next, you'll return structured data using a Serverpod model, with serialization handled for you. Leave `serverpod start` running; you'll keep building on the same app.
+You've created an endpoint and called it from your app, passing a string back and forth. Next, you'll return structured data using a Serverpod model, with serialization handled for you. Leave `serverpod start` running. You'll keep building on the same app.
 
 ---
 
@@ -828,7 +828,7 @@ Save the file. The client regenerates so `generateRecipe` now returns a `Recipe`
 
 ## Show it in your app
 
-In `recipe_screen.dart`, the call now returns a `Recipe` object, so assigning `result` to a string no longer compiles. `_resultMessage` itself stays a `String?`; you just format the `Recipe`'s fields into it. In `_callGenerateRecipe`, update the success `setState`:
+In `recipe_screen.dart`, the call now returns a `Recipe` object, so assigning `result` to a string no longer compiles. `_resultMessage` itself stays a `String?`. You just format the `Recipe`'s fields into it. In `_callGenerateRecipe`, update the success `setState`:
 
 ```dart
       setState(() {
@@ -843,7 +843,7 @@ In the `serverpod start` terminal:
 
 - Press **R** to hot restart.
 
-Enter some ingredients and tap **Generate Recipe**. The result now shows the author and date alongside the recipe:
+Enter some ingredients and tap **Generate Recipe**. The result now shows the author and date alongside the recipe.
 
 ![Flutter Recipe App](https://docs.serverpod.dev/img/getting-started/flutter-web-ingredients.png)
 
@@ -889,11 +889,11 @@ See the [Model reference](https://docs.serverpod.dev/concepts/lookups/model-refe
 
 ## Create and apply the migration
 
-Changing the schema requires a [migration](https://docs.serverpod.dev/concepts/data-and-the-database/database/migrations.md): a set of SQL steps that bring the database up to date with your models. The `serverpod start` terminal has shortcuts for this, listed along the bottom. With that terminal focused:
+Changing the schema requires a [migration](https://docs.serverpod.dev/concepts/data-and-the-database/database/migrations.md), a set of SQL steps that bring the database up to date with your models. The `serverpod start` terminal has shortcuts for this, listed along the bottom.
 
 ![serverpod start tui](https://docs.serverpod.dev/img/getting-started/tui-logs.png)
 
-- Press **M** to create the migration and apply it, which creates the `recipes` table in your database.
+With that terminal focused, press **M** to create the migration and apply it, which creates the `recipes` table in your database.
 
 ## Save recipes to the database
 
@@ -1057,7 +1057,7 @@ In the `serverpod start` terminal:
 
 - Press **R** to hot restart.
 
-Generate a few recipes, then reload the page. They're still there, loaded from the database:
+Generate a few recipes, then reload the page. They're still there, loaded from the database.
 
 ![Final result](https://docs.serverpod.dev/img/getting-started/final-result.png)
 
@@ -1241,9 +1241,9 @@ We're excited to see what you'll build next. If you need help, join the [Discord
 
 https://docs.serverpod.dev/serverpod-academy
 
-[Serverpod Academy](https://academy.serverpod.dev) is a free video course on the Serverpod framework. Get Started gets you to a running server; the Academy is the deep dive.
+[Serverpod Academy](https://academy.serverpod.dev) is a free video course on the Serverpod framework. Get Started gets you to a running server. The Academy is the deep dive.
 
-The course is an introduction to professional backend development. You'll cover the concerns you'd hit shipping a real app: databases, security, caching, and unit testing.
+The course is an introduction to professional backend development. You'll cover the concerns you'd hit shipping a real app, such as databases, security, caching, and unit testing.
 
 **Ground Training**, the 4-hour course, takes you beyond Get Started into:
 
@@ -1285,7 +1285,7 @@ Before you begin, make sure that you have [installed Serverpod](https://docs.ser
 
 :::
 
-You can try out the final app here: [https://pixorama.live](https://pixorama.live)
+You can try out the final app at [https://pixorama.live](https://pixorama.live).
 
 ![Serverpod Insights](https://docs.serverpod.dev/img/tutorial/pixorama/pixorama.png)
 
@@ -1315,7 +1315,7 @@ Now, let's open the project in VS Code and explore the structure. The server cod
 
 First, we remove the template's example feature from `pixorama_server`, as we won't need it. Delete the `lib/src/greetings` directory and its test, `test/integration/greeting_endpoint_test.dart`.
 
-We'll create two new models: `ImageData` and `ImageUpdate`. Place them in the `lib/src/models` directory and call them `image_data.spy.yaml` and `image_update.spy.yaml`.
+We'll create two new models, `ImageData` and `ImageUpdate`. Place them in the `lib/src/models` directory and call them `image_data.spy.yaml` and `image_update.spy.yaml`.
 
 ```yaml
 # lib/src/models/image_data.spy.yaml
@@ -1340,7 +1340,7 @@ fields:
 
 The `ImageUpdate` model captures changes to individual pixels, including the pixel's index in the byte array and its new color value.
 
-With our models defined, start the project so Serverpod generates the Dart classes for them. Run the command from the project root and leave it running: it regenerates code and hot reloads the server every time you save a file.
+With our models defined, start the project so Serverpod generates the Dart classes for them. Run the command from the project root and leave it running. It regenerates code and hot reloads the server every time you save a file.
 
 ```bash
 serverpod start
@@ -1658,15 +1658,14 @@ serverpod start
 `serverpod start` runs the server and opens the Flutter app, and hot reloads both as you save changes.
 
 :::info
-To pick the device yourself, run `serverpod start --no-flutter`, then change to the `pixorama_flutter` directory and run `flutter run -d chrome`. Running `flutter run` next to the app `serverpod start` opened also works: each instance is another drawing client.
+To pick the device yourself, run `serverpod start --no-flutter`, then change to the `pixorama_flutter` directory and run `flutter run -d chrome`. You can also leave the app that `serverpod start` opened running and start another one with `flutter run`. Each instance is another drawing client.
 :::
 
 You can also start a second instance of the app to see real-time updates reflected across both instances.
 
 ## Conclusion
 
-This project was a brief introduction to building real-time apps with Flutter and Serverpod. With less than a page of code on the server side, we created a collaborative drawing app that's both fun and functional. You can find the full Pixorama code on GitHub here:
-[https://github.com/serverpod/pixorama](https://github.com/serverpod/pixorama)
+This project was a brief introduction to building real-time apps with Flutter and Serverpod. With less than a page of code on the server side, we created a collaborative drawing app that's both fun and functional. You can find the full Pixorama code on GitHub at [https://github.com/serverpod/pixorama](https://github.com/serverpod/pixorama).
 
 Happy coding!
 
@@ -4272,11 +4271,11 @@ Throw `CloudStorageException` subclasses on failure, not generic errors.
 | Method                    | Role                                                                                                                                            |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `storeFile`               | Server-side write. Honor `StoreFileOptions.preventOverwrite` and `metadata`, or throw `CloudStorageUnsupportedOperationException`.              |
-| `storeUnverifiedFile`     | Client upload through `/serverpod_cloud_storage`. Not on `CloudStorage`; override it on `DatabaseCloudStorage`.                                 |
+| `storeUnverifiedFile`     | Client upload through `/serverpod_cloud_storage`. Not on `CloudStorage`. Override it on `DatabaseCloudStorage`.                                 |
 | `retrieveFile`            | Return bytes, or throw `CloudStorageFileNotFoundException`.                                                                                     |
 | `retrieveFileWithStat`    | Bytes plus metadata for public and temporary HTTP GET. Not on `CloudStorage`.                                                                   |
 | `statFile`                | Size and metadata.                                                                                                                              |
-| `fileExists`              | True if the file is available. Override it on a `DatabaseCloudStorage` subclass; the parent queries the database instead of calling `statFile`. |
+| `fileExists`              | True if the file is available. Override it on a `DatabaseCloudStorage` subclass. The parent queries the database instead of calling `statFile`. |
 | `deleteFile`              | No-op if the file is missing.                                                                                                                   |
 | `publicDownloadUrl`       | Public HTTP URL, or `CloudStorageUnsupportedOperationException`.                                                                                |
 | `temporaryDownloadUrl`    | Time-limited URL, or unsupported.                                                                                                               |
@@ -5520,7 +5519,7 @@ Every model field has a YAML type that becomes a Dart type, a JSON encoding, and
 | YAML        | Dart        | Postgres                      | SQLite                       | JSON                           | Defaults                                     |
 | ----------- | ----------- | ----------------------------- | ---------------------------- | ------------------------------ | -------------------------------------------- |
 | `bool`      | `bool`      | `boolean`                     | `INTEGER` (`0` / `1`)        | `true` / `false`               | `true`, `false`                              |
-| `int`       | `int`       | `bigint`                      | `INTEGER`                    | number                         | any int; `serial` only with `defaultPersist` |
+| `int`       | `int`       | `bigint`                      | `INTEGER`                    | number                         | any int, `serial` only with `defaultPersist` |
 | `double`    | `double`    | `double precision`            | `REAL`                       | number                         | any double                                   |
 | `String`    | `String`    | `text`                        | `TEXT`                       | string                         | quoted `'...'` or `"..."`                    |
 | `DateTime`  | `DateTime`  | `timestamp without time zone` | `INTEGER` (UTC epoch ms)     | UTC ISO-8601 string            | `now`, or `yyyy-MM-dd'T'HH:mm:ss.SSS'Z'`     |
@@ -28284,7 +28283,7 @@ https://docs.serverpod.dev/concepts/testing/get-started
 
 Serverpod generates test tools that let you call your endpoints from a test the same way your app calls them, as ordinary Dart functions. Behind that call the tools run a real server against a real database, so a test exercises your endpoint, your models, and your queries together.
 
-That means no separate server to start, no HTTP client to write, and no mocked database. It also means these are integration tests: they check your code end to end rather than one class in isolation. Plain unit tests still work as they always do, and they need none of this.
+That means no separate server to start, no HTTP client to write, and no mocked database. It also means these are integration tests. They check your code end to end rather than one class in isolation. Plain unit tests still work as they always do, and they need none of this.
 
 Two things follow from that:
 
@@ -28305,7 +28304,7 @@ Either way you get `test/integration/test_tools/serverpod_test_tools.dart`. The 
 
 ## Write a test
 
-Import the generated file rather than the `serverpod_test` package: it carries the helpers and your endpoints together.
+Import the generated file rather than the `serverpod_test` package. The generated file carries the helpers and your endpoints together.
 
 ```dart
 import 'package:test/test.dart';
@@ -28664,7 +28663,7 @@ Test groups created by `withServerpod` are tagged `integration`, which is what l
 
 https://docs.serverpod.dev/concepts/testing/advanced-examples
 
-These examples build on [Writing tests](https://docs.serverpod.dev/concepts/testing/writing-tests.md) and cover less common needs: separating unit and integration tests, testing business logic directly, multi-user stream interactions, future calls, connection limits, exception monitoring, the authentication module, and a missing passwords file.
+These examples build on [Writing tests](https://docs.serverpod.dev/concepts/testing/writing-tests.md) and cover less common needs. They include separating unit and integration tests, testing business logic directly, multi-user stream interactions, future calls, connection limits, exception monitoring, the authentication module, and a missing passwords file.
 
 ## Run unit and integration tests separately
 
@@ -29098,7 +29097,7 @@ Run `serverpod help` to list the commands, or `serverpod help <command>` for the
 
 ## Global options
 
-A small set of options applies to every command: output verbosity (`-q` / `--quiet`, `-v` / `--verbose`), analytics (`-a` / `--analytics`), interactive prompts (`--interactive`), and experimental features (`--experimental-features`). The full list lives on the [Global options](https://docs.serverpod.dev/concepts/cli/global_options.md) page.
+A small set of options applies to every command. They cover output verbosity (`-q` / `--quiet`, `-v` / `--verbose`), analytics (`-a` / `--analytics`), interactive prompts (`--interactive`), and experimental features (`--experimental-features`). The full list lives on the [Global options](https://docs.serverpod.dev/concepts/cli/global_options.md) page.
 
 ## Environment variables
 
@@ -29712,7 +29711,7 @@ Run "serverpod help" to see global options.
 
 https://docs.serverpod.dev/concepts/cli/commands/runner
 
-The `serverpod runner` command manages the development stack of a server project: the background process that runs the server, database, and Flutter apps for [`serverpod start`](https://docs.serverpod.dev/concepts/cli/commands/start.md). Use it to start the stack without the interactive terminal, attach to it later, print its addresses, or stop it. See [Run the stack in the background](https://docs.serverpod.dev/concepts/server-fundamentals/running-your-server.md#run-the-stack-in-the-background).
+The `serverpod runner` command manages a server project's development stack, the background process that runs the server, database, and Flutter apps for [`serverpod start`](https://docs.serverpod.dev/concepts/cli/commands/start.md). Use it to start the stack without the interactive terminal, attach to it later, print its addresses, or stop it. See [Run the stack in the background](https://docs.serverpod.dev/concepts/server-fundamentals/running-your-server.md#run-the-stack-in-the-background).
 
 ## Usage
 
@@ -29884,7 +29883,7 @@ Run "serverpod help" to see global options.
 
 https://docs.serverpod.dev/concepts/lookups/configuration-reference
 
-Every configuration option Serverpod's core library reads. Options come from three sources: the `config/<run-mode>.yaml` files, environment variables, and the `ServerpodConfig` Dart object. Environment variables override the YAML files. If you pass a `ServerpodConfig` to the `Serverpod` constructor, the server ignores the YAML files and environment variables. Command-line options such as `--mode` still override the values in your `ServerpodConfig`. For how to choose between them, see [Configuration](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md).
+Every configuration option Serverpod's core library reads. Options come from the `config/<run-mode>.yaml` files, environment variables, and the `ServerpodConfig` Dart object. Environment variables override the YAML files. If you pass a `ServerpodConfig` to the `Serverpod` constructor, the server ignores the YAML files and environment variables. Command-line options such as `--mode` still override the values in your `ServerpodConfig`. For how to choose between them, see [Configuration](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md).
 
 ## Run options
 
@@ -29931,19 +29930,19 @@ Ports, hosts, and connection settings for the API, Insights, and web servers, th
 | SERVERPOD\_DATABASE\_MAX\_CONNECTION\_COUNT           | database.maxConnectionCount         | 10        | The maximum number of connections in the database pool. Set to 0 or a negative value for unlimited connections.                                                                                                                                                                                                                                                                                                                                                                                  |
 | N/A                                                   | database.filePath                   | -         | The SQLite database file path. Set this instead of host/port/name/user when using SQLite. Config file only.                                                                                                                                                                                                                                                                                                                                                                                      |
 | N/A                                                   | database.dialect                    | Inferred  | The database dialect. Valid options are `postgres` and `sqlite`. When unset, a `filePath` selects SQLite, and host/port/name/user select PostgreSQL. Config file only.                                                                                                                                                                                                                                                                                                                           |
-| SERVERPOD\_DATABASE\_DATA\_PATH                       | database.dataPath                   | -         | Directory for the embedded PostgreSQL cluster, relative to the server package unless absolute. When set, Serverpod starts or attaches to the cluster before connecting. PostgreSQL only; ignored for SQLite.                                                                                                                                                                                                                                                                                     |
+| SERVERPOD\_DATABASE\_DATA\_PATH                       | database.dataPath                   | -         | Directory for the embedded PostgreSQL cluster, relative to the server package unless absolute. When set, Serverpod starts or attaches to the cluster before connecting. PostgreSQL only, ignored for SQLite.                                                                                                                                                                                                                                                                                     |
 | SERVERPOD\_REDIS\_HOST                                | redis.host                          | -         | The host address of the Redis server                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | SERVERPOD\_REDIS\_PORT                                | redis.port                          | -         | The port number for the Redis server                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | SERVERPOD\_REDIS\_USER                                | redis.user                          | -         | The user name for Redis authentication                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| SERVERPOD\_REDIS\_ENABLED                             | redis.enabled                       | true      | Indicates if Redis is enabled. Defaults to `true` when a `redis` section is present; Redis is off when the section is absent or `enabled` is `false`.                                                                                                                                                                                                                                                                                                                                            |
+| SERVERPOD\_REDIS\_ENABLED                             | redis.enabled                       | true      | Indicates if Redis is enabled. Defaults to `true` when a `redis` section is present. Redis is off when the section is absent or `enabled` is `false`.                                                                                                                                                                                                                                                                                                                                            |
 | SERVERPOD\_REDIS\_REQUIRE\_SSL                        | redis.requireSsl                    | false     | Indicates if SSL is required for the Redis connection                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | SERVERPOD\_MAX\_REQUEST\_SIZE                         | maxRequestSize                      | 524288    | The maximum size of API requests in bytes. Also caps file uploads that post to the API server.                                                                                                                                                                                                                                                                                                                                                                                                   |
 | SERVERPOD\_VALIDATE\_HEADERS                          | validateHeaders                     | true      | Validate HTTP headers using the typed API. Set to `false` to accept headers without the required formatting, for example an unwrapped token in the Authorization header.                                                                                                                                                                                                                                                                                                                         |
 | SERVERPOD\_HTTP\_ADAPTER                              | httpAdapter                         | native    | The [HTTP adapter](https://docs.serverpod.dev/concepts/server-fundamentals/your-serverpod-project.md#the-http-adapter) the API, Insights, and web servers run on. Either `native` or `io`. With `native`, a platform without a native library falls back to `io`.                                                                                                                                                                                                                                |
 | SERVERPOD\_ALLOWED\_ORIGINS                           | allowedOrigins                      | -         | Browser origins allowed to make credentialed cross-origin calls, as `scheme://host[:port]`. A YAML list, or comma-separated in the environment variable. Required when `authCookie` is set. When set, browser WebSocket connections for [streaming](https://docs.serverpod.dev/concepts/endpoints-and-apis/streaming.md) from other origins are also rejected, with or without `authCookie`. See [Web authentication](https://docs.serverpod.dev/concepts/authentication/web-authentication.md). |
-| SERVERPOD\_AUTH\_COOKIE\_NAME                         | authCookie.name                     | -         | Name of the auth cookie. Defaults to `serverpod_auth`. Setting any `authCookie` field enables cookie auth for web clients; an empty `authCookie` section is read as unset.                                                                                                                                                                                                                                                                                                                       |
+| SERVERPOD\_AUTH\_COOKIE\_NAME                         | authCookie.name                     | -         | Name of the auth cookie. Defaults to `serverpod_auth`. Setting any `authCookie` field enables cookie auth for web clients. An empty `authCookie` section is read as unset.                                                                                                                                                                                                                                                                                                                       |
 | SERVERPOD\_AUTH\_COOKIE\_REFRESH\_NAME                | authCookie.refreshName              | -         | Name of the JWT refresh cookie. Defaults to `<name>_refresh`.                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| SERVERPOD\_AUTH\_COOKIE\_DOMAIN                       | authCookie.domain                   | -         | Cookie `Domain` attribute. Defaults to host-only; set to share the cookie across subdomains.                                                                                                                                                                                                                                                                                                                                                                                                     |
+| SERVERPOD\_AUTH\_COOKIE\_DOMAIN                       | authCookie.domain                   | -         | Cookie `Domain` attribute. Defaults to host-only. Set to share the cookie across subdomains.                                                                                                                                                                                                                                                                                                                                                                                                     |
 | SERVERPOD\_AUTH\_COOKIE\_PATH                         | authCookie.path                     | /         | Cookie `Path` attribute.                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | SERVERPOD\_AUTH\_COOKIE\_SECURE                       | authCookie.secure                   | true      | Whether the cookie is only sent over https. Set to `false` only for `http://localhost` development.                                                                                                                                                                                                                                                                                                                                                                                              |
 | SERVERPOD\_AUTH\_COOKIE\_SAME\_SITE                   | authCookie.sameSite                 | lax       | Cookie `SameSite` attribute. Valid options are `lax`, `strict`, and `none` (`none` requires `secure`).                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -29972,15 +29971,15 @@ These options have no environment variable or config-file key. Set them on the `
 
 ### Password environment variables
 
-Secrets are read from `config/passwords.yaml` and can be overridden per secret through environment variables; see [Manage secrets](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md#manage-secrets). Two forms exist, and when both are set for the same secret, the `SERVERPOD_PASSWORD_*` form wins:
+Secrets are read from `config/passwords.yaml` and can be overridden per secret through environment variables. See [Manage secrets](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md#manage-secrets). Two forms exist, and when both are set for the same secret, the `SERVERPOD_PASSWORD_*` form wins:
 
-| Environment variable              | Overrides passwords-file key                                                     |
-| --------------------------------- | -------------------------------------------------------------------------------- |
-| `SERVERPOD_PASSWORD_<name>`       | Any secret; the prefix is stripped (`SERVERPOD_PASSWORD_database` → `database`). |
-| SERVERPOD\_DATABASE\_PASSWORD     | database                                                                         |
-| SERVERPOD\_SERVICE\_SECRET        | serviceSecret                                                                    |
-| SERVERPOD\_HEALTH\_CHECK\_SECRETS | healthCheckSecrets                                                               |
-| SERVERPOD\_REDIS\_PASSWORD        | redis                                                                            |
+| Environment variable              | Overrides passwords-file key                                                       |
+| --------------------------------- | ---------------------------------------------------------------------------------- |
+| `SERVERPOD_PASSWORD_<name>`       | Any secret, with the prefix stripped (`SERVERPOD_PASSWORD_database` → `database`). |
+| SERVERPOD\_DATABASE\_PASSWORD     | database                                                                           |
+| SERVERPOD\_SERVICE\_SECRET        | serviceSecret                                                                      |
+| SERVERPOD\_HEALTH\_CHECK\_SECRETS | healthCheckSecrets                                                                 |
+| SERVERPOD\_REDIS\_PASSWORD        | redis                                                                              |
 
 ## Code generation
 
@@ -30044,7 +30043,7 @@ Every keyword available in a Serverpod model file, and whether it applies to a `
 | [**immutable**](https://docs.serverpod.dev/concepts/data-and-the-database/models.md#immutable-classes)                                         | Boolean flag to generate an immutable class with final fields, equals operator, and hashCode.                                                                                                                                                                    |                                          ✅                                         |                                                                                            |                                                                                  |
 | [**serverOnly**](https://docs.serverpod.dev/concepts/data-and-the-database/models.md#limiting-visibility-of-a-generated-class)                 | Boolean flag if code generator only should create the code for the server.                                                                                                                                                                                       |                                          ✅                                         |                                              ✅                                             |                                         ✅                                        |
 | [**table**](https://docs.serverpod.dev/concepts/data-and-the-database/database/tables.md)                                                      | A name for the database table, enables generation of database code.                                                                                                                                                                                              |                                          ✅                                         |                                                                                            |                                                                                  |
-| [**database**](https://docs.serverpod.dev/concepts/data-and-the-database/database/tables.md#choosing-where-a-table-lives)                      | Where a table lives: `server` (default), `client`, `all`, or `sync`.                                                                                                                                                                                             |                                          ✅                                         |                                                                                            |                                                                                  |
+| [**database**](https://docs.serverpod.dev/concepts/data-and-the-database/database/tables.md#choosing-where-a-table-lives)                      | Where a table lives, one of `server` (default), `client`, `all`, or `sync`.                                                                                                                                                                                      |                                          ✅                                         |                                                                                            |                                                                                  |
 | [**managedMigration**](https://docs.serverpod.dev/concepts/data-and-the-database/database/migrations.md#opt-out-of-migrations)                 | A boolean flag to opt out of the database migration system.                                                                                                                                                                                                      |                                          ✅                                         |                                                                                            |                                                                                  |
 | [**serializationDataType**](https://docs.serverpod.dev/concepts/data-and-the-database/database/tables.md#storing-serializable-fields-as-jsonb) | Stores serializable fields as `json` or `jsonb`. Valid on classes and on individual fields.                                                                                                                                                                      |                                          ✅                                         |                                                                                            |                                                                                  |
 | [**fields**](https://docs.serverpod.dev/concepts/data-and-the-database/models.md#class)                                                        | All fields in the generated class should be listed here.                                                                                                                                                                                                         |                                          ✅                                         |                                              ✅                                             |                                                                                  |
@@ -30127,7 +30126,7 @@ To run the server yourself instead, see [Custom hosting](https://docs.serverpod.
 
 https://docs.serverpod.dev/deployments/custom-hosting/choosing-a-strategy
 
-You can run a Serverpod server anywhere that supports a Dart process or a Docker container: a managed server cluster, a serverless platform, or your own machine. This page covers the trade-offs. For the managed path, see [Serverpod Cloud](https://docs.serverpod.dev/cloud.md).
+You can run a Serverpod server anywhere that supports a Dart process or a Docker container, such as a managed server cluster, a serverless platform, or your own machine. This page covers the trade-offs. For the managed path, see [Serverpod Cloud](https://docs.serverpod.dev/cloud.md).
 
 ## Server cluster or serverless?
 
@@ -30185,7 +30184,7 @@ Serverpod needs a database with the correct tables added, unless the project was
 
 ## Configuration files
 
-Serverpod has three main configuration files, one for each mode the server can run in: `development`, `staging`, and `production`. The files are located in the `config/` directory.
+Serverpod has three main configuration files, one for each mode the server can run in (`development`, `staging`, and `production`). The files are located in the `config/` directory.
 
 Two options control how the server starts:
 
@@ -30274,7 +30273,7 @@ Serverpod has a companion app. It is currently available for Mac and Windows, bu
 
 ## Database access
 
-The Insights server also exposes endpoints that read and write your database directly (`fetchDatabaseBulkData`, `runQueries`, `getDatabaseRowCount`, and `executeSql`). The Insights app doesn't use them; they exist only to support custom tooling built on the `serverpod_service_client` package. They are disabled by default and throw an `AccessDeniedException` unless you explicitly enable them in the server configuration:
+The Insights server also exposes endpoints that read and write your database directly (`fetchDatabaseBulkData`, `runQueries`, `getDatabaseRowCount`, and `executeSql`). The Insights app doesn't use them. They exist only to support custom tooling built on the `serverpod_service_client` package. They are disabled by default and throw an `AccessDeniedException` unless you explicitly enable them in the server configuration:
 
 ```yaml
 insightsServer:
@@ -30367,7 +30366,7 @@ As a `serverpod` user, you can enable command line completion in most shells. Th
 
 ### Prerequisites
 
-Install [Carapace](https://carapace.sh/) for your platform:
+Install [Carapace](https://carapace.sh/) for your platform.
 
 **macOS:**
 
@@ -30428,7 +30427,7 @@ Restart your shell or run `source ~/.zshrc` to apply.
 
 Carapace supports fish, PowerShell, elvish, and more. After installing the completion spec with `serverpod completion install --tool carapace`, see the [Carapace setup documentation](https://carapace-sh.github.io/carapace-bin/setup.html) for instructions specific to your shell.
 
-## Alternative: Completely
+## Use Completely instead of Carapace
 
 The Serverpod CLI also supports [Completely](https://github.com/bashly-framework/completely), a lightweight alternative to Carapace that supports bash and zsh. Unlike Carapace, Completely does not require a separate tool running in your shell. It generates a standalone bash completion script.
 
@@ -30461,7 +30460,7 @@ https://docs.serverpod.dev/upgrading/upgrade-to-four
 
 Serverpod 4.0 (Jetstream) adds `serverpod start`, one command that runs your server, database, and Flutter app together with hot reload. Upgrade your 3.4 project to 4.0, then run it with `serverpod start`.
 
-The upgrade itself takes about 15 minutes: update the CLI and your dependencies, regenerate your code, and create one migration.
+The upgrade itself takes about 15 minutes. You update the CLI and your dependencies, regenerate your code, and create one migration.
 
 Compile errors after you regenerate are expected. Most match a section on [Breaking changes in 4.0](https://docs.serverpod.dev/upgrading/breaking-changes-in-four.md). Plan for more time if breaking changes affect your code, or if you have a Dockerfile or CI workflows to update.
 
@@ -30572,7 +30571,7 @@ $ serverpod create-migration --tag "upgrade-4-0" --force
 
 :::note
 
-Without `--force`, the command stops with a warning, because this migration changes the authentication module's rate-limit table. The change is safe: accounts, sessions, and other auth data are untouched. The only side effect is that the counters in that table reset to zero.
+Without `--force`, the command stops with a warning, because this migration changes the authentication module's rate-limit table. The change is safe. Accounts, sessions, and other auth data are untouched. The only side effect is that the counters in that table reset to zero.
 
 If you don't use the authentication module, there is no warning, and the flag changes nothing.
 
@@ -30588,7 +30587,7 @@ This step applies if you compile your server, or if your project has the GitHub 
 
 ### Update the server build
 
-If you compile your server with `dart compile exe`, for example in the `Dockerfile` in `<project>_server`, switch to `dart build cli`. The 4.0 server has native build hooks that `dart compile exe` doesn't support. Instead of a single static binary, the new command produces a bundle: an executable plus its native libraries.
+If you compile your server with `dart compile exe`, for example in the `Dockerfile` in `<project>_server`, switch to `dart build cli`. The 4.0 server has native build hooks that `dart compile exe` doesn't support. Instead of a single static binary, the new command produces a bundle of an executable plus its native libraries.
 
 If you deploy with the Dockerfile, copy the updated one from the [4.0 framework template](https://github.com/serverpod/serverpod/blob/main/templates/serverpod_templates/projectname_server/Dockerfile) or a fresh 4.0 project's `<project>_server/Dockerfile`. Compared with the 3.4 Dockerfile, the new one:
 
@@ -30646,7 +30645,7 @@ database:
   dataPath: .serverpod/development/pgdata
 ```
 
-For `test.yaml`, use a separate directory, as new projects do: `dataPath: .serverpod/test/pgdata`.
+For `test.yaml`, set `dataPath: .serverpod/test/pgdata` to use a separate directory, as new projects do.
 
 The data directory holds a complete database, so keep it out of version control. Upgrading doesn't add the ignore rule that new projects get, so add this line to `<project>_server/.gitignore`:
 
@@ -30743,11 +30742,11 @@ Then, from your project's root folder, pull the skills for your editor:
 $ skills get --ide <editor>
 ```
 
-Replace `<editor>` with the editor you use: `antigravity`, `claude`, `cline`, `codex`, `copilot`, `cursor`, or `opencode`. For VS Code, or to install the skills in the `.agents` folder, use `generic`.
+Replace `<editor>` with your editor's name. The supported values are `antigravity`, `claude`, `cline`, `codex`, `copilot`, `cursor`, or `opencode`. For VS Code, or to install the skills in the `.agents` folder, use `generic`.
 
 ### Register the MCP servers
 
-Your agent uses two MCP servers: **Serverpod** and **Dart**. Register them in your editor's config file, at a path relative to your project's root folder. For Claude, create `.mcp.json`:
+Your agent uses two MCP servers, **Serverpod** and **Dart**. Register them in your editor's config file, at a path relative to your project's root folder. For Claude, create `.mcp.json`:
 
 ```json
 {
@@ -30777,9 +30776,9 @@ Each editor reads the servers from its own file:
 | Codex       | `.codex/config.toml`                              | Codex's TOML format. Pass `--force-roots-fallback` to `dart mcp-server`.                                                                                                 |
 | OpenCode    | `opencode.json`                                   | OpenCode's `mcp` format.                                                                                                                                                 |
 
-In the Codex and OpenCode formats, register the same two commands as the sample: `serverpod mcp-server --server-dir <project>_server` and `dart mcp-server`.
+In the Codex and OpenCode formats, register the same two commands as the sample, `serverpod mcp-server --server-dir <project>_server` and `dart mcp-server`.
 
-If you are using Cursor, enable the **Serverpod** and **Dart** MCP servers: open **Customize** in the sidebar, click **MCPs**, and turn on both servers.
+If you are using Cursor, enable the **Serverpod** and **Dart** MCP servers. Open **Customize** in the sidebar, click **MCPs**, and turn on both servers.
 
 ## What's new in 4.0
 
@@ -30804,7 +30803,7 @@ If you are using Cursor, enable the **Serverpod** and **Dart** MCP servers: open
 
 ### Port conflicts on startup
 
-If you run more than one Serverpod server on the same machine, the servers can conflict on the default ports: 8080 for the main server and 8090 for the database. Stop the other server, or run on different ports.
+If you run more than one Serverpod server on the same machine, the servers can conflict on the default ports (8080 for the main server and 8090 for the database). Stop the other server, or run on different ports.
 
 ### The server stops because the database doesn't match
 
@@ -30889,7 +30888,7 @@ In 3.4, Serverpod removed a future call from the database before running it, so 
 
 ## Removed deprecated APIs
 
-- The future call methods on `Serverpod` are removed: `registerFutureCall`, `futureCallWithDelay`, `futureCallAtTime`, and `cancelFutureCall`. The `invoke` method you overrode on `FutureCall` is removed too. Calls already scheduled under an old string name match no generated call, so Serverpod doesn't run them and reports them as [broken future calls](https://docs.serverpod.dev/concepts/scheduling/configuration.md#broken-future-calls). To port a string-registered call:
+- The future call methods `registerFutureCall`, `futureCallWithDelay`, `futureCallAtTime`, and `cancelFutureCall` are removed from `Serverpod`. The `invoke` method you overrode on `FutureCall` is removed too. Calls already scheduled under an old string name match no generated call, so Serverpod doesn't run them and reports them as [broken future calls](https://docs.serverpod.dev/concepts/scheduling/configuration.md#broken-future-calls). To port a string-registered call:
   - Replace the `invoke` override with a public `Future<void>` method that takes a `Session` as its first parameter. See [Define a future call](https://docs.serverpod.dev/concepts/scheduling/future-calls.md#define-a-future-call).
   - Delete the `registerFutureCall` line from `server.dart`, and run `serverpod generate`.
   - Schedule with `pod.futureCalls.callWithDelay` or `pod.futureCalls.callAtTime`, and cancel with `pod.futureCalls.cancel`. See [Schedule a call](https://docs.serverpod.dev/concepts/scheduling/future-calls.md#schedule-a-call) and [Cancel scheduled calls](https://docs.serverpod.dev/concepts/scheduling/future-calls.md#cancel-scheduled-calls).
@@ -30952,7 +30951,7 @@ When Serverpod serves your Flutter web app, update the setup:
 
 1. Register a `FlutterWebAuth2CallbackRoute` on the web server. Its full URL is the callback URL, for example `http://localhost:8082/auth/callback`.
 2. Pass the callback URL to `initializeGoogleSignIn` as `redirectUri`. Also pass the client ID as `clientId`, or set `GOOGLE_CLIENT_ID` with `--dart-define`. The web flow doesn't read the `google-signin-client_id` meta tag in `web/index.html`.
-3. Add the full callback URL in two places: under **Authorized redirect URIs** on the server OAuth client, and in `redirect_uris` in the `googleClientSecret` entry of `passwords.yaml`. In 3.4, both places held the bare origin, for example `http://localhost:8082`.
+3. Add the full callback URL in two places, under **Authorized redirect URIs** on the server OAuth client and in `redirect_uris` in the `googleClientSecret` entry of `passwords.yaml`. In 3.4, both places held the bare origin, for example `http://localhost:8082`.
 
 See [Google web setup](https://docs.serverpod.dev/concepts/authentication/providers/google/setup.md#web).
 
@@ -30985,7 +30984,7 @@ Port code that uses the legacy API to [streaming methods](https://docs.serverpod
 
 ## Insights database endpoints are disabled by default
 
-In 4.0, the Insights server endpoints that give direct database access are disabled by default: `fetchDatabaseBulkData`, `runQueries`, `getDatabaseRowCount`, and `executeSql`. They throw an `AccessDeniedException` until you enable them. The Insights app doesn't use these endpoints, so most projects need no change.
+In 4.0, the Insights server endpoints that give direct database access are disabled by default. These are `fetchDatabaseBulkData`, `runQueries`, `getDatabaseRowCount`, and `executeSql`. They throw an `AccessDeniedException` until you enable them. The Insights app doesn't use these endpoints, so most projects need no change.
 
 If you have custom tooling that calls them through the `serverpod_service_client` package, opt in per environment. Set `enableDatabaseAccess` in the `insightsServer` block of the config file, or set the `SERVERPOD_INSIGHTS_SERVER_ENABLE_DATABASE_ACCESS` environment variable:
 
@@ -31095,14 +31094,14 @@ The `serverpod_auth_bridge` and `serverpod_auth_migration` packages are experime
 - Dart SDK 3.12.2 or later.
 - Flutter SDK 3.44.4 or later (only if you are migrating the Flutter app).
 - Postgres 16 or later, or SQLite3.
-- The new auth packages at `4.0.0`: the server, client, and Flutter variants of `serverpod_auth_core`, `serverpod_auth_idp`, and `serverpod_auth_bridge`, plus the server and client variants of `serverpod_auth_migration`. [Add the new auth packages](#add-the-new-auth-packages) shows which ones each `pubspec.yaml` needs.
+- The new auth packages at `4.0.0`, which are the server, client, and Flutter variants of `serverpod_auth_core`, `serverpod_auth_idp`, and `serverpod_auth_bridge`, plus the server and client variants of `serverpod_auth_migration`. [Add the new auth packages](#add-the-new-auth-packages) shows which ones each `pubspec.yaml` needs.
 - Back up your production database.
 - Commit your current state on a clean branch.
 - Restore a copy of production data into a staging environment and rehearse this guide against it before running it for real.
 
 ## Add the new auth packages
 
-Add the new packages to each of your server, client, and Flutter `pubspec.yaml` files. Keep the legacy `serverpod_auth_*` packages installed; you will remove them after the migration completes.
+Add the new packages to each of your server, client, and Flutter `pubspec.yaml` files. Keep the legacy `serverpod_auth_*` packages installed. You will remove them after the migration completes.
 
 In `<project>_server/pubspec.yaml`:
 
@@ -31295,7 +31294,7 @@ Future<void> runMigration(Serverpod pod) async {
 
 Run this as a one-off from a dedicated entry point, not on a request path. The simplest pattern is a script under `<project>_server/bin/migrate.dart` that imports the helper above and invokes it once on a started `Serverpod` instance. Don't start that instance with `--role maintenance`, because a maintenance process exits on its own and can cut the migration short. Do not call `runMigration` from inside an endpoint or future call.
 
-The migration is idempotent: re-running `migrateUsers` skips users that already have a row in `serverpod_auth_migration_migrated_user`. The returned count is "users selected this run," not "new users created."
+The migration is idempotent. Re-running `migrateUsers` skips users that already have a row in `serverpod_auth_migration_migrated_user`. The returned count is "users selected this run," not "new users created."
 
 ## Wire up sign-in for migrated users
 
@@ -31375,7 +31374,7 @@ The legacy database tables stay untouched, so you can still roll back to the leg
 Remove the legacy packages once your clients have moved to the new stack. Work through these steps in order:
 
 1. Remap your own fields and relations off the legacy integer user IDs, and drop the columns that still reference `userInfoId`.
-2. Remove the code that uses bridge and migration symbols: `LegacySessionTokenManager`, `enableLegacyClientSupport`, the `runMigration` helper, `bin/migrate.dart`, and `initAndImportLegacySessionIfNeeded`. Replace the password-importing endpoint with a plain endpoint that extends `EmailIdpBaseEndpoint`.
+2. Remove the code that uses the bridge and migration symbols (`LegacySessionTokenManager`, `enableLegacyClientSupport`, the `runMigration` helper, and `initAndImportLegacySessionIfNeeded`), and delete `bin/migrate.dart`. Replace the password-importing endpoint with a plain endpoint that extends `EmailIdpBaseEndpoint`.
 3. Remove the legacy, bridge, and migration packages from the server `pubspec.yaml`, then from the client, then from the Flutter app.
 4. Create a migration. It drops the legacy, bridge, and migration tables, so `serverpod create-migration` aborts with a warning until you pass `--force`. See [Force create migration](https://docs.serverpod.dev/concepts/data-and-the-database/database/migrations.md#force-create-migration).
 
@@ -31385,11 +31384,11 @@ Once that migration is applied, users still on a legacy session must sign in aga
 
 | Symptom                                                                                                                           | Likely cause                                                                                                                                         | What to do                                                                                                                                                                                                                                                                                |
 | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `migrateUsers` throws or rolls back                                                                                               | Migrations not applied, or the wrong `emailIdp` instance on `AuthMigrationConfig`                                                                    | Apply all module migrations; set `AuthMigrations.config = AuthMigrationConfig(emailIdp: AuthServices.instance.emailIdp)` after `pod.initializeAuthServices`.                                                                                                                              |
+| `migrateUsers` throws or rolls back                                                                                               | Migrations not applied, or the wrong `emailIdp` instance on `AuthMigrationConfig`                                                                    | Apply all module migrations. Set `AuthMigrations.config = AuthMigrationConfig(emailIdp: AuthServices.instance.emailIdp)` after `pod.initializeAuthServices`.                                                                                                                              |
 | Migrated email user cannot log in with their old password                                                                         | `importLegacyPasswordIfNeeded` is not on the login path                                                                                              | Confirm your email endpoint subclasses `EmailIdpBaseEndpoint` and catches `EmailAccountLoginException` with reason `invalidCredentials`. For an account without a password, it must call `AuthBackwardsCompatibility.importLegacyPasswordIfNeeded` and then `super.login` again.          |
 | Flutter app prompts the user to sign in again after upgrade                                                                       | `initAndImportLegacySessionIfNeeded` didn't run before the sign-in UI, `migrateUsers` hasn't run, or the app stores its session in a custom location | Call `initAndImportLegacySessionIfNeeded` before any sign-in UI renders. Run `migrateUsers`, so the bridge holds the old sessions. For custom session storage, pass a `legacyStringGetter` that reads from it.                                                                            |
 | Duplicate Google `AuthUser` created on first sign-in                                                                              | Legacy Google rows store the email, and `importGoogleAccount` matches only the Google user ID                                                        | Link legacy Google accounts by email before the base login. Re-running `migrateUsers` does not help, because it skips users who are already migrated.                                                                                                                                     |
-| Authentication handler rejects modular tokens                                                                                     | `pod.initializeAuthServices` was not called, or token managers list is missing                                                                       | Call `pod.initializeAuthServices(...)` before `pod.start()`; include `JwtConfigFromPasswords` (or `ServerSideSessionsConfigFromPasswords`) plus `LegacySessionTokenManager` in `tokenManagerBuilders`.                                                                                    |
+| Authentication handler rejects modular tokens                                                                                     | `pod.initializeAuthServices` was not called, or token managers list is missing                                                                       | Call `pod.initializeAuthServices(...)` before `pod.start()`. Include `JwtConfigFromPasswords` (or `ServerSideSessionsConfigFromPasswords`) plus `LegacySessionTokenManager` in `tokenManagerBuilders`.                                                                                    |
 | `serverpod generate` fails with "Endpoint analysis skipped due to invalid Dart syntax" or "The function 'Protocol' isn't defined" | The bridge or migration package exports its own `Endpoints` and `Protocol` classes that clash with your project's                                    | Import the bridge with a `show` clause (`show LegacySessionTokenManager, LegacyClientSupport`) in `server.dart`, move the email endpoint subclass into its own file under `lib/src/endpoints/`, and use `hide Endpoints, Protocol` when importing the migration package in a helper file. |
 | `PasswordNotFoundException: jwtRefreshTokenHashPepper was not found` on startup                                                   | `JwtConfigFromPasswords` requires `jwtRefreshTokenHashPepper` and `jwtHmacSha512PrivateKey` in `passwords.yaml`                                      | Add both keys to each environment section. The same error for another key means another builder is missing its key, for example `googleClientSecret` for `GoogleIdpConfigFromPasswords`.                                                                                                  |
 
@@ -31674,7 +31673,7 @@ Serverpod has moved and renamed the generated SQL file for the complete database
 
 ## Initialize the migration system
 
-If your project was created before migrations were introduced in Serverpod, you need to run a one-time setup to make it compatible with the new migration system. There are two guides to help you upgrade: one for projects that don't need to preserve any data and another for those that do.
+If your project was created before migrations were introduced in Serverpod, you need to run a one-time setup to make it compatible with the new migration system. There are two guides to help you upgrade, one for projects that don't need to preserve any data and one for projects that do.
 
 The guides assume that you have already installed Serverpod 1.2 and that you have a project created with an earlier version of Serverpod.
 
@@ -32045,7 +32044,7 @@ The change is compatible with existing databases. Existing migrations therefore,
 
 The change was made to ensure that [Dart](https://dart.dev/guides/language/numbers) and the database representation of integers is consistent. Dart uses 64-bit integers, and the `int` type in Dart is a 64-bit integer. The `int` type in PostgreSQL is a 32-bit integer. This means that the `int` type in Dart can represent larger numbers than the `int` type in PostgreSQL. By using `bigint` in PostgreSQL, the integer representation is consistent between Dart and the database.
 
-In terms of performance, there are usually no significant drawbacks with using `bigint` instead of `int`. In most cases a good index strategy will be more important than the integer representation. Here is a guide that benchmarks the performance of `int` and `bigint` in PostgreSQL: [Use BIGINT in Postgres](https://blog.rustprooflabs.com/2021/06/postgres-bigint-by-default)
+In terms of performance, there are usually no significant drawbacks with using `bigint` instead of `int`. In most cases a good index strategy will be more important than the integer representation. For a benchmark of `int` and `bigint` in PostgreSQL, see [Use BIGINT in Postgres](https://blog.rustprooflabs.com/2021/06/postgres-bigint-by-default).
 
 #### Ensuring new databases are created with the new representation
 
@@ -32476,8 +32475,8 @@ The new authentication module has separate migration documentation. This guide c
 
 ## Requirements
 
-- Dart SDK: 3.8.0+
-- Flutter SDK: 3.32.0+
+- **Dart SDK:** 3.8.0+
+- **Flutter SDK:** 3.32.0+
 
 ## Breaking changes summary
 
@@ -32633,7 +32632,7 @@ Future<WebWidget> build(...) => TemplateWidget(name: 'page', values: {...});
 
 ### Static route updates
 
-The `RouteStaticDirectory` class has been deprecated in favor of `StaticRoute.directory()`:
+The `RouteStaticDirectory` class has been deprecated in favor of `StaticRoute.directory()`.
 
 **Before:**
 
@@ -32717,7 +32716,7 @@ Besides minor interface changes described in this section, the legacy authentica
 
 ### Custom authentication handlers
 
-In the new authentication system, the default authentication header has changed from `Basic` to `Bearer` - which is now officially supported. This introduced a change for custom `AuthenticationHandler` implementations: the `token` parameter will now receive the token unwrapped from the `Bearer` prefix - just as it does for `Basic` tokens.
+In the new authentication system, the default authentication header has changed from `Basic` to `Bearer`, which is now officially supported. This changes custom `AuthenticationHandler` implementations. The `token` parameter now receives the token without the `Bearer` prefix, just as it does for `Basic` tokens.
 
 If your application relies on the default `authenticationHandler` function, no change is required. Only custom implementations that previously implemented `Bearer` authentication will need to be updated to expect the unwrapped token.
 

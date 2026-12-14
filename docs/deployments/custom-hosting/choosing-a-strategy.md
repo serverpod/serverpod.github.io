@@ -2,7 +2,7 @@
 
 https://docs.serverpod.dev/deployments/custom-hosting/choosing-a-strategy
 
-You can run a Serverpod server anywhere that supports a Dart process or a Docker container: a managed server cluster, a serverless platform, or your own machine. This page covers the trade-offs. For the managed path, see [Serverpod Cloud](https://docs.serverpod.dev/cloud.md).
+You can run a Serverpod server anywhere that supports a Dart process or a Docker container, such as a managed server cluster, a serverless platform, or your own machine. This page covers the trade-offs. For the managed path, see [Serverpod Cloud](https://docs.serverpod.dev/cloud.md).
 
 ## Server cluster or serverless?
 
