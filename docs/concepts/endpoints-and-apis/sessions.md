@@ -22,7 +22,7 @@ Serverpod creates a session for every unit of work it runs, and the type reflect
 | **FutureCallSession**   | [Scheduled tasks](https://docs.serverpod.dev/concepts/scheduling/overview.md)            | Task execution  | Email sending, batch jobs   |
 | **InternalSession**     | [Manual creation](#create-a-session-for-background-work)                                 | Until closed    | Background work, migrations |
 
-You rarely choose a type yourself: your endpoint methods receive the right one, and manual creation always produces an `InternalSession`.
+You rarely choose a type yourself. Your endpoint methods receive the right one, and manual creation always produces an `InternalSession`.
 
 ```dart
 class ExampleEndpoint extends Endpoint {
@@ -50,7 +50,7 @@ class ExampleEndpoint extends Endpoint {
 
 ## Session lifecycle
 
-Serverpod creates the session when the request or task starts and closes it when the work completes. Closing finalizes the session's log and releases its resources. The exception is `InternalSession`: you [create it yourself](#create-a-session-for-background-work), so you close it yourself.
+Serverpod creates the session when the request or task starts and closes it when the work completes. Closing finalizes the session's log and releases its resources. The exception is `InternalSession`. You [create it yourself](#create-a-session-for-background-work), so you close it yourself.
 
 ### Run cleanup when a session closes
 
@@ -129,7 +129,7 @@ For one-off work that can run immediately and does not need to survive a restart
 
 ## Logging
 
-Use `session.log` to write log entries tied to the session. Entries are persisted according to your [session log configuration](https://docs.serverpod.dev/concepts/operations/logging.md), and closing the session finalizes its log. Sessions for [streaming methods](https://docs.serverpod.dev/concepts/endpoints-and-apis/streaming.md) are the exception: they write entries continuously while the stream is open, so a long-lived stream appears in your logs before it ends. This is on by default in the runtime log settings. See [Logging](https://docs.serverpod.dev/concepts/operations/logging.md) for storage, retention, and console output.
+Use `session.log` to write log entries tied to the session. Entries are persisted according to your [session log configuration](https://docs.serverpod.dev/concepts/operations/logging.md), and closing the session finalizes its log. Sessions for [streaming methods](https://docs.serverpod.dev/concepts/endpoints-and-apis/streaming.md) are the exception. They write entries continuously while the stream is open, so a long-lived stream appears in your logs before it ends. This is on by default in the runtime log settings. See [Logging](https://docs.serverpod.dev/concepts/operations/logging.md) for storage, retention, and console output.
 
 ```dart
 session.log('Processing started');

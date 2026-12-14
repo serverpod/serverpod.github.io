@@ -2,7 +2,7 @@
 
 https://docs.serverpod.dev/concepts/scheduling/future-calls
 
-A future call is a method that Serverpod runs later. You define it on a class, generate the type-safe code, and schedule it from anywhere you have access to the server. This page covers the one-off cases: run once after a delay, or once at a specific time. For repeating schedules, see [Recurring tasks](https://docs.serverpod.dev/concepts/scheduling/recurring-tasks.md).
+A future call is a method that Serverpod runs later. You define it on a class, generate the type-safe code, and schedule it from anywhere you have access to the server. This page covers the one-off cases, which run once after a delay or once at a specific time. For repeating schedules, see [Recurring tasks](https://docs.serverpod.dev/concepts/scheduling/recurring-tasks.md).
 
 :::note
 On Serverpod Cloud, future calls are available only on the Growth and Enterprise [plans](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md). They also aren't supported on projects that [scale to zero](https://docs.serverpod.dev/cloud/concepts/scale-to-zero.md) when idle.
@@ -243,7 +243,7 @@ Scheduled calls are stored in the `serverpod_future_call` database table. You ca
 
 ## Execution timeout
 
-Future calls have no execution timeout: a call runs until its method returns. If a call needs a time limit, enforce it inside the method yourself, for example with `Future.timeout` around the work.
+Future calls have no execution timeout, so a call runs until its method returns. If a call needs a time limit, enforce it inside the method yourself, for example with `Future.timeout` around the work.
 
 ## Related
 

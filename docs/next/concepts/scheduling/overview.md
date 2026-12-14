@@ -6,7 +6,7 @@ This is unreleased documentation for Serverpod Next version. For up-to-date docu
 
 A future call is a piece of server work you schedule to run later instead of right now. You pick a method, say when it should run, and Serverpod invokes it at that time, even if the request that scheduled it has long since finished. Common uses are a welcome email an hour after sign-up, a reminder a day before an appointment, or a cleanup job that runs every night.
 
-Future calls are stored in the database, so they survive a server restart and are shared across every server instance you run. This makes them different from an in-memory `Timer`: a scheduled call is not lost if the process that created it stops.
+Future calls are stored in the database, so they survive a server restart and are shared across every server instance you run. Unlike an in-memory `Timer`, a scheduled call is not lost if the process that created it stops.
 
 :::note
 On Serverpod Cloud, future calls are available only on the Growth and Enterprise [plans](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md). They also aren't supported on projects that [scale to zero](https://docs.serverpod.dev/cloud/concepts/scale-to-zero.md) when idle.

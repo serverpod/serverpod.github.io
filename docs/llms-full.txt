@@ -1663,7 +1663,7 @@ Stay connected with our video content! We regularly publish videos on YouTube co
 
 https://docs.serverpod.dev/concepts/server-fundamentals/your-serverpod-project
 
-A Serverpod project is one workspace holding three Dart packages: your server, a generated client, and your Flutter app. You write data models and endpoints on the server; Serverpod generates everything between them, so your app calls the server through typed Dart methods instead of hand-written networking code. Knowing what lives where makes every other page in this section easier to follow.
+A Serverpod project is one workspace that holds your server, a generated client, and your Flutter app, each a Dart package. You write data models and endpoints on the server, and Serverpod generates the code that connects them to your app. The app calls the server through typed Dart methods instead of hand-written networking code. Knowing what lives where makes every other page in this section easier to follow.
 
 Running `serverpod create myproject` generates one workspace with three packages:
 
@@ -1674,7 +1674,7 @@ myproject/
 └── myproject_flutter/   # Your Flutter app
 ```
 
-That is the whole mental model: you work in the server and the app, and Serverpod maintains the client between them. Everything else in the workspace supports those three, and the sections below introduce each piece as you need it.
+That is the whole mental model. You work in the server and the app, and Serverpod maintains the client between them. Everything else in the workspace supports those three, and the sections below introduce each piece as you need it.
 
 Expand the full workspace tree.
 
@@ -1711,22 +1711,22 @@ myproject/
     └── assets/config.json        # The server URL the app reads at startup
 ```
 
-The exact set depends on your create-time choices: the auth endpoints and sign-in screen come with authentication, the web pieces with the web server option, and the MCP configs and skills with the editors you picked. The `AGENTS.md` file is always created.
+The exact set depends on your create-time choices. The auth endpoints and sign-in screen come with authentication, the web pieces with the web server option, and the MCP configs and skills with the editors you picked. The `AGENTS.md` file is always created.
 
 ## How the packages relate
 
-The Flutter app depends on the client package, and the client is how the app reaches the server: it holds a typed method for every endpoint you write. Neither the server nor the client depends on the other; instead, the server's `config/generator.yaml` points at the client package (`client_package_path`), and code generation writes the client's contents directly.
+The Flutter app depends on the client package, which holds a typed method for every endpoint you write. That is how the app reaches the server. Neither the server nor the client depends on the other. Instead, the server's `config/generator.yaml` points at the client package (`client_package_path`), and code generation writes the client's contents directly.
 
-The workspace is a Dart pub workspace: each package declares `resolution: workspace`, and a single `dart pub get` at the project root resolves all three.
+The workspace is a Dart pub workspace. Each package declares `resolution: workspace`, and a single `dart pub get` at the project root resolves all three.
 
 ## Where your code lives, and what is generated
 
 You write two kinds of source files on the server, and both can live anywhere under the server's `lib/`:
 
 - **Model files** (`.spy.yaml`) define your serializable classes and database tables. The template keeps them next to the code that uses them, such as `lib/src/greetings/greeting.spy.yaml`. See [Working with models](https://docs.serverpod.dev/concepts/data-and-the-database/models.md).
-- **Endpoints** are Dart classes extending `Endpoint`, such as `lib/src/greetings/greeting_endpoint.dart`. Each public method becomes a callable client method: `GreetingEndpoint.hello` is called as `client.greeting.hello(...)`. See [Working with endpoints](https://docs.serverpod.dev/concepts/endpoints-and-apis.md).
+- **Endpoints** are Dart classes extending `Endpoint`, such as `lib/src/greetings/greeting_endpoint.dart`. Each public method becomes a callable client method. For example, `GreetingEndpoint.hello` is called as `client.greeting.hello(...)`. See [Working with endpoints](https://docs.serverpod.dev/concepts/endpoints-and-apis.md).
 
-The scaffolded project follows the same pattern beyond the greeting example: `lib/src/auth/` holds the endpoints behind the default email sign-in, and `lib/src/web/` holds the routes the web server serves.
+The scaffolded project follows the same pattern beyond the greeting example. The `lib/src/auth/` folder holds the endpoints behind the default email sign-in, and `lib/src/web/` holds the routes the web server serves.
 
 From those, `serverpod generate` produces the bridge between server and app:
 
@@ -1734,7 +1734,7 @@ From those, `serverpod generate` produces the bridge between server and app:
 - In the client package, `lib/src/protocol/` gets the `Client` class with its typed endpoint methods, plus the same model classes for the app's side.
 - In `test/integration/test_tools/`, the generated [test tools](https://docs.serverpod.dev/concepts/testing/get-started.md).
 
-Generated code is overwritten on every run, so never edit it; the scaffolded analyzer config excludes it for that reason. While [`serverpod start`](https://docs.serverpod.dev/concepts/server-fundamentals/running-your-server.md) runs, generation happens automatically when you save; outside a session, run `serverpod generate` yourself.
+Generated code is overwritten on every run, so never edit it. The scaffolded analyzer config excludes it for that reason. While [`serverpod start`](https://docs.serverpod.dev/concepts/server-fundamentals/running-your-server.md) runs, generation happens automatically when you save. Otherwise, run `serverpod generate` yourself.
 
 The greeting example only demonstrates this pattern. You can [remove the example files](https://docs.serverpod.dev/get-started/remove-the-example-code.md) before you [deploy](https://docs.serverpod.dev/deployments/deploy-to-serverpod-cloud.md).
 
@@ -1755,7 +1755,7 @@ void run(List<String> args) async {
 }
 ```
 
-Endpoints need no registration: the generated `Serverpod` class already carries them all. Web routes, by contrast, are registered imperatively on `pod.webServer`, which is why the scaffolded `run()` contains route setup. When `pod.start()` runs, the server connects to the database, applies pending migrations when started with `--apply-migrations`, connects to Redis if enabled, brings up its servers, and starts background work such as [future calls](https://docs.serverpod.dev/concepts/scheduling/overview.md) and [health checks](https://docs.serverpod.dev/concepts/operations/health-checks.md).
+Endpoints need no registration, because the generated `Serverpod` class already carries them all. Web routes, by contrast, are registered imperatively on `pod.webServer`, which is why the scaffolded `run()` contains route setup. When `pod.start()` runs, the server connects to the database, applies pending migrations when started with `--apply-migrations`, connects to Redis if enabled, brings up its servers, and starts background work such as [future calls](https://docs.serverpod.dev/concepts/scheduling/overview.md) and [health checks](https://docs.serverpod.dev/concepts/operations/health-checks.md).
 
 ## The three servers
 
@@ -1763,7 +1763,7 @@ One Serverpod instance runs up to three servers, each on its own port in develop
 
 - **The API server (8080)** handles incoming endpoint calls from your app. This is the server your generated client talks to.
 - **The Insights server (8081)** is a separate, secret-protected server used by Serverpod's tooling. See [Insights](https://docs.serverpod.dev/tools/insights.md).
-- **The web server (8082)** serves web content: HTML routes, static files, and your built Flutter web app. See [Web server](https://docs.serverpod.dev/concepts/web-server/overview.md).
+- **The web server (8082)** serves HTML routes, static files, and your built Flutter web app. See [Web server](https://docs.serverpod.dev/concepts/web-server/overview.md).
 
 The scaffolded development config also reserves port 8090 for the database and 8091 for [Redis](https://docs.serverpod.dev/concepts/operations/redis.md).
 
@@ -1785,11 +1785,11 @@ The server's `config/` directory holds one YAML file per [run mode](https://docs
 
 The `migrations/` directory starts with one migration that creates your initial schema, and grows as your models change. See [Migrations](https://docs.serverpod.dev/concepts/data-and-the-database/database/migrations.md).
 
-After the first server start, a gitignored `.serverpod/` directory also appears in the server package: it holds the [embedded database's](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md#database-backends) data files, one subdirectory per run mode, created by the server on demand.
+After the first server start, a gitignored `.serverpod/` directory also appears in the server package. It holds the [embedded database's](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md#database-backends) data files, one subdirectory per run mode, created by the server on demand.
 
 ## Editor and agent files
 
-The workspace ships ready for IDE debugging and AI agents: `.vscode/` contains attach configurations that connect the debugger to a running `serverpod start` session, and `AGENTS.md` instructs AI agents on how to work in the project.
+The workspace ships ready for IDE debugging and AI agents. The `.vscode/` directory contains attach configurations that connect the debugger to a running `serverpod start` session, and `AGENTS.md` instructs AI agents on how to work in the project.
 
 Each editor you pick at create time gets its own MCP config, which registers Serverpod's [MCP server](https://docs.serverpod.dev/concepts/cli/commands/mcp-server.md), and a skills folder:
 
@@ -1828,7 +1828,7 @@ Run it from your project's root folder or one of its package folders:
 serverpod start
 ```
 
-The interactive terminal shows a tab for the server and for each running app, with the most common actions along the bottom. Shortcuts are unshifted key presses: **M** means typing a lowercase `m`, while **Shift+M** produces the capital and triggers the variant. Press **H** for the full list of shortcuts, and **Q** to stop the session. If a session is already running for the project, `serverpod start` attaches to it instead of starting a second one. See [Run the stack in the background](#run-the-stack-in-the-background). While the session runs, it also exposes an MCP endpoint that AI agents can use to drive it. See the [`serverpod mcp-server` reference](https://docs.serverpod.dev/concepts/cli/commands/mcp-server.md).
+The interactive terminal shows a tab for the server and for each running app, with the most common actions along the bottom. Shortcuts are unshifted key presses. For example, **M** means typing a lowercase `m`, which creates a migration. Some keys have a Shift version that runs a stronger form of the action. **Shift+M**, for instance, creates the migration even if Serverpod reports warnings. Press **H** for the full list of shortcuts, and **Q** to stop the session. If a session is already running for the project, `serverpod start` attaches to it instead of starting a second one. See [Run the stack in the background](#run-the-stack-in-the-background). While the session runs, it also exposes an MCP endpoint that AI agents can use to drive it. See the [`serverpod mcp-server` reference](https://docs.serverpod.dev/concepts/cli/commands/mcp-server.md).
 
 New projects use an embedded PostgreSQL database that the server manages for you, so there is nothing else to start. See [Database backends](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md#database-backends) for how it is configured and how to use an external database instead.
 
@@ -1846,18 +1846,18 @@ By default, `serverpod start` watches your project. What happens when you save d
 - **Flutter assets and fonts:** relaunches the app.
 - **Configuration:** not watched, so press **R** after editing `config/`.
 
-The **R** key adapts to the situation. In watch mode, where saves already hot reload, **R** performs a hot restart: use it when a change cannot be hot reloaded, such as code that only runs at startup. If the project has errors instead, the session stays open and tells you what failed; the server boots automatically once a save fixes the errors, or press **R** to retry the build and start.
+The **R** key adapts to the situation. In watch mode, where saves already hot reload, **R** performs a hot restart. Use it when a change cannot be hot reloaded, such as code that only runs at startup. If the project has errors instead, the session stays open and tells you what failed. The server boots automatically once a save fixes the errors, or you can press **R** to retry the build and start.
 
 If the session keeps reporting compilation errors you already fixed, stop it, run [`serverpod clean`](https://docs.serverpod.dev/concepts/cli/commands/clean.md) to delete the cached server build, and start it again.
 
-To start without watching, pass `--no-watch`. Nothing reloads on save; there, **R** hot reloads on demand, and **Shift+R** restarts the server.
+To start without watching, pass `--no-watch`. Nothing then reloads on save. Instead, **R** hot reloads on demand, and **Shift+R** restarts the server.
 
 ## Manage migrations from the terminal
 
 Every time `serverpod start` boots the server, including restarts, it applies any pending migrations. While it runs, you handle further schema changes from the terminal without leaving the session:
 
 - **M** creates a migration from your current model changes and applies it.
-- **P** creates a repair migration to reconcile a database that has drifted from your migrations, and applies it. This shortcut is not shown in the bottom bar; press **H** to see it listed.
+- **P** creates a repair migration to reconcile a database that has drifted from your migrations, and applies it. This shortcut is not shown in the bottom bar. Press **H** to see it listed.
 - **A** applies pending migrations. Use it to retry after a failed apply.
 
 Hold **Shift** with **M** or **P** to force the migration past Serverpod's data-loss warning. A forced migration is applied immediately and **can permanently delete data**, so use it carefully. **Shift+M** still creates nothing when your models have no changes. For an empty migration, run [`serverpod create-migration --empty`](https://docs.serverpod.dev/concepts/cli/commands/create-migration.md). **Shift+P** creates a repair migration even when the database has not drifted. For how migrations work, see [Migrations](https://docs.serverpod.dev/concepts/data-and-the-database/database/migrations.md).
@@ -1920,7 +1920,7 @@ By default, `serverpod start` also runs the Flutter apps [set to launch automati
 serverpod start --no-flutter
 ```
 
-You can still launch an app on demand: press **Ctrl+R** in the terminal to open the app launch panel.
+You can still launch an app on demand. Press **Ctrl+R** in the terminal to open the app launch panel.
 
 If your project has a Docker Compose file (`docker-compose.yaml`, `compose.yaml`, or another standard name), `serverpod start` brings it up automatically when your database is a Postgres on `localhost` with no `dataPath`, and stops the services it started when the session ends. When that does not apply, for example an embedded or remote database with [Redis](https://docs.serverpod.dev/concepts/operations/redis.md) in Compose, pass `--docker` to start the stack anyway, or `--no-docker` to keep it off.
 
@@ -1944,7 +1944,7 @@ Manage the running stack with these commands:
 | `serverpod runner status`                      | Prints the stack's state, the API, Insights, web, and database addresses, and the path to its log file. |
 | `serverpod runner stop`                        | Stops the stack.                                                                                        |
 
-In a terminal that attached to a stack it did not start, **Q** asks before stopping it: press **Q** again to leave the stack running, or **Shift+Q** to stop it.
+In a terminal that attached to a stack it did not start, **Q** asks before stopping it. Press **Q** again to leave the stack running, or **Shift+Q** to stop it.
 
 Each server package runs one stack. A `serverpod start` with options that differ from the running stack's, such as `--no-watch`, fails and names the differences, so stop the stack first to change them. When another stack on the machine, for example in another worktree, holds the configured ports, the new stack moves to free ones. Check `serverpod runner status` for the addresses in use.
 
@@ -1975,13 +1975,13 @@ Outside `serverpod start`, the server is a plain Dart program you can run yourse
 dart run bin/main.dart --apply-migrations
 ```
 
-The server accepts arguments that control how it starts: `--mode` selects the run mode, `--role` selects the [server role](#choose-a-server-role), and `--apply-migrations` applies pending migrations during startup. Without `--apply-migrations`, the server still checks the database schema at startup. On a mismatch, it logs a warning and keeps running. See the [run options reference](https://docs.serverpod.dev/concepts/lookups/configuration-reference.md#run-options) for the full list, and the [Deploy](https://docs.serverpod.dev/deployments/deploy-to-serverpod-cloud.md) section for running in production.
+The server accepts arguments that control how it starts. The `--mode` argument selects the run mode, `--role` selects the [server role](#choose-a-server-role), and `--apply-migrations` applies pending migrations during startup. Without `--apply-migrations`, the server still checks the database schema at startup. On a mismatch, it logs a warning and keeps running. See the [run options reference](https://docs.serverpod.dev/concepts/lookups/configuration-reference.md#run-options) for the full list, and the [Deploy](https://docs.serverpod.dev/deployments/deploy-to-serverpod-cloud.md) section for running in production.
 
 ## Choose a server role
 
 In production, the `--role` argument controls which parts of the server run:
 
-- **`monolith`** (default) runs everything: the API, Insights, and web servers, plus [future calls](https://docs.serverpod.dev/concepts/scheduling/overview.md) and [health checks](https://docs.serverpod.dev/concepts/operations/health-checks.md).
+- **`monolith`** (default) runs the API, Insights, and web servers, plus [future calls](https://docs.serverpod.dev/concepts/scheduling/overview.md) and [health checks](https://docs.serverpod.dev/concepts/operations/health-checks.md).
 - **`serverless`** serves requests only. Future calls and [health metric collection](https://docs.serverpod.dev/concepts/operations/health-checks.md#health-metrics) are disabled, which fits platforms that start and stop instances on demand. The health probes still answer.
 - **`maintenance`** starts no servers. It performs one-shot work and exits, which fits CI jobs and scheduled maintenance tasks. With `--apply-migrations` or `--apply-repair-migration`, it applies the migrations and does nothing else. Without those flags, it runs any due future calls and one round of health checks. If a migration fails, or the database doesn't match the latest migration afterward, the process exits with code 1 in every run mode.
 
@@ -2001,7 +2001,7 @@ pod.experimental.shutdownTasks.addTask(#taskIdentifier, () async {
 });
 ```
 
-Each task is registered under an identifier you choose, used in log messages and to remove the task again. Any object works; `#taskIdentifier` above is a Dart symbol, which is a convenient way to write a constant name.
+Each task is registered under an identifier you choose, used in log messages and to remove the task again. Any object works. The `#taskIdentifier` above is a Dart symbol, which is a convenient way to write a constant name.
 
 ```dart
 pod.experimental.shutdownTasks.removeTask(#taskIdentifier);
@@ -2480,7 +2480,7 @@ If your module needs database tables, prefix their names with the module name to
 
 https://docs.serverpod.dev/concepts/endpoints-and-apis
 
-Endpoints are how your app talks to your server: you write a method on the server, and Serverpod generates a typed Dart method your app calls directly, with no REST layer, JSON parsing, or API contract to maintain. This page covers defining endpoints, calling them from your app, and pointing the app at each environment. The rest of this section builds on it, page by page: [sessions](https://docs.serverpod.dev/concepts/endpoints-and-apis/sessions.md), [error handling](https://docs.serverpod.dev/concepts/endpoints-and-apis/error-handling-and-exceptions.md), [streaming](https://docs.serverpod.dev/concepts/endpoints-and-apis/streaming.md), [server events](https://docs.serverpod.dev/concepts/endpoints-and-apis/server-events.md), and [file uploads](https://docs.serverpod.dev/concepts/endpoints-and-apis/file-uploads.md). See [Related](#related) for the full map.
+Endpoints are how your app talks to your server. You write a method on the server, and Serverpod generates a typed Dart method your app calls directly, with no REST layer, JSON parsing, or API contract to maintain. This page covers defining endpoints, calling them from your app, and pointing the app at each environment. The rest of this section builds on it, with pages on [sessions](https://docs.serverpod.dev/concepts/endpoints-and-apis/sessions.md), [error handling](https://docs.serverpod.dev/concepts/endpoints-and-apis/error-handling-and-exceptions.md), [streaming](https://docs.serverpod.dev/concepts/endpoints-and-apis/streaming.md), [server events](https://docs.serverpod.dev/concepts/endpoints-and-apis/server-events.md), and [file uploads](https://docs.serverpod.dev/concepts/endpoints-and-apis/file-uploads.md). See [Related](#related) for the full map.
 
 For the client code to be generated:
 
@@ -2546,7 +2546,7 @@ On a physical device, localhost is the device itself, so the app needs your mach
 1. Find your machine's LAN IP, with `ifconfig` on Linux/macOS or `ipconfig` on Windows.
 2. Set it as the server URL, either as `apiUrl` in `assets/config.json` or with `--dart-define=SERVER_URL=http://192.168.1.20:8080/`.
 
-Also set `publicHost` in the development config to the same IP, so URLs the server hands out, such as public file links, point somewhere the device can reach; see [Configuration](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md).
+Also set `publicHost` in the development config to the same IP, so URLs the server hands out, such as public file links, point somewhere the device can reach. See [Configuration](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md).
 
 To enable browser credentials for CORS or use platform-native HTTP clients, see [Configure HTTP calls](https://docs.serverpod.dev/concepts/endpoints-and-apis/configure-http-calls.md).
 
@@ -2575,7 +2575,7 @@ class PrivateEndpoint extends Endpoint {
 }
 ```
 
-If a call fails the check, the app receives a typed error; see [error handling](https://docs.serverpod.dev/concepts/endpoints-and-apis/error-handling-and-exceptions.md).
+If a call fails the check, the app receives a typed error. See [error handling](https://docs.serverpod.dev/concepts/endpoints-and-apis/error-handling-and-exceptions.md).
 
 For how users sign in and how scopes work, see [Authentication](https://docs.serverpod.dev/concepts/authentication/basics.md).
 
@@ -2668,7 +2668,7 @@ Serverpod creates a session for every unit of work it runs, and the type reflect
 | **FutureCallSession**   | [Scheduled tasks](https://docs.serverpod.dev/concepts/scheduling/overview.md)            | Task execution  | Email sending, batch jobs   |
 | **InternalSession**     | [Manual creation](#create-a-session-for-background-work)                                 | Until closed    | Background work, migrations |
 
-You rarely choose a type yourself: your endpoint methods receive the right one, and manual creation always produces an `InternalSession`.
+You rarely choose a type yourself. Your endpoint methods receive the right one, and manual creation always produces an `InternalSession`.
 
 ```dart
 class ExampleEndpoint extends Endpoint {
@@ -2696,7 +2696,7 @@ class ExampleEndpoint extends Endpoint {
 
 ## Session lifecycle
 
-Serverpod creates the session when the request or task starts and closes it when the work completes. Closing finalizes the session's log and releases its resources. The exception is `InternalSession`: you [create it yourself](#create-a-session-for-background-work), so you close it yourself.
+Serverpod creates the session when the request or task starts and closes it when the work completes. Closing finalizes the session's log and releases its resources. The exception is `InternalSession`. You [create it yourself](#create-a-session-for-background-work), so you close it yourself.
 
 ### Run cleanup when a session closes
 
@@ -2775,7 +2775,7 @@ For one-off work that can run immediately and does not need to survive a restart
 
 ## Logging
 
-Use `session.log` to write log entries tied to the session. Entries are persisted according to your [session log configuration](https://docs.serverpod.dev/concepts/operations/logging.md), and closing the session finalizes its log. Sessions for [streaming methods](https://docs.serverpod.dev/concepts/endpoints-and-apis/streaming.md) are the exception: they write entries continuously while the stream is open, so a long-lived stream appears in your logs before it ends. This is on by default in the runtime log settings. See [Logging](https://docs.serverpod.dev/concepts/operations/logging.md) for storage, retention, and console output.
+Use `session.log` to write log entries tied to the session. Entries are persisted according to your [session log configuration](https://docs.serverpod.dev/concepts/operations/logging.md), and closing the session finalizes its log. Sessions for [streaming methods](https://docs.serverpod.dev/concepts/endpoints-and-apis/streaming.md) are the exception. They write entries continuously while the stream is open, so a long-lived stream appears in your logs before it ends. This is on by default in the runtime log settings. See [Logging](https://docs.serverpod.dev/concepts/operations/logging.md) for storage, retention, and console output.
 
 ```dart
 session.log('Processing started');
@@ -2972,7 +2972,7 @@ The `SerializableException` interface marks the exception as safe to serialize t
 
 ### Default values in exceptions
 
-Serverpod allows you to specify default values for fields in exceptions, similar to models: `default` sets the value when the field is omitted, and `defaultModel` sets it on the Dart side. See [default values](https://docs.serverpod.dev/concepts/data-and-the-database/models.md#default-values) in Working with models.
+Serverpod allows you to specify default values for fields in exceptions, similar to models. The `default` keyword sets the value when the field is omitted, and `defaultModel` sets it on the Dart side. See [default values](https://docs.serverpod.dev/concepts/data-and-the-database/models.md#default-values) in Working with models.
 
 Since exceptions are not persisted in the database, the `defaultPersist` keyword is not supported. If both `default` and `defaultModel` are specified, `defaultModel` takes precedence.
 
@@ -2987,9 +2987,9 @@ fields:
 
 A call from the client can fail in a few ways, and you usually handle each one differently:
 
-- A **serializable exception you defined** (`MyException` above): a known, app-level failure. Catch it by its type and show the user what happened. (It is sent as an HTTP 400 response with a typed payload.)
-- A **`ServerpodClientHttpException`**: the server answered with an error status, available as `statusCode`. Its subclasses map to HTTP status codes: `ServerpodClientBadRequest` (400), `ServerpodClientUnauthorized` (401), `ServerpodClientForbidden` (403), `ServerpodClientNotFound` (404), and `ServerpodClientInternalServerError` (500). Any other status is a `ServerpodClientUnknownHttpException`, such as the 413 returned when a call exceeds the [request size limit](https://docs.serverpod.dev/concepts/endpoints-and-apis.md#pass-and-return-data).
-- A **`ServerpodClientNetworkException`**: the app cannot reach the server (offline, wrong URL, or a timeout). There is no status code.
+- **A serializable exception you defined**, such as `MyException` above, is a known, app-level failure. Catch it by its type and show the user what happened. (It is sent as an HTTP 400 response with a typed payload.)
+- **A `ServerpodClientHttpException`** means the server answered with an error status, available as `statusCode`. Its subclasses `ServerpodClientBadRequest` (400), `ServerpodClientUnauthorized` (401), `ServerpodClientForbidden` (403), `ServerpodClientNotFound` (404), and `ServerpodClientInternalServerError` (500) map to those status codes. Any other status is a `ServerpodClientUnknownHttpException`, such as the 413 returned when a call exceeds the [request size limit](https://docs.serverpod.dev/concepts/endpoints-and-apis.md#pass-and-return-data).
+- **A `ServerpodClientNetworkException`** means the app cannot reach the server (offline, wrong URL, or a timeout). There is no status code.
 
 Both extend the sealed `ServerpodClientException`, along with `ServerpodClientUnknownException` for failures the client cannot classify. Catching `ServerpodClientException` handles all of them at once.
 
@@ -3036,7 +3036,7 @@ Only the serializable exceptions you define reach the client, and every field on
 
 https://docs.serverpod.dev/concepts/endpoints-and-apis/streaming
 
-Some features need the server to push data to the app the moment it changes: chat, multiplayer games, live dashboards. Streaming methods cover this: an endpoint method that returns or receives a Dart `Stream`, transmitted over a shared WebSocket connection that Serverpod manages for you.
+Some features, such as chat, multiplayer games, and live dashboards, need the server to push data to the app the moment it changes. Streaming methods cover these cases. A streaming method is an endpoint method that returns or receives a Dart `Stream`, transmitted over a shared WebSocket connection that Serverpod manages for you.
 
 For a real-world example, check out [Pixorama](https://pixorama.live). It's a multi-user drawing experience that showcases Serverpod's real-time capabilities. Its complete source code is available.
 
@@ -3114,7 +3114,7 @@ A streaming call can fail in three ways:
 - When the server refuses to open the stream, the call fails with one of the [`ServerpodClientHttpException` subclasses](https://docs.serverpod.dev/concepts/endpoints-and-apis/error-handling-and-exceptions.md#handle-errors-in-your-app) that a regular call uses. For example, a caller who is not signed in gets `ServerpodClientUnauthorized`.
 - Failures in the connection itself throw a [`MethodStreamException` subtype](#connection-level-exceptions).
 
-If an exception is thrown on a stream, the stream is closed with an exception. If the thrown exception is serializable, it is serialized and delivered over the stream before the stream closes, in both directions: stream parameters can pass exceptions to the server, and return streams can pass exceptions to the client.
+If an exception is thrown on a stream, the stream is closed with an exception. If the thrown exception is serializable, it is serialized and delivered over the stream before the stream closes, in both directions. Stream parameters can pass exceptions to the server, and return streams can pass exceptions to the client.
 
 Define the exception in a model file, like any [serializable exception](https://docs.serverpod.dev/concepts/endpoints-and-apis/error-handling-and-exceptions.md):
 
@@ -3183,9 +3183,9 @@ When the failure is in the connection rather than your code, the client throws a
 
 Catch `MethodStreamException` to handle them as one group, or match specific subtypes when the reaction differs.
 
-## Example: live updates for a filtered query
+## Live updates for a filtered query
 
-A common real-time need is to push updates for one record or filter, for example the messages in a single chat room. Combine a streaming method with [server events](https://docs.serverpod.dev/concepts/endpoints-and-apis/server-events.md): the streaming method subscribes the client to a channel scoped to that filter, and whatever changes the data posts to the same channel.
+A common real-time need is to push updates for one record or filter, for example the messages in a single chat room. Combine a streaming method with [server events](https://docs.serverpod.dev/concepts/endpoints-and-apis/server-events.md). The streaming method subscribes the client to a channel scoped to that filter, and whatever changes the data posts to the same channel.
 
 ```dart
 class ChatEndpoint extends Endpoint {
@@ -3214,7 +3214,7 @@ messages.listen((message) {
 await client.chat.postToRoom(roomId, 'Hello, room!');
 ```
 
-Because the channel name includes the `roomId`, each client receives updates only for the room it is watching. The same pattern works for any filter: scope the channel by the id or query you care about, and post to it whenever the data changes. To fan the updates out across multiple server instances, enable Redis (see [Message scope](https://docs.serverpod.dev/concepts/endpoints-and-apis/server-events.md#message-scope)).
+Because the channel name includes the `roomId`, each client receives updates only for the room it is watching. The same pattern works for any filter. Scope the channel by the id or query you care about, and post to it whenever the data changes. To fan the updates out across multiple server instances, enable Redis (see [Message scope](https://docs.serverpod.dev/concepts/endpoints-and-apis/server-events.md#message-scope)).
 
 ---
 
@@ -3222,7 +3222,7 @@ Because the channel name includes the `roomId`, each client receives updates onl
 
 https://docs.serverpod.dev/concepts/endpoints-and-apis/server-events
 
-Serverpod has a built-in event system: post a message to a named channel, and every listener on that channel receives it, even on other servers in a cluster. It is how one user's action reaches everyone else, like the chat-room updates in [streaming's live example](https://docs.serverpod.dev/concepts/endpoints-and-apis/streaming.md#example-live-updates-for-a-filtered-query). You access it through `session.messages`.
+Serverpod has a built-in event system. When you post a message to a named channel, every listener on that channel receives it, even on other servers in a cluster. This is how one user's action reaches everyone else, like the chat-room updates in [streaming's live example](https://docs.serverpod.dev/concepts/endpoints-and-apis/streaming.md#live-updates-for-a-filtered-query). You access the event system through `session.messages`.
 
 ## Send messages
 
@@ -3258,7 +3258,7 @@ await session.messages.postMessage(
 
 ## Receive messages
 
-Serverpod provides two ways to handle incoming messages: by creating a stream that subscribes to a channel or by adding a listener to a channel.
+Serverpod provides two ways to handle incoming messages. You can create a stream that subscribes to a channel, or add a listener to a channel.
 
 ### Create a stream
 
@@ -3317,7 +3317,7 @@ In the above example, the listener is first added and then removed from the `use
 
 ## Broadcast revoked authentication
 
-The messaging interface also carries authentication revocation events: `session.messages.authenticationRevoked(userIdentifier, message)` notifies every server that a user's authentication changed, falling back to local delivery when Redis is disabled. For when and how to call it, see [handling revoked authentication](https://docs.serverpod.dev/concepts/authentication/custom-overrides.md#handling-revoked-authentication).
+The messaging interface also carries authentication revocation events. Calling `session.messages.authenticationRevoked(userIdentifier, message)` notifies every server that a user's authentication changed, falling back to local delivery when Redis is disabled. For when and how to call it, see [handling revoked authentication](https://docs.serverpod.dev/concepts/authentication/custom-overrides.md#handling-revoked-authentication).
 
 ---
 
@@ -3325,9 +3325,9 @@ The messaging interface also carries authentication revocation events: `session.
 
 https://docs.serverpod.dev/concepts/endpoints-and-apis/caching
 
-Some work is expensive to repeat: a query that joins several tables, a result assembled from many rows, or a value fetched from another service. Caching stores the result under a key so the next request can read it back instead of doing the work again.
+Some work is expensive to repeat, such as a query that joins several tables, a result assembled from many rows, or a value fetched from another service. Caching stores the result under a key so the next request can read it back instead of doing the work again.
 
-Serverpod's caches are reached from the [`Session`](https://docs.serverpod.dev/concepts/endpoints-and-apis/sessions.md) object, alongside the database and messaging. Anything you cache must be serializable: the primitives (`int`, `String`, `bool`, `double`, `DateTime`, `Duration`, `ByteData`, `UuidValue`, `Uri`, `BigInt`), collections of them, and your own [models](https://docs.serverpod.dev/concepts/data-and-the-database/models.md). Use a model rather than a hand-written class: one with a `toJson` stores fine and throws on read, one without fails immediately with `JsonUnsupportedObjectError`.
+Serverpod's caches are reached from the [`Session`](https://docs.serverpod.dev/concepts/endpoints-and-apis/sessions.md) object, alongside the database and messaging. Anything you cache must be serializable. That means the primitives (`int`, `String`, `bool`, `double`, `DateTime`, `Duration`, `ByteData`, `UuidValue`, `Uri`, `BigInt`), collections of them, and your own [models](https://docs.serverpod.dev/concepts/data-and-the-database/models.md). Use a model rather than a hand-written class. A class with a `toJson` stores fine and throws on read, and one without fails immediately with `JsonUnsupportedObjectError`.
 
 ## The caches
 
@@ -3465,7 +3465,7 @@ Future<int?> incrementCounter(Session session, String counterName) async {
 
 The connection is `null` when Redis is disabled or unreachable, including when the global cache is on its in-memory fallback. Responses come back in the shape Redis defines for each command, so check the result before casting it.
 
-The returned `RedisCommand` is Serverpod's own connection: do not close it, and do not replace `Serverpod.redisController`. Namespace your keys so they cannot collide with Serverpod's own cache entries.
+The returned `RedisCommand` is Serverpod's own connection. Do not close it, and do not replace `Serverpod.redisController`. Namespace your keys so they cannot collide with Serverpod's own cache entries.
 
 ## Related
 
@@ -3546,7 +3546,7 @@ Future<bool> verifyUpload(Session session, String path) async {
 
 ### Client-side code
 
-To upload a file from the app side, first request the upload description. Next, upload the file, from either a `Stream` or a `ByteData` object. When uploading from a `Stream`, pass the file length if you know it: without a length, a multipart upload buffers the whole file in memory. The uploader does not report upload progress. On failure it returns `false` with no status code and no exception, so a network error and a file that is too large look the same. Finally, verify the upload with the server.
+To upload a file from the app side, first request the upload description. Next, upload the file, from either a `Stream` or a `ByteData` object. When uploading from a `Stream`, pass the file length if you know it. Without a length, a multipart upload buffers the whole file in memory. The uploader does not report upload progress. On failure it returns `false` with no status code and no exception, so a network error and a file that is too large look the same. Finally, verify the upload with the server.
 
 ```dart
 final uploadDescription = await client.myEndpoint.getUploadDescription('myfile');
@@ -3781,7 +3781,7 @@ pod.addCloudStorage(
 );
 ```
 
-The `create` factory loads the service account JSON from `passwords.yaml` (key: `gcpServiceAccount`) or the environment variable `SERVERPOD_PASSWORD_gcpServiceAccount`:
+The `create` factory loads the service account JSON from `passwords.yaml` (under the `gcpServiceAccount` key) or the environment variable `SERVERPOD_PASSWORD_gcpServiceAccount`:
 
 ```yaml title="config/passwords.yaml"
 shared:
@@ -3935,7 +3935,7 @@ pod.addCloudStorage(
 
 https://docs.serverpod.dev/concepts/endpoints-and-apis/custom-cloud-storage
 
-Store files on a NAS, a local disk, or another object store when AWS, Google Cloud Storage, or Cloudflare R2 are not the right fit. A custom backend implements `CloudStorage` and is registered with `pod.addCloudStorage` before the server starts. Serverpod does not ship a local filesystem package yet, so this page is the workaround: subclass the default database storage and write bytes to disk.
+Store files on a NAS, a local disk, or another object store when AWS, Google Cloud Storage, or Cloudflare R2 are not the right fit. A custom backend implements `CloudStorage` and is registered with `pod.addCloudStorage` before the server starts. Serverpod does not ship a local filesystem package yet, so this page shows a workaround that subclasses the default database storage and writes bytes to disk.
 
 The [file uploads](https://docs.serverpod.dev/concepts/endpoints-and-apis/file-uploads.md) page covers the default database backend and the GCP, S3, and R2 packages. Use this page when those are not enough.
 
@@ -3956,7 +3956,7 @@ The `FileUploader` never calls `CloudStorage`. It POSTs or PUTs to the URL insid
 **Through your API server** (database storage, local disk, NAS):
 
 1. An authorized endpoint calls `session.storage.createUploadDescription`.
-2. Storage inserts a short-lived auth row and returns a URL on your API server: `/serverpod_cloud_storage?method=upload&storage=...&path=...&key=...`.
+2. Storage inserts a short-lived auth row and returns a URL on your API server in the form `/serverpod_cloud_storage?method=upload&storage=...&path=...&key=...`.
 3. The app POSTs the raw bytes to that URL.
 4. The server checks the auth row and calls `storeUnverifiedFile` (not `storeFile`).
 5. An authorized endpoint calls `session.storage.verifyUpload`.
@@ -3976,7 +3976,7 @@ The built-in upload URL only accepts a `DatabaseCloudStorage`. Extend that class
 
 Keep using `FileUploader` against the API server. Extend `DatabaseCloudStorage` so the upload URL stays registered. Keep the inherited `createUploadDescription`, `publicDownloadUrl`, and `temporaryDownloadUrl`. Those create the auth row and the `/serverpod_cloud_storage` URLs. Override every method that reads or writes bytes, including `storeUnverifiedFile` and `retrieveFileWithStat`, which the upload URL calls and which are not on `CloudStorage`.
 
-The database is still required. Upload auth and temporary download tokens live in tables; the file bytes go to disk.
+The database is still required. Upload auth and temporary download tokens live in tables, and the file bytes go to disk.
 
 ```dart title="lib/src/cloud_storage/local_storage.dart"
 import 'dart:io' as io;
@@ -4185,7 +4185,7 @@ Object-store uploads (S3, GCP, R2) go to the provider, so `maxRequestSize` does 
 
 ## Authorize the upload endpoints
 
-The upload URL is a capability token: anyone who has it can POST the file until it expires. Require a signed-in user on the endpoint (`requireLogin`), create the path on the server, and do not accept a client-supplied path that can escape into another user's prefix. See [Authentication basics](https://docs.serverpod.dev/concepts/authentication/basics.md).
+The upload URL is a capability token, so anyone who has it can POST the file until it expires. Require a signed-in user on the endpoint (`requireLogin`), create the path on the server, and do not accept a client-supplied path that can escape into another user's prefix. See [Authentication basics](https://docs.serverpod.dev/concepts/authentication/basics.md).
 
 ```dart
 class FileEndpoint extends Endpoint {
@@ -4205,7 +4205,7 @@ class FileEndpoint extends Endpoint {
 
 Use the same authorization on `verifyUpload`. After a successful verify, persist the path your server generated, not a path the client sent.
 
-The rest of the app flow matches [file uploads](https://docs.serverpod.dev/concepts/endpoints-and-apis/file-uploads.md#upload-a-file): describe, `FileUploader.upload`, then `verifyUpload`. On failure, `FileUploader` returns `false` with no status code and no exception, so a dropped connection and a file that is too large look the same.
+The rest of the app flow matches [file uploads](https://docs.serverpod.dev/concepts/endpoints-and-apis/file-uploads.md#upload-a-file). Describe the upload, call `FileUploader.upload`, then call `verifyUpload`. On failure, `FileUploader` returns `false` with no status code and no exception, so a dropped connection and a file that is too large look the same.
 
 ## Implement the CloudStorage methods
 
@@ -4227,8 +4227,8 @@ Throw `CloudStorageException` subclasses on failure, not generic errors.
 
 The `FileUploader` understands two JSON shapes. Extra keys such as `path`, `expiration`, or `maxFileSize` are ignored. Auth and size belong in the database auth row (API-server uploads) or in the signed URL (object-store uploads).
 
-- Binary: `{ "url", "type": "binary", "headers", optional "method", "file-name" }`
-- Multipart: `{ "url", "type": "multipart", "field", "file-name", "request-fields" }`
+- **Binary:** `{ "url", "type": "binary", "headers", optional "method", "file-name" }`
+- **Multipart:** `{ "url", "type": "multipart", "field", "file-name", "request-fields" }`
 
 ## Use an S3-compatible store
 
@@ -4261,7 +4261,7 @@ The `retrieveFileWithStat` method still reads the database unless you override i
 
 https://docs.serverpod.dev/concepts/endpoints-and-apis/endpoint-inheritance
 
-An endpoint can extend another endpoint, declared like any Dart class: `class ChildEndpoint extends ParentEndpoint`. Use inheritance to share behavior across endpoints, such as [auth requirements](https://docs.serverpod.dev/concepts/authentication/basics.md), to extend or reshape endpoints from modules, and to control what the generated client exposes.
+An endpoint can extend another endpoint, declared like any Dart class, as in `class ChildEndpoint extends ParentEndpoint`. Use inheritance to share behavior across endpoints, such as [auth requirements](https://docs.serverpod.dev/concepts/authentication/basics.md), to extend or reshape endpoints from modules, and to control what the generated client exposes.
 
 How the parent is marked decides what gets generated for it. An `abstract` parent is not exposed on the server, and a `@doNotGenerate` parent gets no client code. Your concrete subclass always gets a client, unless it opts out itself. The sections below walk through each case.
 
@@ -4450,7 +4450,7 @@ class MyCalculatorEndpoint extends CalculatorEndpoint {
 }
 ```
 
-Since `CalculatorEndpoint` is `abstract`, it will not be exposed on the server. The generated `MyCalculatorEndpoint` client will expose both the `add` and `addBig` methods, since annotations are not inherited: overriding `addBig` without repeating `@doNotGenerate` re-exposes it.
+Since `CalculatorEndpoint` is `abstract`, it will not be exposed on the server. The generated `MyCalculatorEndpoint` client will expose both the `add` and `addBig` methods, since annotations are not inherited. Overriding `addBig` without repeating `@doNotGenerate` re-exposes it.
 
 ## Building base endpoints for behavior
 
@@ -4580,7 +4580,7 @@ var basicCalc = client.getEndpointOfType<EndpointCalculator>('basicCalculator');
 var advancedCalc = client.getEndpointOfType<EndpointCalculator>('advancedCalculator');
 ```
 
-#### Use case: Module-provided abstract endpoints
+#### Module-provided abstract endpoints
 
 This pattern is especially useful for modules. A module can provide an abstract endpoint that defines an interface, and users of the module can extend it to expose the functionality on their server:
 
@@ -4725,7 +4725,7 @@ void run(List<String> args) async {
 }
 ```
 
-Middleware runs on every API-server request in the order it is added: not only endpoint method calls, but also the health check, WebSocket upgrades for [streaming](https://docs.serverpod.dev/concepts/endpoints-and-apis/streaming.md), and file-storage requests. Keep each middleware focused and efficient, and return early for paths it does not care about.
+Middleware runs on every API-server request in the order it is added. This covers endpoint method calls, the health check, WebSocket upgrades for [streaming](https://docs.serverpod.dev/concepts/endpoints-and-apis/streaming.md), and file-storage requests. Keep each middleware focused and efficient, and return early for paths it does not care about.
 
 ## Create custom middleware
 
@@ -4843,7 +4843,7 @@ Middleware errorHandlingMiddleware() {
 
 https://docs.serverpod.dev/concepts/endpoints-and-apis/configure-http-calls
 
-Two situations call for customizing how your app sends requests: a web app that must include cookies on cross-origin calls, and apps that want the platform-native network stacks on iOS and Android. Both are handled by the `httpClientOverride` parameter on the generated `Client`, which swaps the underlying HTTP transport. The `serverUrl` in the examples below is the resolved server address from [calling endpoints](https://docs.serverpod.dev/concepts/endpoints-and-apis.md#call-an-endpoint-from-your-app).
+Two situations call for customizing how your app sends requests. One is a web app that must include cookies on cross-origin calls, and the other is an app that wants the platform-native network stacks on iOS and Android. Both are handled by the `httpClientOverride` parameter on the generated `Client`, which swaps the underlying HTTP transport. The `serverUrl` in the examples below is the resolved server address from [calling endpoints](https://docs.serverpod.dev/concepts/endpoints-and-apis.md#call-an-endpoint-from-your-app).
 
 ## Include CORS credentials on web
 
@@ -26552,7 +26552,7 @@ https://docs.serverpod.dev/concepts/scheduling/overview
 
 A future call is a piece of server work you schedule to run later instead of right now. You pick a method, say when it should run, and Serverpod invokes it at that time, even if the request that scheduled it has long since finished. Common uses are a welcome email an hour after sign-up, a reminder a day before an appointment, or a cleanup job that runs every night.
 
-Future calls are stored in the database, so they survive a server restart and are shared across every server instance you run. This makes them different from an in-memory `Timer`: a scheduled call is not lost if the process that created it stops.
+Future calls are stored in the database, so they survive a server restart and are shared across every server instance you run. Unlike an in-memory `Timer`, a scheduled call is not lost if the process that created it stops.
 
 :::note
 On Serverpod Cloud, future calls are available only on the Growth and Enterprise [plans](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md). They also aren't supported on projects that [scale to zero](https://docs.serverpod.dev/cloud/concepts/scale-to-zero.md) when idle.
@@ -26595,7 +26595,7 @@ Which servers run future calls depends on their role, the mode a server is start
 
 https://docs.serverpod.dev/concepts/scheduling/future-calls
 
-A future call is a method that Serverpod runs later. You define it on a class, generate the type-safe code, and schedule it from anywhere you have access to the server. This page covers the one-off cases: run once after a delay, or once at a specific time. For repeating schedules, see [Recurring tasks](https://docs.serverpod.dev/concepts/scheduling/recurring-tasks.md).
+A future call is a method that Serverpod runs later. You define it on a class, generate the type-safe code, and schedule it from anywhere you have access to the server. This page covers the one-off cases, which run once after a delay or once at a specific time. For repeating schedules, see [Recurring tasks](https://docs.serverpod.dev/concepts/scheduling/recurring-tasks.md).
 
 :::note
 On Serverpod Cloud, future calls are available only on the Growth and Enterprise [plans](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md). They also aren't supported on projects that [scale to zero](https://docs.serverpod.dev/cloud/concepts/scale-to-zero.md) when idle.
@@ -26836,7 +26836,7 @@ Scheduled calls are stored in the `serverpod_future_call` database table. You ca
 
 ## Execution timeout
 
-Future calls have no execution timeout: a call runs until its method returns. If a call needs a time limit, enforce it inside the method yourself, for example with `Future.timeout` around the work.
+Future calls have no execution timeout, so a call runs until its method returns. If a call needs a time limit, enforce it inside the method yourself, for example with `Future.timeout` around the work.
 
 ## Related
 
@@ -27053,7 +27053,7 @@ class ExcitedGreeter extends Greeter {
 
 Here `ExcitedGreeter` exposes a single `hello` that logs `Hello $name!!!`. To build on the parent's behavior instead of replacing it, call `super.hello(session, name)` from inside the override.
 
-The override must keep a signature compatible with the base method, following Dart's own rules: you can add optional parameters, but you cannot add required parameters or change the return type.
+The override must keep a signature compatible with the base method, following Dart's own rules. You can add optional parameters, but you cannot add required parameters or change the return type.
 
 ## Related
 
@@ -27100,7 +27100,7 @@ If you schedule a call while it is off, the server throws a `StateError` with th
 
 ### Enable or disable execution
 
-The `futureCall.executionEnabled` option turns future call execution on or off for a server. It is `true` by default. Unlike `futureCall.enabled`, it does not stop calls from being scheduled; they are stored and run by any server that has execution enabled. Set it to `false` in environments where background tasks should not run, such as a staging server where you want to test API behavior without triggering scheduled work.
+The `futureCall.executionEnabled` option turns future call execution on or off for a server. It is `true` by default. Unlike `futureCall.enabled`, it does not stop calls from being scheduled. They are stored and run by any server that has execution enabled. Set it to `false` in environments where background tasks should not run, such as a staging server where you want to test API behavior without triggering scheduled work.
 
 ```yaml
 futureCall:

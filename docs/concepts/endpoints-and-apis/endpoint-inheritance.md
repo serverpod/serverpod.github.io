@@ -2,7 +2,7 @@
 
 https://docs.serverpod.dev/concepts/endpoints-and-apis/endpoint-inheritance
 
-An endpoint can extend another endpoint, declared like any Dart class: `class ChildEndpoint extends ParentEndpoint`. Use inheritance to share behavior across endpoints, such as [auth requirements](https://docs.serverpod.dev/concepts/authentication/basics.md), to extend or reshape endpoints from modules, and to control what the generated client exposes.
+An endpoint can extend another endpoint, declared like any Dart class, as in `class ChildEndpoint extends ParentEndpoint`. Use inheritance to share behavior across endpoints, such as [auth requirements](https://docs.serverpod.dev/concepts/authentication/basics.md), to extend or reshape endpoints from modules, and to control what the generated client exposes.
 
 How the parent is marked decides what gets generated for it. An `abstract` parent is not exposed on the server, and a `@doNotGenerate` parent gets no client code. Your concrete subclass always gets a client, unless it opts out itself. The sections below walk through each case.
 
@@ -191,7 +191,7 @@ class MyCalculatorEndpoint extends CalculatorEndpoint {
 }
 ```
 
-Since `CalculatorEndpoint` is `abstract`, it will not be exposed on the server. The generated `MyCalculatorEndpoint` client will expose both the `add` and `addBig` methods, since annotations are not inherited: overriding `addBig` without repeating `@doNotGenerate` re-exposes it.
+Since `CalculatorEndpoint` is `abstract`, it will not be exposed on the server. The generated `MyCalculatorEndpoint` client will expose both the `add` and `addBig` methods, since annotations are not inherited. Overriding `addBig` without repeating `@doNotGenerate` re-exposes it.
 
 ## Building base endpoints for behavior
 
@@ -321,7 +321,7 @@ var basicCalc = client.getEndpointOfType<EndpointCalculator>('basicCalculator');
 var advancedCalc = client.getEndpointOfType<EndpointCalculator>('advancedCalculator');
 ```
 
-#### Use case: Module-provided abstract endpoints
+#### Module-provided abstract endpoints
 
 This pattern is especially useful for modules. A module can provide an abstract endpoint that defines an interface, and users of the module can extend it to expose the functionality on their server:
 

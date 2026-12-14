@@ -2,7 +2,7 @@
 
 https://docs.serverpod.dev/concepts/endpoints-and-apis
 
-Endpoints are how your app talks to your server: you write a method on the server, and Serverpod generates a typed Dart method your app calls directly, with no REST layer, JSON parsing, or API contract to maintain. This page covers defining endpoints, calling them from your app, and pointing the app at each environment. The rest of this section builds on it, page by page: [sessions](https://docs.serverpod.dev/concepts/endpoints-and-apis/sessions.md), [error handling](https://docs.serverpod.dev/concepts/endpoints-and-apis/error-handling-and-exceptions.md), [streaming](https://docs.serverpod.dev/concepts/endpoints-and-apis/streaming.md), [server events](https://docs.serverpod.dev/concepts/endpoints-and-apis/server-events.md), and [file uploads](https://docs.serverpod.dev/concepts/endpoints-and-apis/file-uploads.md). See [Related](#related) for the full map.
+Endpoints are how your app talks to your server. You write a method on the server, and Serverpod generates a typed Dart method your app calls directly, with no REST layer, JSON parsing, or API contract to maintain. This page covers defining endpoints, calling them from your app, and pointing the app at each environment. The rest of this section builds on it, with pages on [sessions](https://docs.serverpod.dev/concepts/endpoints-and-apis/sessions.md), [error handling](https://docs.serverpod.dev/concepts/endpoints-and-apis/error-handling-and-exceptions.md), [streaming](https://docs.serverpod.dev/concepts/endpoints-and-apis/streaming.md), [server events](https://docs.serverpod.dev/concepts/endpoints-and-apis/server-events.md), and [file uploads](https://docs.serverpod.dev/concepts/endpoints-and-apis/file-uploads.md). See [Related](#related) for the full map.
 
 For the client code to be generated:
 
@@ -68,7 +68,7 @@ On a physical device, localhost is the device itself, so the app needs your mach
 1. Find your machine's LAN IP, with `ifconfig` on Linux/macOS or `ipconfig` on Windows.
 2. Set it as the server URL, either as `apiUrl` in `assets/config.json` or with `--dart-define=SERVER_URL=http://192.168.1.20:8080/`.
 
-Also set `publicHost` in the development config to the same IP, so URLs the server hands out, such as public file links, point somewhere the device can reach; see [Configuration](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md).
+Also set `publicHost` in the development config to the same IP, so URLs the server hands out, such as public file links, point somewhere the device can reach. See [Configuration](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md).
 
 To enable browser credentials for CORS or use platform-native HTTP clients, see [Configure HTTP calls](https://docs.serverpod.dev/concepts/endpoints-and-apis/configure-http-calls.md).
 
@@ -97,7 +97,7 @@ class PrivateEndpoint extends Endpoint {
 }
 ```
 
-If a call fails the check, the app receives a typed error; see [error handling](https://docs.serverpod.dev/concepts/endpoints-and-apis/error-handling-and-exceptions.md).
+If a call fails the check, the app receives a typed error. See [error handling](https://docs.serverpod.dev/concepts/endpoints-and-apis/error-handling-and-exceptions.md).
 
 For how users sign in and how scopes work, see [Authentication](https://docs.serverpod.dev/concepts/authentication/basics.md).
 
