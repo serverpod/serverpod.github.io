@@ -2,7 +2,7 @@
 
 https://docs.serverpod.dev/app-studio/installation
 
-Install App Studio on your computer, then let it set up the development tools required to build and run your apps.
+App Studio sets up your development environment for you. Download and open it, and it installs Flutter, Serverpod, and the other tools you need to start building apps.
 
 ## Before you start
 
@@ -13,29 +13,23 @@ You need:
 
 ## Install App Studio
 
-1. **Download and open App Studio**
+Download App Studio for your operating system.
 
-   **macOS**
+[Download for macOS](https://serverpod.dev/appstudio-download/macos)
+[Download for Windows](https://serverpod.dev/appstudio-download/windows)
+[Download for Linux](https://serverpod.dev/appstudio-download/linux)
 
-   [Download for macOS](https://serverpod.dev/appstudio-download/macos)
+On macOS, unzip the download, move App Studio to the **Applications** folder, and open it.
 
-   Unzip the download, move App Studio to the **Applications** folder, and open it.
+On Windows, run the installer and open App Studio.
 
-   **Windows**
+On Linux, right-click the AppImage you downloaded and select **Properties**. Turn on **Executable as Program** or **Allow executing file as program**, then open App Studio.
 
-   [Download for Windows](https://serverpod.dev/appstudio-download/windows)
+:::note
 
-   Run the installer and open App Studio.
+If Git or curl isn't installed on Linux, App Studio shows a command to install them. Copy the command, run it in a terminal, then click **Check again**.
 
-   **Linux**
-
-   [Download for Linux](https://serverpod.dev/appstudio-download/linux)
-
-   - Right-click the AppImage you downloaded and select **Properties**.
-   - Turn on **Executable as Program** or **Allow executing file as program**.
-   - Open App Studio.
-
-   If Git or curl isn't installed, App Studio shows a command to install them. Copy the command, run it in a terminal, then click **Check again**.
+:::
 
 ## Set up your tools
 
@@ -67,11 +61,25 @@ You need:
 
 ## Uninstall App Studio
 
+**macOS**
+
 1. **Start the uninstall**
 
-   On macOS, open the **App Studio** menu in the menu bar and click **Uninstall**.
+   Open the **App Studio** menu in the menu bar and click **Uninstall**.
 
-   On Windows, open the **Help** menu and click **Uninstall App Studio**.
+2. **Choose the tools to remove**
+
+   The window lists the tools App Studio installed, and all of them are selected. Deselect any tool you want to keep, then click **Uninstall**.
+
+3. **Remove the app**
+
+   When you see that App Studio has been uninstalled, quit it, then drag the app to the Trash.
+
+**Windows**
+
+1. **Start the uninstall**
+
+   Open the **Help** menu and click **Uninstall App Studio**.
 
 2. **Choose the tools to remove**
 
@@ -79,11 +87,11 @@ You need:
 
 3. **Remove the app**
 
-   When you see that App Studio has been uninstalled, quit it.
+   When you see that App Studio has been uninstalled, quit it, then remove the app from **Settings** > **Apps** > **Installed apps**.
 
-   On macOS, drag App Studio to the Trash.
+**Linux**
 
-   On Windows, uninstall it from **Settings** > **Apps** > **Installed apps**.
+App Studio doesn't remove the tools it installed on Linux. To remove App Studio itself, open the **Help** menu and click **Remove from Applications**, which takes it out of your app launcher, then delete the AppImage file. If you added App Studio to your launcher with another tool, such as Gear Lever or AppImageLauncher, remove it with that tool instead.
 
 Your projects stay in the folders where you saved them.
 
