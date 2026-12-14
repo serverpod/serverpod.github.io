@@ -4639,7 +4639,7 @@ var advancedCalc = client.getEndpointOfType<EndpointCalculator>('advancedCalcula
 
 #### Module-provided abstract endpoints
 
-This pattern is especially useful for modules. A module can provide an abstract endpoint that defines an interface, and users of the module can extend it to expose the functionality on their server:
+Abstract endpoints are especially useful for modules. A module can provide an abstract endpoint that defines an interface, and users of the module can extend it to expose the functionality on their server.
 
 **In a module:**
 
@@ -7592,7 +7592,7 @@ Place each operand within parentheses, as in the examples above. Dart's operator
 
 ## Vector distance operators
 
-All vector field types support specialized distance operations for similarity search. Available vector distance operations:
+All vector field types support specialized distance operations for similarity search, listed below by field type.
 
 **Vector, HalfVector, and SparseVector fields:**
 
@@ -15032,7 +15032,7 @@ Both classes accept the same optional callbacks, such as `googleAccountDetailsVa
 
 When using `GoogleIdpConfig`, you must provide the client secret explicitly.
 
-You can load the secret in several ways:
+You can load the secret from a JSON string, a JSON file, or a JSON map.
 
 **From JSON string (recommended for production):**
 
@@ -16841,7 +16841,7 @@ defaultConfig {
 
 Replace `YOUR_FACEBOOK_APP_ID` with your App ID and `YOUR_CLIENT_TOKEN` with your Client token (found in **Settings** > **Advanced** > **Client token** in the Facebook App Dashboard).
 
-2. Open `/android/app/src/main/AndroidManifest.xml` and add the following:
+2. Open `/android/app/src/main/AndroidManifest.xml` and make these changes.
 
 **Add internet permission before the `<application>` element:**
 
@@ -16883,7 +16883,7 @@ In the Facebook App Dashboard, go to **Use cases** > **Customize** > **Quickstar
 
 ![Quickstart Android](https://docs.serverpod.dev/img/authentication/providers/facebook/4-quickstart-android.png)
 
-Follow these steps:
+Follow these steps.
 
 **Step 3: Tell Us about Your Android Project**
 
@@ -16896,7 +16896,7 @@ Fill in your Android app details:
 
 **Step 4: Add Your Development and Release Key Hashes**
 
-Generate and add your key hashes:
+Generate and add your key hashes.
 
 **Debug Key Hash (for development):**
 
@@ -16944,7 +16944,7 @@ In the Facebook App Dashboard, go to **Use cases** > **Customize** > **Quickstar
 
 ![Quickstart iOS](https://docs.serverpod.dev/img/authentication/providers/facebook/7-quickstart-ios.png)
 
-Follow these steps:
+Follow these steps.
 
 **Step 2: Add your Bundle Identifier**
 
@@ -17026,7 +17026,7 @@ In the Facebook App Dashboard, go to **Use cases** > **Customize** > **Quickstar
 
 ![Quickstart Web](https://docs.serverpod.dev/img/authentication/providers/facebook/9-quickstart-web.png)
 
-Follow these steps:
+Follow these steps.
 
 **1. Add Site URL in Quickstart**
 
@@ -26000,7 +26000,7 @@ Every `StaticRoute` automatically supports HTTP conditional requests through Rel
 - **If-Modified-Since** - Client sends timestamp, server returns 304 if not
   modified
 
-These work automatically without configuration:
+These need no configuration.
 
 **Initial request:**
 

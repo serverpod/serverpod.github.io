@@ -195,7 +195,7 @@ defaultConfig {
 
 Replace `YOUR_FACEBOOK_APP_ID` with your App ID and `YOUR_CLIENT_TOKEN` with your Client token (found in **Settings** > **Advanced** > **Client token** in the Facebook App Dashboard).
 
-2. Open `/android/app/src/main/AndroidManifest.xml` and add the following:
+2. Open `/android/app/src/main/AndroidManifest.xml` and make these changes.
 
 **Add internet permission before the `<application>` element:**
 
@@ -237,7 +237,7 @@ In the Facebook App Dashboard, go to **Use cases** > **Customize** > **Quickstar
 
 ![Quickstart Android](https://docs.serverpod.dev/img/authentication/providers/facebook/4-quickstart-android.png)
 
-Follow these steps:
+Follow these steps.
 
 **Step 3: Tell Us about Your Android Project**
 
@@ -250,7 +250,7 @@ Fill in your Android app details:
 
 **Step 4: Add Your Development and Release Key Hashes**
 
-Generate and add your key hashes:
+Generate and add your key hashes.
 
 **Debug Key Hash (for development):**
 
@@ -298,7 +298,7 @@ In the Facebook App Dashboard, go to **Use cases** > **Customize** > **Quickstar
 
 ![Quickstart iOS](https://docs.serverpod.dev/img/authentication/providers/facebook/7-quickstart-ios.png)
 
-Follow these steps:
+Follow these steps.
 
 **Step 2: Add your Bundle Identifier**
 
@@ -380,7 +380,7 @@ In the Facebook App Dashboard, go to **Use cases** > **Customize** > **Quickstar
 
 ![Quickstart Web](https://docs.serverpod.dev/img/authentication/providers/facebook/9-quickstart-web.png)
 
-Follow these steps:
+Follow these steps.
 
 **1. Add Site URL in Quickstart**
 
