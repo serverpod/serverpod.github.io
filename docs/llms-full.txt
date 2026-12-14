@@ -5045,7 +5045,7 @@ The recommended file extension is `.spy.yaml` (.spy stands for "Serverpod YAML")
 
 The Serverpod CLI reads the model files when generating code and creating migrations. With `serverpod start` running, saving a model file regenerates the code. Outside a session, run `serverpod generate`.
 
-This page covers the model file format: classes, exceptions, enums, default values, and the generated Dart code. The other pages in this group build on it:
+This page covers the model file format for classes, exceptions, enums, and default values, and the Dart code generated from it. The other pages in this group build on it:
 
 - [Field types](https://docs.serverpod.dev/concepts/data-and-the-database/models/field-types.md): YAML types mapped to Dart, Postgres, SQLite, and JSON.
 - [Inheritance and polymorphism](https://docs.serverpod.dev/concepts/data-and-the-database/models/inheritance-and-polymorphism.md): share fields between models with `extends` and `sealed`, and use parent types in endpoints.
@@ -5072,7 +5072,7 @@ The following types can be used as field types. See [Field types](https://docs.s
 - **Collections**: [List](https://api.dart.dev/dart-core/List-class.html)s, [Map](https://api.dart.dev/dart-core/Map-class.html)s, and [Set](https://api.dart.dev/dart-core/Set-class.html)s of the supported types, with the type arguments specified. All supported types can also be used inside [Record](https://api.dart.dev/dart-core/Record-class.html)s.
 - **[dynamic](https://docs.serverpod.dev/concepts/data-and-the-database/models/dynamic-fields.md)**: holds any serializable value when the type is not known at compile time.
 
-Null safety is supported: append `?` to any type to make the field nullable. Once your classes are generated, you can use them as parameters or return types to [endpoint methods](https://docs.serverpod.dev/concepts/endpoints-and-apis.md).
+Null safety is supported. Append `?` to any type to make the field nullable. Once your classes are generated, you can use them as parameters or return types to [endpoint methods](https://docs.serverpod.dev/concepts/endpoints-and-apis.md).
 
 When values are sent between the server and the client, `bool`, `int`, `double`, and `String` pass through as native JSON. Other types convert:
 
@@ -5139,7 +5139,7 @@ Models can be saved to and read from the database. See the [Database](https://do
 
 You can define models that you only use in the Flutter app, for example to hold local UI state or form data. Leave `serverOnly` unset so the class is generated for the client. There is no separate `clientOnly` flag.
 
-Place the `.spy.yaml` file anywhere in the server's `lib` directory. With `serverpod start` running, saving the file regenerates the code; otherwise run `serverpod generate`. Then import the class from the client package.
+Place the `.spy.yaml` file anywhere in the server's `lib` directory. With `serverpod start` running, saving the file regenerates the code. Otherwise, run `serverpod generate`. Then import the class from the client package.
 
 ```yaml
 class: CartItem
@@ -5154,7 +5154,7 @@ import 'package:your_client/your_client.dart';
 var item = CartItem(productId: 'sku-1', quantity: 2);
 ```
 
-The class is also generated on the server, which is harmless: without a `table` key no database table is created, and nothing requires you to use the class in an endpoint. Set `immutable: true` if you want value equality for Flutter state management. See [Immutable classes](#immutable-classes).
+The class is also generated on the server, which is harmless. Without a `table` key, no database table is created, and nothing requires you to use the class in an endpoint. Set `immutable: true` if you want value equality for Flutter state management. See [Immutable classes](#immutable-classes).
 
 If you want the YAML and generated classes in a package that both the server and the app depend on, use a [shared package](https://docs.serverpod.dev/concepts/data-and-the-database/models/shared-packages.md).
 
@@ -5334,11 +5334,11 @@ values:
   - bird
 ```
 
-The `serialized` keyword has two valid values: `byName` (the default) and `byIndex`. When using `byName` the string literal of the enum is used; when using `byIndex` the index value (0, 1, 2, etc.) is used.
+The `serialized` keyword has two valid values, `byName` (the default) and `byIndex`. When using `byName`, the string literal of the enum is used. When using `byIndex`, the index value (0, 1, 2, etc.) is used.
 
 :::warning
 
-Using `byIndex` is fragile: adding, removing, or reordering enum values silently changes the serialized form, which can corrupt persisted data. Only use `byIndex` when you need to maintain compatibility with existing data already serialized that way.
+Using `byIndex` is fragile, because adding, removing, or reordering enum values silently changes the serialized form, which can corrupt persisted data. Only use `byIndex` when you need to maintain compatibility with existing data already serialized that way.
 
 :::
 
@@ -5569,7 +5569,7 @@ Collections, records, nested models, custom classes, and `dynamic` persist as `j
 
 ## Nullability
 
-A trailing `?` on the type makes the field nullable. Non-nullable fields are required constructor parameters. The `required` keyword is valid only on nullable fields: it makes the constructor parameter required while keeping the type nullable.
+A trailing `?` on the type makes the field nullable. Non-nullable fields are required constructor parameters. The `required` keyword is valid only on nullable fields. It makes the constructor parameter required while keeping the type nullable.
 
 ```yaml
 class: Person
@@ -5588,8 +5588,8 @@ Three encodings are involved when a value moves between the app, the server, and
 1. **Protocol JSON** (client and server): `toJson()` / `fromJson()` and on the server `toJsonForProtocol()`, which leaves out server-only fields.
    - `int`, `bool`, `double`, and `String` pass through as native JSON.
    - Every other type converts, as listed in the overview tables.
-2. **Postgres literals** used when writing SQL: UUIDs are quoted, `ByteData` is `\x` hex, vectors are `'[1,2,3]'`, geography is EWKT, and collections are JSON text.
-3. **SQLite literals** used by the [client-side database](https://docs.serverpod.dev/concepts/data-and-the-database/database/client-side-database.md): `bool` is `0` / `1`, `DateTime` is epoch milliseconds, `UuidValue` is a 16-byte blob, `ByteData` is `X'hex'`, and `jsonb` values use `jsonb(...)`.
+2. **Postgres literals** (used when writing SQL): UUIDs are quoted, `ByteData` is `\x` hex, vectors are `'[1,2,3]'`, geography is EWKT, and collections are JSON text.
+3. **SQLite literals** (used by the [client-side database](https://docs.serverpod.dev/concepts/data-and-the-database/database/client-side-database.md)): `bool` is `0` / `1`, `DateTime` is epoch milliseconds, `UuidValue` is a 16-byte blob, `ByteData` is `X'hex'`, and `jsonb` values use `jsonb(...)`.
 
 Protocol JSON for `DateTime` always uses `toUtc().toIso8601String()`. Postgres stores the value as `timestamp without time zone`, so stored values are UTC.
 
@@ -5617,7 +5617,7 @@ fields:
   published: bool, default=false
 ```
 
-SQLite stores `false` as `0` and `true` as `1`, and reads those integers back as bools. Ordering operators (`>`, `<`, `>=`, `<=`) are not available. Equality operators are: `equals`, `notEquals`, `inSet`, `notInSet`.
+SQLite stores `false` as `0` and `true` as `1`, and reads those integers back as bools. Ordering operators (`>`, `<`, `>=`, `<=`) are not available. The equality operators are `equals`, `notEquals`, `inSet`, and `notInSet`.
 
 ### int
 
@@ -5629,7 +5629,7 @@ fields:
 
 An `int` column is always 64-bit Postgres `bigint`, not `integer`. Serial IDs use `bigserial`. The `serial` default is valid only with `defaultPersist`, never with `default` or `defaultModel`. On SQLite, `serial` is supported only on the `id` column.
 
-The `Duration` type also uses Postgres `bigint`. The column type is the same; the meaning is not. A `Duration` value is milliseconds.
+The `Duration` type also uses Postgres `bigint`. The column type is the same, but the meaning is not. A `Duration` value is milliseconds.
 
 ### double
 
@@ -5677,7 +5677,7 @@ fields:
   blob: ByteData
 ```
 
-No YAML default. Postgres inserts use `\x` hex for `bytea`. SQLite uses a `BLOB` with `X'hex'` literals. On the wire, the protocol JSON is a Postgres-style string: `decode('<base64>', 'base64')`.
+No YAML default. Postgres inserts use `\x` hex for `bytea`. SQLite uses a `BLOB` with `X'hex'` literals. On the wire, the protocol JSON is a Postgres-style string in the form `decode('<base64>', 'base64')`.
 
 ### UuidValue
 
@@ -5728,11 +5728,11 @@ Changing the order of a `byIndex` enum changes the stored integers and can corru
 
 A field default is any of the enum's values. The enum's own `default` is the fallback when an unknown value is deserialized, not a column default. See [Handling unknown enum values](https://docs.serverpod.dev/concepts/data-and-the-database/models.md#handling-unknown-enum-values).
 
-Enhanced enum [properties](https://docs.serverpod.dev/concepts/data-and-the-database/models.md#enhanced-enums-with-properties) support `int`, `double`, `bool`, `String`, and their nullable forms. Those properties exist only on the generated Dart enum; they are not extra columns.
+Enhanced enum [properties](https://docs.serverpod.dev/concepts/data-and-the-database/models.md#enhanced-enums-with-properties) support `int`, `double`, `bool`, `String`, and their nullable forms. These properties are generated only as fields on the Dart enum and are not stored as separate database columns.
 
 ## Collections and records
 
-Type arguments are required: `List<String>`, `Map<String, int>`, `Set<UuidValue>`. Untyped `List` or `Map` is rejected.
+Type arguments are required, as in `List<String>`, `Map<String, int>`, and `Set<UuidValue>`. Untyped `List` or `Map` is rejected.
 
 ```yaml
 class: Packed
@@ -5749,7 +5749,7 @@ fields:
 - `Set<T>` is also a JSON array. Order is not guaranteed after a round trip.
 - `Map<String, V>` is a JSON object.
 - `Map<K, V>` where `K` is not `String` is a JSON array of `{k, v}` objects, not a JSON object, because JSON object keys must be strings.
-- Records serialize positional fields under `"p"` and named fields under `"n"`. A record with only positional fields omits `"n"`; a record with only named fields omits `"p"`. A single-element record needs a trailing comma: `(int,)`.
+- Records serialize positional fields under `"p"` and named fields under `"n"`. A record with only positional fields omits `"n"`, and a record with only named fields omits `"p"`. A single-element record needs a trailing comma, as in `(int,)`.
 
 ```json
 {
@@ -5779,8 +5779,8 @@ The `address` field is stored as json on `company`. The `billingAddress` field i
 
 Serializable types (`List`, `Map`, `Set`, records, nested models, custom classes, and `dynamic`) default to Postgres `json` (SQLite `TEXT`). Setting `serializationDataType=jsonb` on the field, the class, or `serialize_as_jsonb_by_default: true` in `config/generator.yaml` stores them as:
 
-- Postgres: `jsonb`, which can use a [GIN index](https://docs.serverpod.dev/concepts/data-and-the-database/database/indexing.md#gin-indexes)
-- SQLite: `BLOB` via SQLite's `jsonb()` function
+- **Postgres:** `jsonb`, which can use a [GIN index](https://docs.serverpod.dev/concepts/data-and-the-database/database/indexing.md#gin-indexes)
+- **SQLite:** `BLOB` via SQLite's `jsonb()` function
 
 The `serializationDataType` keyword is not valid on primitives (`String`, `int`, `bool`, and the other core types). A GIN index requires every indexed field to be jsonb. See [Storing serializable fields as JSONB](https://docs.serverpod.dev/concepts/data-and-the-database/database/tables.md#storing-serializable-fields-as-jsonb).
 
@@ -5793,7 +5793,7 @@ fields:
   embedding: Vector(1536)
 ```
 
-Dimension is required: `Vector(1536)`, `HalfVector(1536)`, `SparseVector(10000)`, `Bit(256)`. The dimension must be at least 1.
+Dimension is required, as in `Vector(1536)`, `HalfVector(1536)`, `SparseVector(10000)`, and `Bit(256)`. The dimension must be at least 1.
 
 SQLite has no native vector type. Values are stored as text, vector query operators are not supported, and HNSW / IVFFLAT indexes are omitted.
 
@@ -5810,11 +5810,11 @@ fields:
   location: GeographyPoint
 ```
 
-Coordinates in EWKT are longitude then latitude: `SRID=4326;POINT(lon lat)`. No YAML defaults.
+Coordinates in EWKT are longitude then latitude, as in `SRID=4326;POINT(lon lat)`. No YAML defaults.
 
 Indexes are `gist` (default) or `spgist` only. Query operators are `intersects`, `distanceWithin`, `distance`, `contains`, and `within` (Postgres `ST_*` / `ST_GeogFromText`).
 
-Geography fields require PostGIS. On SQLite they are opaque EWKT strings: CRUD round-trips, spatial operators throw. See [Vector and geography fields](https://docs.serverpod.dev/concepts/data-and-the-database/database/vector-and-geography-fields.md#geography-fields) and [Upgrading to PostGIS support](https://docs.serverpod.dev/upgrading/upgrade-to-postgis.md).
+Geography fields require PostGIS. On SQLite they are plain EWKT strings. CRUD operations round-trip, but spatial operators throw. See [Vector and geography fields](https://docs.serverpod.dev/concepts/data-and-the-database/database/vector-and-geography-fields.md#geography-fields) and [Upgrading to PostGIS support](https://docs.serverpod.dev/upgrading/upgrade-to-postgis.md).
 
 ## Dynamic and custom classes
 
@@ -5921,7 +5921,7 @@ The `Duration` and `int` types share a 64-bit integer column on both dialects. T
 
 https://docs.serverpod.dev/concepts/data-and-the-database/models/inheritance-and-polymorphism
 
-Model inheritance lets you define fields once in a parent class and share them across child classes with `extends`, or model a closed set of variants with `sealed`. Polymorphism builds on this: endpoints can take and return the parent type, and the actual subtype survives the round trip between client and server. When old and new app versions run side by side, unknown subtypes can fall back to their base class. See [Handling unknown class names](#handling-unknown-class-names) and the [backward compatibility](https://docs.serverpod.dev/concepts/endpoints-and-apis/backward-compatibility.md) rules.
+Model inheritance lets you define fields once in a parent class and share them across child classes with `extends`, or model a closed set of variants with `sealed`. Polymorphism builds on this. Endpoints can take and return the parent type, and the actual subtype survives the round trip between client and server. When old and new app versions run side by side, unknown subtypes can fall back to their base class. See [Handling unknown class names](#handling-unknown-class-names) and the [backward compatibility](https://docs.serverpod.dev/concepts/endpoints-and-apis/backward-compatibility.md) rules.
 
 ## Inheritance
 
@@ -6285,7 +6285,7 @@ After adding or changing `dynamic` fields on a table model, run `serverpod creat
 
 ## Copy models with dynamic fields
 
-The generated [copyWith](https://docs.serverpod.dev/concepts/data-and-the-database/models.md#copywith) method keeps its standard behavior on dynamic fields: omitting the argument preserves the current value, and passing `null` explicitly clears the field:
+The generated [copyWith](https://docs.serverpod.dev/concepts/data-and-the-database/models.md#copywith) method keeps its standard behavior on dynamic fields. Omitting the argument preserves the current value, and passing `null` explicitly clears the field:
 
 ```dart
 var cleared = object.copyWith(payload: null);
@@ -6294,7 +6294,7 @@ var cleared = object.copyWith(payload: null);
 ## Limits
 
 - **No compile-time type checks.** Cast values in Dart when you know the expected type (`value as String`, `value is SimpleData`).
-- **No database schema validation.** The database stores the serialized JSON; invalid shapes are only caught at runtime in Dart.
+- **No database schema validation.** The database stores the serialized JSON, so invalid shapes are only caught at runtime in Dart.
 - **Prefer typed models when the schema is stable.** `dynamic` trades type safety for flexibility.
 
 ## Related
@@ -6681,7 +6681,7 @@ The shared package can also contain custom serializable classes. Register them i
 
 https://docs.serverpod.dev/concepts/data-and-the-database/database/tables
 
-Storing a [data model](https://docs.serverpod.dev/concepts/data-and-the-database/models.md) in the database takes one line: add the `table` key to its model file, and the class gains a generated `db` field with typed methods for reading and writing rows. From there the path is short: create and apply a [migration](https://docs.serverpod.dev/concepts/data-and-the-database/database/migrations.md) (press **M** in the `serverpod start` terminal), then call the [CRUD methods](https://docs.serverpod.dev/concepts/data-and-the-database/database/crud.md) from your endpoints. The rest of this page covers what the table definition itself can do.
+Storing a [data model](https://docs.serverpod.dev/concepts/data-and-the-database/models.md) in the database takes one line. Add the `table` key to its model file, and the class gains a generated `db` field with typed methods for reading and writing rows. From there, create and apply a [migration](https://docs.serverpod.dev/concepts/data-and-the-database/database/migrations.md) (press **M** in the `serverpod start` terminal), then call the [CRUD methods](https://docs.serverpod.dev/concepts/data-and-the-database/database/crud.md) from your endpoints. The rest of this page covers what the table definition itself can do.
 
 ```yaml
 class: Company
@@ -6766,7 +6766,7 @@ By default, complex types are stored as `json` in the database. You can opt into
 The `serializationDataType` keyword is only valid on serializable field types (nested models, Lists, Maps, Sets, records, custom classes, and `dynamic`). Primitive types like `String` and `int` have their own native database column types and are not affected by this setting.
 :::
 
-You can set `serializationDataType` at three levels, each overriding the one above it:
+You can set `serializationDataType` at three levels, each overriding the one above it.
 
 #### Field level
 
@@ -6811,13 +6811,13 @@ If you change the `serializationDataType` between `json` and `jsonb` at any leve
 
 ## Choosing an ID strategy
 
-Serverpod supports two id types: `int` (the default) and `UuidValue`. The right choice depends on how the id is generated and where it is exposed.
+Serverpod supports two id types, `int` (the default) and `UuidValue`. The right choice depends on how the id is generated and where it is exposed.
 
 An `int` id defaults to `serial`, which means the database assigns an auto-incrementing integer when the row is inserted. Serial ids are compact and sequential, which keeps indexes efficient and makes them a good fit for internal references. The trade-offs are that the id only exists after the row is saved, and the values are guessable and enumerable, so a sequential id in a public URL can leak how many records you have or let someone probe for others.
 
 A `UuidValue` id is a 128-bit random value. It is not enumerable, and it can be generated before the row is inserted, which suits ids that appear in public URLs, are created offline on the client, or are merged from several sources. UUIDs are larger than integers and random rather than sequential, so index locality is slightly worse than with serial ids.
 
-As a rule of thumb, use the default `int` serial id for internal tables, and reach for `UuidValue` when the id is public-facing, needs to exist before the row is stored, or is created across more than one system. Because a UUID can be generated on the client, never treat a client-supplied id as proof that the caller owns a record; always check that the authenticated user is allowed to use it.
+As a rule of thumb, use the default `int` serial id for internal tables, and reach for `UuidValue` when the id is public-facing, needs to exist before the row is stored, or is created across more than one system. Because a UUID can be generated on the client, never treat a client-supplied id as proof that the caller owns a record. Always check that the authenticated user is allowed to use it.
 
 ## Change ID type
 
@@ -7211,7 +7211,7 @@ var updatedCompanies = await Company.db.updateWhere(
 
 ## Upsert
 
-An upsert inserts a row, or updates the existing row when it collides with one that is already stored. The database runs the check and the write as a single atomic operation, so no other transaction can slip in between them. The collision is decided by `conflictColumns`, which must be covered by a unique index (or be the primary key); without one, the call throws a `DatabaseQueryException`. The examples below use a `Product` model whose `sku` field has a [unique index](https://docs.serverpod.dev/concepts/data-and-the-database/database/indexing.md#make-fields-unique).
+An upsert inserts a row, or updates the existing row when it collides with one that is already stored. The database runs the check and the write as a single atomic operation, so no other transaction can slip in between them. The collision is decided by `conflictColumns`, which must be covered by a unique index (or be the primary key). Without one, the call throws a `DatabaseQueryException`. The examples below use a `Product` model whose `sku` field has a [unique index](https://docs.serverpod.dev/concepts/data-and-the-database/database/indexing.md#make-fields-unique).
 
 ### Upsert a single row
 
@@ -7664,7 +7664,7 @@ In the example each user has a relation to an address with a street field. The q
 
 ### One-to-many
 
-For 1:n relations, special filter methods let you filter on properties of the related rows as a group: how many there are, whether any or none exist, or whether all of them match a condition.
+For 1:n relations, special filter methods let you filter on properties of the related rows as a group. You can filter on how many there are, whether any or none exist, or whether all of them match a condition.
 
 #### Count
 
@@ -8032,7 +8032,7 @@ In cursor-based pagination, the client provides a cursor as a reference point, a
 
 https://docs.serverpod.dev/concepts/data-and-the-database/database/relations
 
-A relation links rows in one table to rows in another through a foreign key, and the database keeps the link consistent. This is the alternative to embedding a model as a [`json` column](https://docs.serverpod.dev/concepts/data-and-the-database/database/tables.md#data-representation): related data lives in its own table, can be queried on its own, and is never duplicated per row.
+A relation links rows in one table to rows in another through a foreign key, and the database keeps the link consistent. This is the alternative to embedding a model as a [`json` column](https://docs.serverpod.dev/concepts/data-and-the-database/database/tables.md#data-representation). Related data lives in its own table, can be queried on its own, and is never duplicated per row.
 
 Relations are declared in the model file with the `relation` keyword. There are two forms:
 
@@ -8092,7 +8092,7 @@ indexes:
     unique: true
 ```
 
-In the example, the `relation` keyword annotates the `addressId` field to hold the foreign key. The field's type must match the parent table's id type: `int` here, or `UuidValue` when the parent model uses a UUID id. The relation keyword needs to specify the `parent` parameter. The `parent` parameter defines which table the relation is towards, in this case the `Address` table.
+In the example, the `relation` keyword annotates the `addressId` field to hold the foreign key. The field's type must match the parent table's id type, which is `int` here, or `UuidValue` when the parent model uses a UUID id. The relation keyword needs to specify the `parent` parameter. The `parent` parameter defines which table the relation is towards, in this case the `Address` table.
 
 The addressId is **required** in this example because the field is not nullable. That means that each `User` must have a related `Address`. If you want to make the relation optional, make the datatype nullable (`int?`).
 
@@ -8302,7 +8302,7 @@ https://docs.serverpod.dev/concepts/data-and-the-database/database/relations/one
 
 One-to-many (1:n) relationships describe a scenario where multiple records from one table can relate to a single record in another table. An example would be the relationship between a company and its employees, where multiple employees can be employed at a single company.
 
-You can define the relation from the 'many' side (like `Employee`), from the 'one' side (like `Company`), or on both. Defining it from the 'one' side hides the foreign key from your class, which keeps the model minimal; defining it from the 'many' side gives you the foreign key as a field you can read and filter on directly.
+You can define the relation from the 'many' side (like `Employee`), from the 'one' side (like `Company`), or on both. Defining it from the 'one' side hides the foreign key from your class, which keeps the model minimal. Defining it from the 'many' side gives you the foreign key as a field you can read and filter on directly.
 
 ## Defining the relationship
 
@@ -8423,7 +8423,7 @@ https://docs.serverpod.dev/concepts/data-and-the-database/database/relations/man
 
 Many-to-many (n:m) relationships describe a scenario where multiple records from a table can relate to multiple records in another table. An example of this would be the relationship between students and courses, where a single student can enroll in multiple courses, and a single course can have multiple students.
 
-Serverpod models these relationships with a separate model you define, called a junction table, that records the relation: neither table references the other directly, and the junction table holds the foreign keys of both.
+Serverpod models these relationships with a separate model you define, called a junction table, that records the relation. Neither table references the other directly, and the junction table holds the foreign keys of both.
 
 ## When to use a junction table
 
@@ -8641,7 +8641,7 @@ https://docs.serverpod.dev/concepts/data-and-the-database/database/relations/def
 
 The database checks a foreign key at the end of every statement. Insert a child row before its parent exists and that statement fails, even when the parent is inserted a line later in the same transaction. Marking the relation as deferrable moves the check to the end of the transaction, so the rows only need to line up by the time it commits.
 
-This is what makes circular references between two tables writable: with a per-statement check, neither row can be written first.
+This is what makes circular references between two tables writable. With a per-statement check, neither row can be written first.
 
 ## Declare a deferrable relation
 
@@ -8716,7 +8716,7 @@ On SQLite the `deferConstraints` setting defers every foreign key check in the t
 
 https://docs.serverpod.dev/concepts/data-and-the-database/database/relations/modules
 
-Serverpod [modules](https://docs.serverpod.dev/concepts/server-fundamentals/modules.md) usually come with predefined tables and data structures. Sometimes it can be useful to extend them with your data structures by creating a relation to the module tables. Relations to modules come with a restriction: you do not own the module's table definition, so you cannot change its structure.
+Serverpod [modules](https://docs.serverpod.dev/concepts/server-fundamentals/modules.md) usually come with predefined tables and data structures. Sometimes it can be useful to extend them with your data structures by creating a relation to the module tables. Relations to modules come with a restriction. You do not own the module's table definition, so you cannot change its structure.
 
 Since you do not directly control the models inside the modules, it is recommended to create a so-called "bridge" table linking the module's model to your own. This is set up the same way as a normal [one-to-one](https://docs.serverpod.dev/concepts/data-and-the-database/database/relations/one-to-one.md) relation. For example, to attach your own profile data to the signed-in user from the [authentication module](https://docs.serverpod.dev/concepts/authentication/basics.md):
 
@@ -8899,7 +8899,7 @@ For each call to includeList (nested or not) the Serverpod Framework will perfor
 
 ### Filter and sort
 
-When working with large datasets, it's often necessary to [filter](https://docs.serverpod.dev/concepts/data-and-the-database/database/filtering.md) and [sort](https://docs.serverpod.dev/concepts/data-and-the-database/database/sorting.md) the records to retrieve the most relevant data. Serverpod offers methods to refine the included list of related objects:
+When working with large datasets, it's often necessary to [filter](https://docs.serverpod.dev/concepts/data-and-the-database/database/filtering.md) and [sort](https://docs.serverpod.dev/concepts/data-and-the-database/database/sorting.md) the records to retrieve the most relevant data. Serverpod offers methods to refine the included list of related objects.
 
 #### Filter
 
@@ -8954,13 +8954,13 @@ var company = await Company.db.findById(
 );
 ```
 
-The example above retrieves the next 10 employees starting from the 11th record:
+The example above retrieves the next 10 employees starting from the 11th record.
 
 Combined, these methods let you query, filter, and sort relational data efficiently.
 
 ## Attach and detach relations
 
-Managing relationships between tables is a common task. Serverpod provides methods to link (attach) and unlink (detach) related records:
+Managing relationships between tables is a common task. Serverpod provides methods to link (attach) and unlink (detach) related records.
 
 ### Attach single row
 
@@ -9016,7 +9016,7 @@ The detach method is also required to have the related nested object set if you 
 
 https://docs.serverpod.dev/concepts/data-and-the-database/database/vector-and-geography-fields
 
-Serverpod supports two families of specialized field types backed by PostgreSQL extensions: vector fields for high-dimensional embeddings (via pgvector) and geography fields for geospatial data (via PostGIS). Column types, JSON encodings, and SQLite storage are listed in [Field types](https://docs.serverpod.dev/concepts/data-and-the-database/models/field-types.md).
+Serverpod supports two families of specialized field types, both backed by PostgreSQL extensions. Vector fields hold high-dimensional embeddings (via pgvector), and geography fields hold geospatial data (via PostGIS). Column types, JSON encodings, and SQLite storage are listed in [Field types](https://docs.serverpod.dev/concepts/data-and-the-database/models/field-types.md).
 
 ## Vector fields
 
@@ -9132,7 +9132,7 @@ print(sparse.toList()); // [1.5, 0.0, 0.0, 2.5]
 
 ## Geography fields
 
-Geography types are used for storing geospatial data on the surface of the Earth. They are stored as PostGIS geography columns in PostgreSQL using the WGS 84 coordinate system (SRID 4326), which is the standard used by GPS. The SRID is fixed to `4326`, available in Dart as `Geography.defaultSrid`; configuring a different SRID per column is not yet supported.
+Geography types are used for storing geospatial data on the surface of the Earth. They are stored as PostGIS geography columns in PostgreSQL using the WGS 84 coordinate system (SRID 4326), which is the standard used by GPS. The SRID is fixed to `4326`, available in Dart as `Geography.defaultSrid`. You can't configure a different SRID per column.
 
 Like other fields, geography fields can be made optional by appending `?` to the type, for example `location: GeographyPoint?`.
 
@@ -9337,7 +9337,7 @@ indexes:
     type: brin
 ```
 
-If no type is specified, the default is `btree`. All [Postgres index types](https://www.postgresql.org/docs/current/indexes-types.html) are supported: `btree`, `hash`, `gist`, `spgist`, `gin`, and `brin`.
+If no type is specified, the default is `btree`. All [Postgres index types](https://www.postgresql.org/docs/current/indexes-types.html) are supported (`btree`, `hash`, `gist`, `spgist`, `gin`, and `brin`).
 
 :::info
 Index types other than `btree` are Postgres-only, including the GIN, vector, and geography indexes described below. On SQLite, indexes declared with other types are skipped when a migration is created, and a warning is logged.
@@ -9388,7 +9388,7 @@ indexes:
 | `trgmOps`      | Trigram matching on `String` fields                | `like` and `ilike` filters, and similarity searches in raw SQL  |
 
 :::tip
-If you only need containment queries (`@>`), use `jsonbPathOps`: it produces a smaller and faster index than the default `jsonbOps`.
+If you only need containment queries (`@>`), use `jsonbPathOps`, because it produces a smaller and faster index than the default `jsonbOps`.
 :::
 
 For details on configuring JSONB storage on your model fields, see [Storing serializable fields as JSONB](https://docs.serverpod.dev/concepts/data-and-the-database/database/tables.md#storing-serializable-fields-as-jsonb).
@@ -9457,8 +9457,8 @@ indexes:
 
 Available HNSW parameters:
 
-- `m`: Maximum number of bidirectional links for each node (default: 16)
-- `ef_construction`: Size of the dynamic candidate list (default: 64)
+- `m`: Maximum number of bidirectional links for each node (defaults to 16)
+- `ef_construction`: Size of the dynamic candidate list (defaults to 64)
 
 Serverpod validates that `ef_construction` is at least `2 * m`, and rejects the model file otherwise.
 
@@ -9483,7 +9483,7 @@ indexes:
 
 Available IVFFLAT parameters:
 
-- `lists`: Number of inverted lists (default: 100)
+- `lists`: Number of inverted lists (defaults to 100)
 
 ### Distance functions
 
@@ -9586,7 +9586,7 @@ var result = await session.db.transaction((transaction) async {
 In the example we insert a company and an employee in the same transaction. If any of the operations fail, the entire transaction will be rolled back and no changes will be made to the database. If the transaction is successful, the return value will be `true`.
 
 :::tip
-The Serverpod test tools use this rollback behavior to isolate test cases: by default, each test runs inside a transaction that is rolled back when the test ends. See [rollback configuration](https://docs.serverpod.dev/concepts/testing/configuration.md#rollbackdatabase) in the testing docs.
+The Serverpod test tools use this rollback behavior to isolate test cases. By default, each test runs inside a transaction that is rolled back when the test ends. See [rollback configuration](https://docs.serverpod.dev/concepts/testing/configuration.md#rollbackdatabase) in the testing docs.
 :::
 
 ## Cancel a transaction
@@ -10299,7 +10299,7 @@ $ dart run bin/main.dart --apply-repair-migration
 
 **Check the flag name when migrations do not apply.** The flag is `--apply-migrations`, plural. Passing the singular `--apply-migration` fails to parse, so Serverpod logs `Failed to parse command line arguments. Using default values.` and falls back to defaults. Migrations are not applied, and any other flags on the same command are dropped as well. If migrations are not running, check the flag spelling first.
 
-**Deleting a migration does not undo it.** Removing a migration directory does not roll the schema back. To undo a migration, create a repair migration targeting the version you want to return to and apply it, as described in [Rolling back migrations](#rolling-back-migrations). Only the schema is reverted; data is not.
+**Deleting a migration does not undo it.** Removing a migration directory does not roll the schema back. To undo a migration, create a repair migration targeting the version you want to return to and apply it, as described in [Rolling back migrations](#rolling-back-migrations). Only the schema is reverted, not the data.
 
 ## Related
 
@@ -10311,7 +10311,7 @@ $ dart run bin/main.dart --apply-repair-migration
 
 https://docs.serverpod.dev/concepts/data-and-the-database/database/connection
 
-The connection details and password for the database live in the `config` directory of your server package, and Serverpod connects using them when the server starts. For local development, no setup is needed by default: the server runs an [embedded PostgreSQL](https://docs.serverpod.dev/concepts/data-and-the-database/database/embedded-postgres.md) and manages it for you. This page is for connecting to a database you run yourself: a local or Docker Postgres, a remote server, or a managed instance such as Cloud SQL or RDS.
+The connection details and password for the database live in the `config` directory of your server package, and Serverpod connects using them when the server starts. For local development, no setup is needed by default. The server runs an [embedded PostgreSQL](https://docs.serverpod.dev/concepts/data-and-the-database/database/embedded-postgres.md) and manages it for you. This page is for connecting to a database you run yourself, such as a local or Docker Postgres, a remote server, or a managed instance like Cloud SQL or RDS.
 
 ## Connection details
 
@@ -10334,7 +10334,7 @@ The `name` refers to the database name, `host` is the domain name or IP address 
 By default, Postgres listens on port 5432. Serverpod's development setups use port 8090 to avoid conflicts. If you host your own instance, double-check that the correct port is specified in your configuration files.
 :::
 
-SQLite projects need no connection details beyond a file path, and no password; see [Database backends](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md#database-backends) for choosing and configuring a backend.
+SQLite projects need no connection details beyond a file path, and no password. See [Database backends](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md#database-backends) for choosing and configuring a backend.
 
 ### Configure search paths
 
@@ -10391,7 +10391,7 @@ development:
 
 ## The development database
 
-By default, the development database is an [embedded PostgreSQL](https://docs.serverpod.dev/concepts/data-and-the-database/database/embedded-postgres.md), started and stopped with the server; see [Running your server](https://docs.serverpod.dev/concepts/server-fundamentals/running-your-server.md). Nothing on this page is needed for it.
+By default, the development database is an [embedded PostgreSQL](https://docs.serverpod.dev/concepts/data-and-the-database/database/embedded-postgres.md), started and stopped with the server. See [Running your server](https://docs.serverpod.dev/concepts/server-fundamentals/running-your-server.md). Nothing on this page is needed for it.
 
 Projects set up with the Docker alternative instead run their development database from the server package's `docker-compose.yaml`. To use it in a project configured for the embedded PostgreSQL, first remove `dataPath` from the run mode's configuration. Start the database from the root of the `server` package:
 
@@ -10435,7 +10435,7 @@ To connect to a remote Postgres server (that you have installed on a VPS or VDS)
 You can connect to a Google Cloud SQL Postgres instance in two ways:
 
 1. Setting up the *Public IP Authorized networks* (with your Serverpod server IP) and changing the database host string to the *Cloud SQL public IP*.
-2. Using the *Connection String* if you are hosting your Serverpod server on Google Cloud Run and changing the database host string to the Cloud SQL: `/cloudsql/my-project:server-location:database-name/.s.PGSQL.5432`.
+2. Using the *Connection String* if you are hosting your Serverpod server on Google Cloud Run and changing the database host string to `/cloudsql/my-project:server-location:database-name/.s.PGSQL.5432` for Cloud SQL.
 
 The next step is to update the database password in `passwords.yaml` and the connection details for the desired environment in the `config` folder.
 
@@ -10557,7 +10557,7 @@ await session.db.transaction((transaction) async {
 
 ### Creating custom runtime parameters
 
-Custom parameter groups can be created in one of the following ways:
+Custom parameter groups can be created in one of the following ways.
 
 #### Using `MapRuntimeParameters`
 
@@ -11916,15 +11916,15 @@ When a database exception is not caught inside an endpoint, it follows Serverpod
 
 ## Exception types
 
-| Exception                                     | Subtype of               | When it is thrown                                                                                                                                                                                                                                                         |
-| --------------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `DatabaseException`                           | `Exception`              | The base type for database exceptions. Catch this when you want one handler for any database failure.                                                                                                                                                                     |
-| `DatabaseUnexpectedResultException`           | `DatabaseException`      | A single-row operation did not affect exactly one row: `insertRow` returned a different number of rows, or `updateRow`, `updateById`, or `deleteRow` matched no row. `upsertRow` returns `null` instead when the existing row doesn't match its `updateWhere` expression. |
-| `DatabaseQueryException`                      | `DatabaseException`      | The database rejected a query. Carries the adapter's error details, see below.                                                                                                                                                                                            |
-| `DatabaseUniqueViolationException`            | `DatabaseQueryException` | A write violated a unique index or primary key.                                                                                                                                                                                                                           |
-| `DatabaseForeignKeyViolationException`        | `DatabaseQueryException` | A write violated a foreign key constraint, including at commit for [deferrable constraints](https://docs.serverpod.dev/concepts/data-and-the-database/database/relations/deferrable-constraints.md).                                                                      |
-| `SqliteDatabaseLockedException`               | `DatabaseQueryException` | SQLite could not acquire a lock, typically because a query ran without the `transaction` of an already active transaction, or two transactions ran concurrently.                                                                                                          |
-| `SqliteMigrationForeignKeyViolationException` | `DatabaseException`      | A SQLite foreign key integrity check after migrations found one or more violating rows.                                                                                                                                                                                   |
+| Exception                                     | Subtype of               | When it is thrown                                                                                                                                                                                                                                                                |
+| --------------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DatabaseException`                           | `Exception`              | The base type for database exceptions. Catch this when you want one handler for any database failure.                                                                                                                                                                            |
+| `DatabaseUnexpectedResultException`           | `DatabaseException`      | A single-row operation did not affect exactly one row. Either `insertRow` returned a different number of rows, or `updateRow`, `updateById`, or `deleteRow` matched no row. `upsertRow` returns `null` instead when the existing row doesn't match its `updateWhere` expression. |
+| `DatabaseQueryException`                      | `DatabaseException`      | The database rejected a query. Carries the adapter's error details, see below.                                                                                                                                                                                                   |
+| `DatabaseUniqueViolationException`            | `DatabaseQueryException` | A write violated a unique index or primary key.                                                                                                                                                                                                                                  |
+| `DatabaseForeignKeyViolationException`        | `DatabaseQueryException` | A write violated a foreign key constraint, including at commit for [deferrable constraints](https://docs.serverpod.dev/concepts/data-and-the-database/database/relations/deferrable-constraints.md).                                                                             |
+| `SqliteDatabaseLockedException`               | `DatabaseQueryException` | SQLite could not acquire a lock, typically because a query ran without the `transaction` of an already active transaction, or two transactions ran concurrently.                                                                                                                 |
+| `SqliteMigrationForeignKeyViolationException` | `DatabaseException`      | A SQLite foreign key integrity check after migrations found one or more violating rows.                                                                                                                                                                                          |
 
 ## Query exception details
 
@@ -12085,7 +12085,7 @@ Integration tests bring their own database, so there is nothing to install or st
 $ dart test
 ```
 
-The started database server will be held open until the test process exits. Every suite in a test process shares the same database server, but each `withServerpod` group creates a randomly named database of its own on it that will be dropped on teardown. That is where the isolation comes from: groups run in parallel without seeing each other's data or leaving anything behind between runs.
+The started database server will be held open until the test process exits. Every suite in a test process shares the same database server, but each `withServerpod` group creates a randomly named database of its own on it that will be dropped on teardown. That is where the isolation comes from. Groups run in parallel without seeing each other's data or leaving anything behind between runs.
 
 The data directory is not temporary. Like the one for `development`, it stays after the tests, and only the server process is reclaimed when the test process exits. See [Get started with testing](https://docs.serverpod.dev/concepts/testing/get-started.md) for the rest of the setup.
 

@@ -2,7 +2,7 @@
 
 https://docs.serverpod.dev/concepts/data-and-the-database/database/vector-and-geography-fields
 
-Serverpod supports two families of specialized field types backed by PostgreSQL extensions: vector fields for high-dimensional embeddings (via pgvector) and geography fields for geospatial data (via PostGIS). Column types, JSON encodings, and SQLite storage are listed in [Field types](https://docs.serverpod.dev/concepts/data-and-the-database/models/field-types.md).
+Serverpod supports two families of specialized field types, both backed by PostgreSQL extensions. Vector fields hold high-dimensional embeddings (via pgvector), and geography fields hold geospatial data (via PostGIS). Column types, JSON encodings, and SQLite storage are listed in [Field types](https://docs.serverpod.dev/concepts/data-and-the-database/models/field-types.md).
 
 ## Vector fields
 
@@ -118,7 +118,7 @@ print(sparse.toList()); // [1.5, 0.0, 0.0, 2.5]
 
 ## Geography fields
 
-Geography types are used for storing geospatial data on the surface of the Earth. They are stored as PostGIS geography columns in PostgreSQL using the WGS 84 coordinate system (SRID 4326), which is the standard used by GPS. The SRID is fixed to `4326`, available in Dart as `Geography.defaultSrid`; configuring a different SRID per column is not yet supported.
+Geography types are used for storing geospatial data on the surface of the Earth. They are stored as PostGIS geography columns in PostgreSQL using the WGS 84 coordinate system (SRID 4326), which is the standard used by GPS. The SRID is fixed to `4326`, available in Dart as `Geography.defaultSrid`. You can't configure a different SRID per column.
 
 Like other fields, geography fields can be made optional by appending `?` to the type, for example `location: GeographyPoint?`.
 
