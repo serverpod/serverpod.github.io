@@ -2,7 +2,7 @@
 
 https://docs.serverpod.dev/cloud/reference/cli/commands/build
 
-The `scloud build` commands cover the Cloud build stage of a deploy: reading a deployment's build log and managing the secrets the build can use. Build-time errors surface in the build log, not in the runtime logs that `scloud log` fetches.
+The `scloud build` commands cover the Cloud build stage of a deploy. They read a deployment's build log and manage the secrets the build can use. Build-time errors surface in the build log, not in the runtime logs that `scloud log` fetches.
 
 Build secrets cover credentials the build needs and your source code shouldn't carry. See [Private dependencies](https://docs.serverpod.dev/cloud/reference/private-dependencies.md) for the setup that uses them, and [Passwords, secrets, and environment variables](https://docs.serverpod.dev/cloud/concepts/passwords-secrets-env-vars.md) for the values your server reads at runtime.
 

@@ -227,9 +227,9 @@ The command also takes these flags:
 
 The CLI packages your project, uploads it, and waits for the new version to go live. Once the deployment is live, your project is reachable at its default URLs:
 
-- Web: `https://<project-id>.serverpod.space/`
-- API: `https://<project-id>.api.serverpod.space/`
-- Insights: `https://<project-id>.insights.serverpod.space/`
+- **Web:** `https://<project-id>.serverpod.space/`
+- **API:** `https://<project-id>.api.serverpod.space/`
+- **Insights:** `https://<project-id>.insights.serverpod.space/`
 
 To use your own URL instead, see [Custom domains](https://docs.serverpod.dev/cloud/concepts/custom-domains.md).
 
@@ -953,7 +953,7 @@ In the console, select a storage in the **Storage** tab to browse, upload, downl
 ## Limits
 
 - **Storages per project.** The Starter plan includes two and Growth allows up to ten.
-- **Metered usage.** Serverpod Cloud meters three things and bills them by usage: the data you store, the data read out of your storages, and the operations performed on them.
+- **Metered usage.** Serverpod Cloud tracks your usage and bills you for the data you store, the data you read from storage, and the operations you perform.
 - **Going over a cap.** Caps come with the plan, and there is no setting that raises them. When a project goes over one, your server can no longer read or write any storage in the project, and public URLs stop serving. Listing, downloading and deleting keep working from the CLI and the console, so you can clear space.
 - **Getting access back.** Access returns once usage is back under the cap, the month rolls over for a monthly cap, or the project [moves to a plan](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md#change-your-projects-plan) that covers the usage. The check runs about once an hour, so it can take up to an hour. Deleting files helps when stored data is what you went over.
 
@@ -1349,7 +1349,7 @@ By default, your app waits 20 seconds for an endpoint call and 5 seconds for a n
 
 ## Check whether your project is idling
 
-In the console, look under **STATUS** at the top of the project's page:
+In the console, look under **STATUS** at the top of the project's page.
 
 ![The top of a project's page in the Serverpod Cloud console, where the status bar above the tabs shows a moon icon and Idling under STATUS.](https://docs.serverpod.dev/img/cloud-console/project-status.png)
 
@@ -2329,7 +2329,7 @@ Serverpod uses Redis for **distributed caching** and **PubSub** when running acr
 5. On the database page, open **REST API** or **Connect to your database** and note:
    - **Endpoint** (host)
    - **Port**
-   - **Password** (copy it; you will not see it again in full in some views).
+   - **Password** (copy it now, because some views don't show it in full again)
 
 Upstash enables TLS for all databases and does not allow disabling it, so you will set `SERVERPOD_REDIS_REQUIRE_SSL` to `true` below.
 
@@ -3290,8 +3290,8 @@ which begin with the project id.
 
 For example if your project id is 'my-app', then your server can be accessed at:
 
-- Web:      [https://my-app.serverpod.space/](https://my-app.serverpod.space/)
-- API:      [https://my-app.api.serverpod.space/](https://my-app.api.serverpod.space/)
+- **Web:** [https://my-app.serverpod.space/](https://my-app.serverpod.space/)
+- **API:** [https://my-app.api.serverpod.space/](https://my-app.api.serverpod.space/)
 
 ---
 
@@ -3305,7 +3305,7 @@ Two commands write the file. `serverpod cloud launch` creates it on first setup,
 
 ## File location
 
-The file lives in your server package directory, alongside the server's `pubspec.yaml`. In a workspace project, that's the `*_server` package directory; in a single-package project, it's the project root.
+The file lives in your server package directory, alongside the server's `pubspec.yaml`. In a workspace project, that's the `*_server` package directory. In a single-package project, it's the project root.
 
 To find the file for any subsequent command, the CLI searches the starting directory (the current directory, or the value of `--project-dir`) and up to two levels below it. If no `scloud.yaml` is found and the starting directory contains a `pubspec.yaml`, it walks one level up and searches with depth 1. This covers single-package projects where you run commands from a `client/` or `flutter/` subdirectory. Multiple matches throw an ambiguous-search error. With no match, commands that need a project require `-p <project-id>` instead.
 
@@ -3538,7 +3538,7 @@ The required `projectId` field is absent. Add it, or run `serverpod cloud projec
 At path "project.projectId": Expected String, got int
 ```
 
-A field's value is the wrong type. The path tells you which field; the expected and actual types tell you what to change.
+A field's value is the wrong type. The path tells you which field. The expected and actual types tell you what to change.
 
 ### Wrong format for a string-or-list field
 
@@ -3581,11 +3581,11 @@ Every `scloud` invocation follows the same shape:
 scloud [global options] <command> [<subcommand>] [arguments] [options]
 ```
 
-Global options can appear anywhere on the line; `scloud --token foo deploy` and `scloud deploy --token foo` are equivalent. When you run a command from a project directory containing `scloud.yaml`, the project ID is picked up automatically; pass `-p <project-id>` from anywhere else.
+Global options can appear anywhere on the line, so `scloud --token foo deploy` and `scloud deploy --token foo` are equivalent. When you run a command from a project directory containing `scloud.yaml`, the project ID is picked up automatically. From anywhere else, pass `-p <project-id>`.
 
 ## Global options
 
-A small set of options applies to every command: authentication (`--token`), project selection (`-p` / `--project`), output verbosity (`-v` / `--verbose`), and analytics (`-a` / `--analytics`). The full list, including timeouts and config-file overrides, lives on the [Global options](https://docs.serverpod.dev/cloud/reference/cli/global_options.md) page.
+A small set of options applies to every command. They cover authentication (`--token`), project selection (`-p` / `--project`), output verbosity (`-v` / `--verbose`), and analytics (`-a` / `--analytics`). The full list, including timeouts and config-file overrides, lives on the [Global options](https://docs.serverpod.dev/cloud/reference/cli/global_options.md) page.
 
 ## Environment variables
 
@@ -3600,13 +3600,13 @@ The full list is on the [CLI environment variables](https://docs.serverpod.dev/c
 
 Command pages describe *what* a command does. For the *why* and *when*, the concept pages are the home:
 
-- Deploying, validating, rolling back: [Deployments](https://docs.serverpod.dev/cloud/concepts/deployments.md).
-- Pre- and post-deploy automation: [Deployment hooks](https://docs.serverpod.dev/cloud/concepts/deployment-hooks.md).
-- Runtime and build logs: [Logs](https://docs.serverpod.dev/cloud/concepts/logs.md).
-- Default and custom domains: [Custom domains](https://docs.serverpod.dev/cloud/concepts/custom-domains.md).
-- Managed PostgreSQL: [Database](https://docs.serverpod.dev/cloud/concepts/database.md).
-- Sensitive values and runtime config: [Passwords, secrets, and environment variables](https://docs.serverpod.dev/cloud/concepts/passwords-secrets-env-vars.md).
-- CI and headless authentication: [Personal access tokens](https://docs.serverpod.dev/cloud/concepts/personal-access-tokens.md).
+- **Deploying, validating, and rolling back:** [Deployments](https://docs.serverpod.dev/cloud/concepts/deployments.md).
+- **Pre- and post-deploy automation:** [Deployment hooks](https://docs.serverpod.dev/cloud/concepts/deployment-hooks.md).
+- **Runtime and build logs:** [Logs](https://docs.serverpod.dev/cloud/concepts/logs.md).
+- **Default and custom domains:** [Custom domains](https://docs.serverpod.dev/cloud/concepts/custom-domains.md).
+- **Managed PostgreSQL:** [Database](https://docs.serverpod.dev/cloud/concepts/database.md).
+- **Sensitive values and runtime config:** [Passwords, secrets, and environment variables](https://docs.serverpod.dev/cloud/concepts/passwords-secrets-env-vars.md).
+- **CI and headless authentication:** [Personal access tokens](https://docs.serverpod.dev/cloud/concepts/personal-access-tokens.md).
 
 ## How this reference is organized
 
@@ -4213,7 +4213,7 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 
 https://docs.serverpod.dev/cloud/reference/cli/commands/auth
 
-`scloud auth` manages your login session: log in to Serverpod Cloud, log out, and revoke other sessions or tokens. Most `scloud` commands authenticate against the cloud API, so you need to be logged in (or pass a token) to do anything that touches your projects.
+The `scloud auth` command manages your login session. It logs you in to Serverpod Cloud, logs you out, and revokes other sessions or tokens. Most `scloud` commands authenticate against the cloud API, so you need to be logged in (or pass a token) to do anything that touches your projects.
 
 For long-lived authentication (CI pipelines, scripts), see [Personal access tokens](https://docs.serverpod.dev/cloud/concepts/personal-access-tokens.md), which covers token creation, the `SERVERPOD_CLOUD_TOKEN` environment variable, and the `--token` flag.
 
@@ -4401,7 +4401,7 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 
 https://docs.serverpod.dev/cloud/reference/cli/commands/build
 
-The `scloud build` commands cover the Cloud build stage of a deploy: reading a deployment's build log and managing the secrets the build can use. Build-time errors surface in the build log, not in the runtime logs that `scloud log` fetches.
+The `scloud build` commands cover the Cloud build stage of a deploy. They read a deployment's build log and manage the secrets the build can use. Build-time errors surface in the build log, not in the runtime logs that `scloud log` fetches.
 
 Build secrets cover credentials the build needs and your source code shouldn't carry. See [Private dependencies](https://docs.serverpod.dev/cloud/reference/private-dependencies.md) for the setup that uses them, and [Passwords, secrets, and environment variables](https://docs.serverpod.dev/cloud/concepts/passwords-secrets-env-vars.md) for the values your server reads at runtime.
 
@@ -4541,7 +4541,7 @@ https://docs.serverpod.dev/cloud/reference/cli/commands/completion
 
 As an `scloud` user, you can enable command line completion in most shells.
 
-Two completion tools are supported: Completely and Carapace.
+Two completion tools are supported, Completely and Carapace.
 
 Completely is easier to set up for the end user, but only has direct support for bash and zsh. See [Completely on GitHub](https://github.com/bashly-framework/completely).
 
@@ -4557,9 +4557,7 @@ Run:
 scloud completion install -t completely
 ```
 
-This will write the completions script to this location, where bash picks it up
-automatically on start:
-`~/.local/share/bash-completion/completions/scloud.bash`
+This writes the completions script to `~/.local/share/bash-completion/completions/scloud.bash`, where bash picks it up automatically on start.
 
 In order to update the completions in the current bash shell, run:
 
@@ -4575,7 +4573,7 @@ Run the same as for bash:
 scloud completion install -t completely
 ```
 
-Then set up bash completions for your Zsh:
+Then set up bash completions for your Zsh.
 
 If you use Oh-My-Zsh, bash completions are already enabled.
 Otherwise, enable them by adding the following to your `~/.zshrc`
@@ -4609,17 +4607,16 @@ For other environments, see the [Carapace install guide](https://carapace-sh.git
 
 #### Enable Carapace completion for scloud
 
-Run the following once for the current shell,
-or add to your shell startup script:
+Run the following once for the current shell, or add it to your shell startup script.
 
-Bash:
+**Bash:**
 
 ```bash
 scloud completion install -t carapace
 source <(carapace scloud)
 ```
 
-Zsh:
+**Zsh:**
 
 ```zsh
 scloud completion install -t carapace
@@ -4697,7 +4694,7 @@ Run "scloud help" to see global options.
 
 https://docs.serverpod.dev/cloud/reference/cli/commands/db
 
-`scloud db` manages your project's database directly: print connection details, create and reset database users for `psql` or GUI clients, and wipe the database during development. These operations are independent of how your server connects (the server's credentials are injected by Cloud separately).
+The `scloud db` command manages your project's database directly. It prints connection details, creates and resets database users for `psql` or GUI clients, and wipes the database during development. These operations are independent of how your server connects (the server's credentials are injected by Cloud separately).
 
 See [Database](https://docs.serverpod.dev/cloud/concepts/database.md) for the model, common operations, and security notes around direct access.
 
@@ -5120,7 +5117,7 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 
 https://docs.serverpod.dev/cloud/reference/cli/commands/help
 
-`scloud help` lists every available command with a short description. Run `scloud help <command>` to drill into one command's arguments and examples; every command also accepts `--help` directly.
+`scloud help` lists every available command with a short description. Run `scloud help <command>` to drill into one command's arguments and examples. Every command also accepts `--help` directly.
 
 For options that apply to every command, see [Global options](https://docs.serverpod.dev/cloud/reference/cli/global_options.md).
 
@@ -5738,7 +5735,7 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 
 https://docs.serverpod.dev/cloud/reference/cli/commands/settings
 
-`scloud settings` manages local CLI preferences stored on your machine. The settings persist across commands and only affect this CLI installation; they don't change anything about your Cloud projects. The current setting toggles whether the CLI sends analytics.
+`scloud settings` manages local CLI preferences stored on your machine. The settings persist across commands and only affect this CLI installation. They don't change anything about your Cloud projects. The current setting toggles whether the CLI sends analytics.
 
 ## Usage
 
@@ -5862,7 +5859,7 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 
 https://docs.serverpod.dev/cloud/reference/cli/commands/status
 
-`scloud status live` shows the live state of your deployed project: whether the service is up, how many podlets (the server instances running your deployment) are ready, which deployment is serving, and whether a new one is rolling in. Use it as the first check after a deploy or when the service misbehaves.
+The `scloud status live` command shows the live state of your deployed project. It reports whether the service is up, how many podlets (the server instances running your deployment) are ready, which deployment is serving, and whether a new one is rolling in. Use it as the first check after a deploy or when the service misbehaves.
 
 A project that has [scaled to zero](https://docs.serverpod.dev/cloud/concepts/scale-to-zero.md) shows `☾ Idling` and no podlet count. While it wakes up, it shows `◐ Starting`.
 
@@ -6236,7 +6233,7 @@ See the full documentation at: https://docs.serverpod.dev/cloud/reference/cli/co
 
 https://docs.serverpod.dev/cloud/reference/cli/commands/variable
 
-`scloud variable` manages environment variables in two tiers: plaintext variables for non-sensitive configuration (URLs, feature flags, log levels), and secrets, which are encrypted and shown masked. The `--secret` flag on `set` stores a value in the secret tier. For values your Serverpod code reads through `getPassword()`, use `scloud password` instead.
+The `scloud variable` command manages environment variables in two tiers. Plaintext variables hold non-sensitive configuration (URLs, feature flags, log levels), and secrets are encrypted and shown masked. The `--secret` flag on `set` stores a value in the secret tier. For values your Serverpod code reads through `getPassword()`, use `scloud password` instead.
 
 See [Passwords, secrets, and environment variables](https://docs.serverpod.dev/cloud/concepts/passwords-secrets-env-vars.md) for the tier comparison, naming rules, and size limits.
 

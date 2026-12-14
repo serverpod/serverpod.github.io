@@ -28,5 +28,5 @@ which begin with the project id.
 
 For example if your project id is 'my-app', then your server can be accessed at:
 
-- Web:      [https://my-app.serverpod.space/](https://my-app.serverpod.space/)
-- API:      [https://my-app.api.serverpod.space/](https://my-app.api.serverpod.space/)
+- **Web:** [https://my-app.serverpod.space/](https://my-app.serverpod.space/)
+- **API:** [https://my-app.api.serverpod.space/](https://my-app.api.serverpod.space/)

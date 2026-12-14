@@ -4,7 +4,7 @@ https://docs.serverpod.dev/cloud/reference/cli/commands/completion
 
 As an `scloud` user, you can enable command line completion in most shells.
 
-Two completion tools are supported: Completely and Carapace.
+Two completion tools are supported, Completely and Carapace.
 
 Completely is easier to set up for the end user, but only has direct support for bash and zsh. See [Completely on GitHub](https://github.com/bashly-framework/completely).
 
@@ -20,9 +20,7 @@ Run:
 scloud completion install -t completely
 ```
 
-This will write the completions script to this location, where bash picks it up
-automatically on start:
-`~/.local/share/bash-completion/completions/scloud.bash`
+This writes the completions script to `~/.local/share/bash-completion/completions/scloud.bash`, where bash picks it up automatically on start.
 
 In order to update the completions in the current bash shell, run:
 
@@ -38,7 +36,7 @@ Run the same as for bash:
 scloud completion install -t completely
 ```
 
-Then set up bash completions for your Zsh:
+Then set up bash completions for your Zsh.
 
 If you use Oh-My-Zsh, bash completions are already enabled.
 Otherwise, enable them by adding the following to your `~/.zshrc`
@@ -72,17 +70,16 @@ For other environments, see the [Carapace install guide](https://carapace-sh.git
 
 #### Enable Carapace completion for scloud
 
-Run the following once for the current shell,
-or add to your shell startup script:
+Run the following once for the current shell, or add it to your shell startup script.
 
-Bash:
+**Bash:**
 
 ```bash
 scloud completion install -t carapace
 source <(carapace scloud)
 ```
 
-Zsh:
+**Zsh:**
 
 ```zsh
 scloud completion install -t carapace
