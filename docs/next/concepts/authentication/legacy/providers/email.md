@@ -82,7 +82,7 @@ The package includes both methods for creating a custom email sign-in form and a
 
 ### Modal example
 
-The triggered modal will look like this:
+The triggered modal looks like this.
 
 ![SignInWithEmailDialog](https://docs.serverpod.dev/img/authentication/providers/email/2-auth-email-dialog.png)
 

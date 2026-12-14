@@ -4,7 +4,7 @@ https://docs.serverpod.dev/next/concepts/authentication/ui-components
 
 This is unreleased documentation for Serverpod Next version. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/concepts/authentication/ui-components.md).
 
-The authentication module ships with UI components and controllers for building sign-in interfaces. This page covers the all-in-one `SignInWidget`: how to control which providers it shows, how to style its buttons, and how to translate its texts. Each provider also has its own widgets and controllers for building a custom UI, covered on the provider pages.
+The authentication module ships with UI components and controllers for building sign-in interfaces. This page covers how to control which providers the all-in-one `SignInWidget` shows, how to style its buttons, and how to translate its texts. Each provider also has its own widgets and controllers for building a custom UI, covered on the provider pages.
 
 ## SignInWidget
 
@@ -110,11 +110,11 @@ For all options of each provider widget, see the provider's customizations page,
 All text shown by the authentication widgets is in English by default. To replace it, wrap `SignInWidget`, or any individual provider widget, in a `SignInLocalizationProvider` and pass the text objects for the parts you want to translate:
 
 - `BasicSignInTexts` for the shared messages and dividers.
-- `EmailWithOtpSignInTexts` for the email sign-in screens: requesting and verifying the code, and creating an account.
+- `EmailWithOtpSignInTexts` for the email sign-in screens, which cover requesting and verifying the code, and creating an account.
 - `EmailSignInTexts` for the email field, password reset, and the terms and privacy labels, and for the screens of password-only sign-in.
 - `VerificationCodeTexts` for the button that resends a code.
 - `PasswordRequirementTexts` for the labels of the built-in password requirement widgets.
-- One text object per provider for the sign-in buttons: `AppleSignInTexts`, `GoogleSignInTexts`, `GitHubSignInTexts`, `MicrosoftSignInTexts`, `FacebookSignInTexts`, and `AnonymousSignInTexts`.
+- One text object per provider for the sign-in buttons (`AppleSignInTexts`, `GoogleSignInTexts`, `GitHubSignInTexts`, `MicrosoftSignInTexts`, `FacebookSignInTexts`, and `AnonymousSignInTexts`).
 
 :::note
 The Firebase provider has no texts because it only supplies a controller rather than a finished UI.

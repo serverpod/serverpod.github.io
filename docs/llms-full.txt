@@ -12201,7 +12201,7 @@ https://docs.serverpod.dev/concepts/authentication/setup
 
 Serverpod comes with built-in user management and authentication. It is possible to build a [custom authentication implementation](https://docs.serverpod.dev/concepts/authentication/custom-overrides.md), but the recommended way to authenticate users is to use the `serverpod_auth_idp` module. The module lets users sign in through identity providers. An identity provider is a service that verifies who the user is, such as email with password, Google, or Apple. The module also handles basic user information, such as user names and profile pictures.
 
-This page walks through the manual setup: install the module on the server, the client, and the app, then wire up the sign-in UI. New projects created with `serverpod create` already include this setup. For that path, see [Get started](https://docs.serverpod.dev/concepts/authentication/get-started.md).
+This page walks through the manual setup. You install the module on the server, the client, and the app, then wire up the sign-in UI. New projects created with `serverpod create` already include this setup. For that path, see [Get started](https://docs.serverpod.dev/concepts/authentication/get-started.md).
 
 ![Sign-in with Serverpod](https://docs.serverpod.dev/img/authentication/sign-in-widget-device.png)
 
@@ -12703,7 +12703,7 @@ A scope is identified by its string name only. If two scope constants share the 
 
 When an endpoint lists multiple scopes in `requiredScopes`, the user must have all of them. Serverpod evaluates scopes with AND logic. There is no OR matching and no scope hierarchy.
 
-Consider a user management feature with two admin endpoints: one for aggregated user analytics and one for editing user data. Not every admin should be able to modify users, so the endpoints require different scope combinations:
+Consider a user management feature with two admin endpoints, one for aggregated user analytics and one for editing user data. Not every admin should be able to modify users, so the endpoints require different scope combinations:
 
 ```dart
 class UserAnalyticsEndpoint extends Endpoint {
@@ -12830,7 +12830,7 @@ The listener is triggered whenever the user's sign-in state changes.
 
 ### Validate the session and handle expiry
 
-Serverpod refreshes tokens automatically while the user stays signed in, so most apps never handle tokens directly. Expiry becomes visible only when the refresh token itself has expired or been revoked: the client can no longer refresh, and the stored session is no longer valid.
+Serverpod refreshes tokens automatically while the user stays signed in, so most apps never handle tokens directly. Expiry becomes visible only when the refresh token itself has expired or been revoked. At that point, the client can no longer refresh, and the stored session is no longer valid.
 
 Call `validateAuthentication` to check the current session against the server and sign the user out if it is no longer valid:
 
@@ -13145,7 +13145,7 @@ final additionalInfo = await MyDomainData.db.findFirstRow(
 
 ## Merging accounts
 
-When a user adds a sign-in method that already belongs to a different account, the two accounts have to become one. Serverpod does not merge them on its own: you decide when to offer the merge, and run it once the user accepts.
+When a user adds a sign-in method that already belongs to a different account, the two accounts have to become one. Serverpod does not merge them on its own. You decide when to offer the merge, and run it once the user accepts.
 
 A merge runs as an ordered list of hooks (declared in `mergeHooks`). All hooks run inside one transaction, so a failure at any step leaves both accounts untouched. By default, `AccountMergeConfig` fills the list with these hooks:
 
@@ -22352,7 +22352,7 @@ The `ServerSideSessionsTokenManager` needs no extra configuration in your app. T
 
 https://docs.serverpod.dev/concepts/authentication/ui-components
 
-The authentication module ships with UI components and controllers for building sign-in interfaces. This page covers the all-in-one `SignInWidget`: how to control which providers it shows, how to style its buttons, and how to translate its texts. Each provider also has its own widgets and controllers for building a custom UI, covered on the provider pages.
+The authentication module ships with UI components and controllers for building sign-in interfaces. This page covers how to control which providers the all-in-one `SignInWidget` shows, how to style its buttons, and how to translate its texts. Each provider also has its own widgets and controllers for building a custom UI, covered on the provider pages.
 
 ## SignInWidget
 
@@ -22458,11 +22458,11 @@ For all options of each provider widget, see the provider's customizations page,
 All text shown by the authentication widgets is in English by default. To replace it, wrap `SignInWidget`, or any individual provider widget, in a `SignInLocalizationProvider` and pass the text objects for the parts you want to translate:
 
 - `BasicSignInTexts` for the shared messages and dividers.
-- `EmailWithOtpSignInTexts` for the email sign-in screens: requesting and verifying the code, and creating an account.
+- `EmailWithOtpSignInTexts` for the email sign-in screens, which cover requesting and verifying the code, and creating an account.
 - `EmailSignInTexts` for the email field, password reset, and the terms and privacy labels, and for the screens of password-only sign-in.
 - `VerificationCodeTexts` for the button that resends a code.
 - `PasswordRequirementTexts` for the labels of the built-in password requirement widgets.
-- One text object per provider for the sign-in buttons: `AppleSignInTexts`, `GoogleSignInTexts`, `GitHubSignInTexts`, `MicrosoftSignInTexts`, `FacebookSignInTexts`, and `AnonymousSignInTexts`.
+- One text object per provider for the sign-in buttons (`AppleSignInTexts`, `GoogleSignInTexts`, `GitHubSignInTexts`, `MicrosoftSignInTexts`, `FacebookSignInTexts`, and `AnonymousSignInTexts`).
 
 :::note
 The Firebase provider has no texts because it only supplies a controller rather than a finished UI.
@@ -22648,7 +22648,7 @@ final profile = await client.modules.serverpod_auth_core.userProfileInfo.get();
 
 ### Restrict who can edit
 
-The built-in endpoint always acts on the signed-in user, so any signed-in user can edit their own photo. To add your own rules, override the method on your endpoint class. The legacy `serverpod_auth` module had a `userCanEditUserImage` flag for this; `serverpod_auth_idp` does not.
+The built-in endpoint always acts on the signed-in user, so any signed-in user can edit their own photo. To add your own rules, override the method on your endpoint class. The legacy `serverpod_auth` module had a `userCanEditUserImage` flag for this, but `serverpod_auth_idp` does not.
 
 ```dart
 class UserProfileEndpoint extends UserProfileEditBaseEndpoint {
@@ -22793,7 +22793,7 @@ pod.initializeAuthServices(
 
 The `defaultUserImageGenerator` function produces a solid-colored square with the first letter of the user name. It looks circular when you display it in a circular widget such as `CircleAvatar`.
 
-The server automatically validates and optimizes uploads: it decodes bytes (must be a valid image), square-crops to `userImageSize`, re-encodes as JPG or PNG per config, and stores the file in public storage.
+The server automatically validates and optimizes uploads. It decodes bytes (must be a valid image), square-crops to `userImageSize`, re-encodes as JPG or PNG per config, and stores the file in public storage.
 
 Recommended checks in the app (not enforced by the server):
 
@@ -23006,14 +23006,14 @@ The server accepts the login, but the Flutter app cannot save the session.
 
 https://docs.serverpod.dev/concepts/authentication/web-authentication
 
-Browsers have no secure storage: anything kept in `localStorage`, `sessionStorage`, or IndexedDB is readable by any JavaScript running on the page, so a single XSS vulnerability can steal a signed-in user's token and replay it from anywhere. Serverpod's cookie mode keeps web tokens in `httpOnly` cookies instead, which scripts cannot read. Cookie mode is opt-in and recommended for any app with signed-in users on the web.
+Browsers have no secure storage. Anything kept in `localStorage`, `sessionStorage`, or IndexedDB is readable by any JavaScript running on the page, so a single XSS vulnerability can steal a signed-in user's token and replay it from anywhere. Serverpod's cookie mode keeps web tokens in `httpOnly` cookies instead, which scripts cannot read. Cookie mode is opt-in and recommended for any app with signed-in users on the web.
 
-Native and desktop apps are unaffected: they keep their tokens in secure OS storage (such as the Keychain) and need no changes.
+Native and desktop apps are unaffected. They keep their tokens in secure OS storage (such as the Keychain) and need no changes.
 
 ## Before you start
 
 - A Serverpod project with the [authentication module](https://docs.serverpod.dev/concepts/authentication/setup.md) enabled.
-- Your app served over `https` in production. Auth cookies are marked `Secure` by default; relax this only for `http://localhost` during development.
+- Your app served over `https` in production. Auth cookies are marked `Secure` by default. Relax this only for `http://localhost` during development.
 
 ## Configure the server
 
@@ -23026,20 +23026,20 @@ allowedOrigins:
   - https://app.example.com
 ```
 
-For local development, use `secure: false` in `config/development.yaml` so the cookie is sent over `http://localhost`. The section must contain at least one field: an `authCookie:` key with no children is read as unset, and cookie auth stays off.
+For local development, use `secure: false` in `config/development.yaml` so the cookie is sent over `http://localhost`. The section must contain at least one field. An `authCookie:` key with no children is read as unset, and cookie auth stays off.
 
-`allowedOrigins` is required when `authCookie` is set: it backs the CSRF origin checks and credentialed CORS, which cannot use a wildcard origin. List every browser origin that calls your server. With cookie auth enabled, browsers on origins that are not in the list lose cross-origin access, including to public endpoints.
+The `allowedOrigins` list is required when `authCookie` is set. It backs the CSRF origin checks and credentialed CORS, which cannot use a wildcard origin. List every browser origin that calls your server. With cookie auth enabled, browsers on origins that are not in the list lose cross-origin access, including to public endpoints.
 
 Each field and its default:
 
-| Field         | Default          | Purpose                                                     |
-| ------------- | ---------------- | ----------------------------------------------------------- |
-| `name`        | `serverpod_auth` | Name of the auth cookie.                                    |
-| `refreshName` | `<name>_refresh` | Name of the JWT refresh cookie.                             |
-| `domain`      | host-only        | Set to `example.com` to share the cookie across subdomains. |
-| `path`        | `/`              | Cookie path; also the base path behind a reverse proxy.     |
-| `secure`      | `true`           | Set to `false` only for `http://localhost` development.     |
-| `sameSite`    | `lax`            | `lax`, `strict`, or `none` (`none` requires `secure`).      |
+| Field         | Default          | Purpose                                                          |
+| ------------- | ---------------- | ---------------------------------------------------------------- |
+| `name`        | `serverpod_auth` | Name of the auth cookie.                                         |
+| `refreshName` | `<name>_refresh` | Name of the JWT refresh cookie.                                  |
+| `domain`      | host-only        | Set to `example.com` to share the cookie across subdomains.      |
+| `path`        | `/`              | Cookie path, which is also the base path behind a reverse proxy. |
+| `secure`      | `true`           | Set to `false` only for `http://localhost` development.          |
+| `sameSite`    | `lax`            | `lax`, `strict`, or `none` (`none` requires `secure`).           |
 
 Each field can also be set through environment variables (`SERVERPOD_AUTH_COOKIE_NAME`, `SERVERPOD_AUTH_COOKIE_REFRESH_NAME`, `SERVERPOD_AUTH_COOKIE_DOMAIN`, `SERVERPOD_AUTH_COOKIE_PATH`, `SERVERPOD_AUTH_COOKIE_SECURE`, `SERVERPOD_AUTH_COOKIE_SAME_SITE`, and `SERVERPOD_ALLOWED_ORIGINS`), which override the YAML values.
 
@@ -23056,16 +23056,16 @@ client = Client(await serverUrl)
   ..authSessionManager = FlutterAuthSessionManager();
 ```
 
-Everything else is unchanged: sign-in flows, the `client.auth` session manager, and endpoint calls work as on other platforms. Setting `cookieAuth` to `true` on a non-web platform throws, since those transports have no browser cookie jar.
+Everything else is unchanged. Sign-in flows, the `client.auth` session manager, and endpoint calls work as on other platforms. Setting `cookieAuth` to `true` on a non-web platform throws, since those transports have no browser cookie jar.
 
 ## Verify
 
 1. Sign in from your web app with the browser's developer tools open.
-2. In the **Network** tab, inspect the sign-in response. It carries an `HttpOnly` `Set-Cookie` header: `serverpod_auth` holding the session token with server-side sessions, or `serverpod_auth_refresh` holding the refresh token with JWT. The cookie's token no longer appears in the response body. With JWT, the body still carries the short-lived access token, which the app keeps in memory.
+2. In the **Network** tab, inspect the sign-in response. It carries an `HttpOnly` `Set-Cookie` header. With server-side sessions, the cookie is `serverpod_auth` and holds the session token. With JWT, it is `serverpod_auth_refresh` and holds the refresh token. The cookie's token no longer appears in the response body. With JWT, the body still carries the short-lived access token, which the app keeps in memory.
 3. Confirm no token appears in **Local Storage** for your app's origin.
 4. Reload the page. The user is still signed in.
 
-If sign-in fails, check that every browser origin is listed in `allowedOrigins`, and on `http://localhost` that `authCookie.secure` is `false`. If the app throws `StateError: cookieAuth is enabled but the server returned the auth token in the response body`, the server's `authCookie` section is missing or has no fields; add at least one.
+If sign-in fails, check that every browser origin is listed in `allowedOrigins`, and on `http://localhost` that `authCookie.secure` is `false`. If the app throws `StateError: cookieAuth is enabled but the server returned the auth token in the response body`, the server's `authCookie` section is missing or has no fields. Add at least one field.
 
 ## How it works
 
@@ -23077,7 +23077,7 @@ If sign-in fails, check that every browser origin is listed in `allowedOrigins`,
 
 ## Cross-site request protection
 
-Cookie auth is protected against CSRF in layers: cookies default to `SameSite=Lax`, the server validates the request `Origin` against `allowedOrigins`, and the cookie only authenticates requests carrying a marker header set by the client, which a cross-site form cannot add without a CORS preflight. Nothing needs configuring beyond `allowedOrigins`. Set `sameSite: none` only if your app is embedded cross-site, and keep `secure: true` with it.
+Cookie auth is protected against CSRF in layers. Cookies default to `SameSite=Lax`, the server validates the request `Origin` against `allowedOrigins`, and the cookie only authenticates requests carrying a marker header set by the client, which a cross-site form cannot add without a CORS preflight. Nothing needs configuring beyond `allowedOrigins`. Set `sameSite: none` only if your app is embedded cross-site, and keep `secure: true` with it.
 
 ## Cross-subdomain cookies
 
@@ -23093,7 +23093,7 @@ By default the cookie is host-only.
 ## Local development
 
 - On `http://localhost`, set `authCookie.secure: false` so the browser accepts the cookies.
-- On a plain-`http` LAN address (testing from another device), browsers disable the Web Locks API outside secure contexts, so cross-tab refresh coordination is off. The client logs a warning, and refreshing in several tabs at the same moment can occasionally sign the user out. This is an artifact of the insecure test origin; production `https` deployments are unaffected.
+- On a plain-`http` LAN address (testing from another device), browsers disable the Web Locks API outside secure contexts, so cross-tab refresh coordination is off. The client logs a warning, and refreshing in several tabs at the same moment can occasionally sign the user out. This is an artifact of the insecure test origin. Production `https` deployments are unaffected.
 
 ## Related
 
@@ -23107,7 +23107,7 @@ By default the cookie is host-only.
 
 https://docs.serverpod.dev/concepts/authentication/custom-overrides
 
-The `serverpod_auth_idp` module covers most authentication needs, but you can replace it when you have requirements it does not meet. A custom override means two things: a server-side handler that turns a token into a signed-in user, and an app-side provider that sends that token with every request. This page covers both.
+The `serverpod_auth_idp` module covers most authentication needs, but you can replace it when you have requirements it does not meet. A custom override means two things. One is a server-side handler that turns a token into a signed-in user. The other is an app-side provider that sends that token with every request. This page covers both.
 
 ## Server setup
 
@@ -23254,7 +23254,7 @@ The token travels from the app to the server in the HTTP `authorization` header.
 
 Serverpod does not pick a scheme for you. Whatever your auth key provider returns from `authHeaderValue` is sent as the header value.
 
-The server accepts three schemes: `Bearer`, `Basic`, and `Digest`. The scheme name is matched case-sensitively, and a header in any other scheme is rejected with a 400 response before your `AuthenticationHandler` runs. Set `validateHeaders` to `false` in your server configuration to turn that check off and receive the raw header value instead.
+The server accepts the `Bearer`, `Basic`, and `Digest` schemes. The scheme name is matched case-sensitively, and a header in any other scheme is rejected with a 400 response before your `AuthenticationHandler` runs. Set `validateHeaders` to `false` in your server configuration to turn that check off and receive the raw header value instead.
 
 Before calling your handler, the server unwraps the value. A `Bearer` value has its scheme prefix stripped, and a `Basic` value is base64-decoded, so your handler receives the plain token either way.
 
@@ -23416,7 +23416,7 @@ void run(List<String> args) async {
 | **Property**                             | **Description**                                                                                                                                                                                                              |                 **Default**                |
 | :--------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------: |
 | **allowUnsecureRandom**                  | True if unsecure random number generation is allowed. If set to false, an error will be thrown if the platform does not support secure random number generation.                                                             |                    false                   |
-| **appleClientIds**                       | The client identifiers Sign in with Apple accepts identity tokens for: your app's bundle IDs and any services IDs. Sign in with Apple is disabled until this is set.                                                         |                    `{}`                    |
+| **appleClientIds**                       | The client identifiers that Sign in with Apple accepts identity tokens for, which are your app's bundle IDs and any services IDs. Sign in with Apple is disabled until this is set.                                          |                    `{}`                    |
 | **appleIdentityTokenClockSkewTolerance** | How much clock drift to tolerate when checking the expiry and issue time of a Sign in with Apple identity token.                                                                                                             |                    1min                    |
 | **emailSignInFailureResetTime**          | The reset period for email sign in attempts. Defaults to 5 minutes.                                                                                                                                                          |                    5min                    |
 | **enableUserImages**                     | True if user images are enabled.                                                                                                                                                                                             |                    true                    |
@@ -23904,7 +23904,7 @@ The package includes both methods for creating a custom email sign-in form and a
 
 ### Modal example
 
-The triggered modal will look like this:
+The triggered modal looks like this.
 
 ![SignInWithEmailDialog](https://docs.serverpod.dev/img/authentication/providers/email/2-auth-email-dialog.png)
 
@@ -24174,11 +24174,13 @@ Fill in all required information, you can get the debug SHA-1 hash by running `.
 Put the file inside the `android/app/` directory and rename it to `google-services.json`.
 
 :::info
-For a production app you need to get the SHA-1 key from your production keystore! This can be done by running this command: ([Read more](https://support.google.com/cloud/answer/6158849#installedapplications\&android\&zippy=%2Cnative-applications%2Candroid)).
+For a production app you need to get the SHA-1 key from your production keystore! To get it, run this command:
 
 ```bash
 $ keytool -list -v -keystore /path/to/keystore
 ```
+
+For more about Android OAuth clients, see the [Google Cloud Console Help](https://support.google.com/cloud/answer/6158849#installedapplications\&android\&zippy=%2Cnative-applications%2Candroid).
 
 :::
 
@@ -24327,7 +24329,7 @@ You need to install the auth module before you continue, see [Setup](https://doc
 
 ## Server-side configuration
 
-Set `appleClientIds` on `AuthConfig` to the client identifiers your server accepts Sign in with Apple tokens for: your app's bundle IDs and any services IDs. Sign in with Apple is disabled until this is set, so every sign-in request fails.
+Set `appleClientIds` on `AuthConfig` to the client identifiers your server accepts Sign in with Apple tokens for, which are your app's bundle IDs and any services IDs. Sign in with Apple is disabled until this is set, so every sign-in request fails.
 
 ```dart
 auth.AuthConfig.set(auth.AuthConfig(
@@ -24552,7 +24554,7 @@ When a user has been found or created, an auth token that is connected to the us
 
 To create an auth token, call the `signInUser` method in the `UserAuthentication` class, accessible as a static method, e.g. `UserAuthentication.signInUser`.
 
-The `signInUser` method takes four arguments: the first is the session object, the second is the user ID, the third is information about the method of authentication, and the fourth is a set of scopes granted to the auth token.
+The `signInUser` method takes four arguments. The first is the session object, the second is the user ID, the third is information about the method of authentication, and the fourth is a set of scopes granted to the auth token.
 
 ```dart
 var authToken = await UserAuthentication.signInUser(session, userInfo.id!, 'myAuthMethod', scopes: {
