@@ -197,7 +197,7 @@ Cluster messaging is best effort. Failed publishes are not retried. The `Message
 
 The [`/readyz`](https://docs.serverpod.dev/next/concepts/operations/health-checks.md) probe checks Redis only when Redis is enabled. The `/livez` probe does not.
 
-In every run mode except production, a failed Redis connection at startup logs that Serverpod is falling back to a local cache, and the server still starts. In production there is no fallback: the global cache stays Redis-backed even if Redis is down.
+In every run mode except production, a failed Redis connection at startup logs that Serverpod is falling back to a local cache, and the server still starts. In production there is no fallback. The global cache stays Redis-backed even if Redis is down.
 
 To send Redis commands beyond the cache and pub/sub APIs, borrow the connection Serverpod manages. See [Send Redis commands directly](https://docs.serverpod.dev/next/concepts/endpoints-and-apis/caching.md#send-redis-commands-directly).
 
@@ -209,7 +209,7 @@ The templates write `enabled: false`. Opting into Redis at create only includes 
 
 ### A GUI or `redis-cli` cannot authenticate
 
-The password is `development.redis` in `config/passwords.yaml`, not nested under `database`. The default Docker Redis has no username: leave that field empty. From the host, connect to port **8091**, not 6379.
+The password is `development.redis` in `config/passwords.yaml`, not nested under `database`. The default Docker Redis has no username, so leave that field empty. From the host, connect to port **8091**, not 6379.
 
 ### The server started but instances do not share state
 

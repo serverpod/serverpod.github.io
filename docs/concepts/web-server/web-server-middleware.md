@@ -2,9 +2,9 @@
 
 https://docs.serverpod.dev/concepts/web-server/web-server-middleware
 
-Routes handle the core logic of your application, but many concerns cut across
-multiple routes: logging every request, validating API keys, handling CORS
-headers, or catching errors. Rather than duplicating this code in each route,
+Routes handle the core logic of your application, but some concerns, such as
+logging every request, validating API keys, handling CORS headers, or catching
+errors, cut across many routes. Rather than duplicating this code in each route,
 middleware lets you apply it globally or to specific path prefixes.
 
 Middleware functions are wrappers that sit between the incoming request and your

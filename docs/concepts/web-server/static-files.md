@@ -2,7 +2,7 @@
 
 https://docs.serverpod.dev/concepts/web-server/static-files
 
-The `StaticRoute` class serves files from disk: images, CSS, JavaScript, fonts, or any other asset, with automatic content-type detection for common file formats. This page covers serving directories and single files, cache headers, and cache busting.
+The `StaticRoute` class serves images, CSS, JavaScript, fonts, and any other files from disk, with automatic content-type detection for common file formats. This page covers serving directories and single files, cache headers, and cache busting.
 
 ## Serving static files
 
@@ -58,7 +58,7 @@ SERVERPOD_WEB_SERVER_STATIC_CACHE_CONTROL="public, max-age=3600"
 
 The environment variable applies to every `StaticRoute` that does not pass a `cacheControlFactory` of its own.
 
-Reserve `publicImmutable` for [cache-busted](#static-file-cache-busting) assets: `immutable` tells caches to never revalidate, which is only safe when a changed file also gets a new URL.
+Reserve `publicImmutable` for [cache-busted](#static-file-cache-busting) assets. Its `immutable` directive tells caches to never revalidate, which is only safe when a changed file also gets a new URL.
 
 On [Serverpod Cloud](https://docs.serverpod.dev/cloud/concepts/cdn.md), a CDN sits in front of the web server and honors these headers, and its cache is cleared on every deploy.
 
@@ -115,9 +115,7 @@ The cache-busting system:
 
 ## Conditional requests (ETags and Last-Modified)
 
-Every `StaticRoute` automatically supports HTTP conditional requests through Relic's
-`StaticHandler`, along with `Range` requests for partial downloads. This provides efficient caching without transferring file
-content when unchanged:
+Every `StaticRoute` automatically supports HTTP conditional requests through Relic's `StaticHandler`, along with `Range` requests for partial downloads. Conditional requests let a client reuse its cached copy, so an unchanged file isn't sent again.
 
 **Supported features:**
 

@@ -2022,7 +2022,7 @@ Registering two tasks under the same identifier throws a `StateError`. All tasks
 
 https://docs.serverpod.dev/concepts/server-fundamentals/configuration
 
-Configuration decides what your server listens on, which database and Redis (an in-memory store Serverpod can use for pub/sub and caching) it connects to, and how it behaves in each run mode, so the same code runs locally, in staging, and in production without edits. Serverpod reads configuration from three sources: the `config/<run-mode>.yaml` files, environment variables, and a `ServerpodConfig` Dart object passed to the `Serverpod` constructor. Environment variables override matching keys in the YAML files, and a Dart object replaces both.
+Configuration decides what your server listens on, which database and Redis (an in-memory store Serverpod can use for pub/sub and caching) it connects to, and how it behaves in each run mode, so the same code runs locally, in staging, and in production without edits. Serverpod reads configuration from the `config/<run-mode>.yaml` files, environment variables, and a `ServerpodConfig` Dart object passed to the `Serverpod` constructor. Environment variables override matching keys in the YAML files, and a Dart object replaces both.
 
 With no configuration at all, Serverpod falls back to built-in defaults, so you can start with nothing and add configuration as you need it.
 
@@ -2040,7 +2040,7 @@ For every available option, its environment variable, config-file key, and defau
 
 ### Defaults
 
-If no YAML config files exist, no environment variables are configured, and no Dart config is supplied, the server runs with this built-in default: the API server on port 8080 at `localhost`.
+If no YAML config files exist, no environment variables are configured, and no Dart config is supplied, the server uses the built-in default below, which runs the API server on port 8080 at `localhost`.
 
 ```dart
 ServerpodConfig(
@@ -2055,18 +2055,18 @@ ServerpodConfig(
 
 ## Run modes
 
-The server always runs in one of four run modes: `development` (the default), `test`, `staging`, or `production`. The run mode is selected with the `--mode` argument when the server starts, and it decides what the server loads:
+The server always runs in `development` (the default), `test`, `staging`, or `production` mode. The run mode is selected with the `--mode` argument when the server starts, and it decides what the server loads:
 
 - The matching `config/<run-mode>.yaml` file.
 - The matching section of the [passwords file](#manage-secrets), merged with its `shared` section.
 
 The `test` mode is used by the [test tools](https://docs.serverpod.dev/concepts/testing/get-started.md), which start the server against `config/test.yaml`. The other modes separate your local setup from your deployed environments. See [Running your server](https://docs.serverpod.dev/concepts/server-fundamentals/running-your-server.md#choose-a-run-mode) for how to pass `--mode` through `serverpod start`.
 
-Run modes configure the server side. Your Flutter app picks the matching server address per environment on its own; see [Point the client at each environment](https://docs.serverpod.dev/concepts/endpoints-and-apis.md#point-the-client-at-each-environment).
+Run modes configure the server side. Your Flutter app picks the matching server address per environment on its own. See [Point the client at each environment](https://docs.serverpod.dev/concepts/endpoints-and-apis.md#point-the-client-at-each-environment).
 
 ## Configure with YAML files
 
-The `config` directory at the root of the server project holds one file per run mode, created with your project. The server loads the file named after the run mode it starts in: `config/development.yaml` is used when running in the `development` run mode. This is the scaffolded development file for a project named `myproject`, with comments and optional keys removed:
+The `config` directory at the root of the server project holds one file per run mode, created with your project. The server loads the file named after the run mode it starts in, such as `config/development.yaml` in the `development` run mode. This is the scaffolded development file for a project named `myproject`, with comments and optional keys removed:
 
 ```yaml title="config/development.yaml"
 apiServer:
@@ -2107,19 +2107,19 @@ sessionLogs:
   consoleLogFormat: text
 ```
 
-The three server blocks configure Serverpod's three servers: the API server your app talks to, the [Insights](https://docs.serverpod.dev/tools/insights.md) server used by Serverpod's tooling, and the [web server](https://docs.serverpod.dev/concepts/web-server/overview.md) for serving web content. Redis is optional and ships disabled; see [Redis](https://docs.serverpod.dev/concepts/operations/redis.md) for how to enable it and connect a client. The `sessionLogs` block controls how session logs are stored and printed; see [Logging](https://docs.serverpod.dev/concepts/operations/logging.md). Keys not in the scaffolded file cover future calls, websocket ping intervals, and more; see the [Configuration reference](https://docs.serverpod.dev/concepts/lookups/configuration-reference.md) for the full list with defaults.
+The three server blocks configure the API server your app talks to, the [Insights](https://docs.serverpod.dev/tools/insights.md) server used by Serverpod's tooling, and the [web server](https://docs.serverpod.dev/concepts/web-server/overview.md) that serves web content. Redis is optional and ships disabled. See [Redis](https://docs.serverpod.dev/concepts/operations/redis.md) for how to enable it and connect a client. The `sessionLogs` block controls how session logs are stored and printed, as described in [Logging](https://docs.serverpod.dev/concepts/operations/logging.md). Keys not in the scaffolded file cover future calls, websocket ping intervals, and more. See the [Configuration reference](https://docs.serverpod.dev/concepts/lookups/configuration-reference.md) for the full list with defaults.
 
 ### Database backends
 
 Serverpod supports both PostgreSQL and SQLite as database backends. A server that does not use a database leaves the `database` section out of every run mode file. Its models then can't use `table`, and `serverpod create-migration` won't create migrations.
 
 :::warning
-All run modes must use the same database backend, and either all of them or none of them configure a database: `serverpod generate` fails otherwise. This also keeps your development environment consistent with production.
+Either every run mode configures a database with the same backend, or none configures one. Otherwise, `serverpod generate` fails. The same setup in every run mode also keeps your development environment consistent with production.
 :::
 
 #### PostgreSQL
 
-New projects run an embedded PostgreSQL in the `development` and `test` run modes. When `dataPath` is set, the server boots and manages a PostgreSQL in that directory before connecting, so there is no separate database to install or start. The embedded database is for local development and testing only; in production, connect to an external PostgreSQL by omitting `dataPath`:
+New projects run an embedded PostgreSQL in the `development` and `test` run modes. When `dataPath` is set, the server boots and manages a PostgreSQL in that directory before connecting, so there is no separate database to install or start. The embedded database is for local development and testing only. In production, connect to an external PostgreSQL by omitting `dataPath`:
 
 ```yaml
 database:
@@ -2207,7 +2207,7 @@ The following table shows the built-in secrets that Serverpod uses for its core 
 | SERVERPOD\_PASSWORD\_healthCheckSecrets | healthCheckSecrets | -       | Comma-separated secrets that unlock the body of the [health probes](https://docs.serverpod.dev/concepts/operations/health-checks.md#response-format). Each must be longer than 20 characters. |
 | SERVERPOD\_PASSWORD\_redis              | redis              | -       | The password for the Redis server.                                                                                                                                                            |
 
-Each built-in secret also has a dedicated environment variable: `SERVERPOD_DATABASE_PASSWORD`, `SERVERPOD_SERVICE_SECRET`, `SERVERPOD_HEALTH_CHECK_SECRETS`, and `SERVERPOD_REDIS_PASSWORD`. All environment variables override the passwords file, and the `SERVERPOD_PASSWORD_*` form wins when both are set.
+The built-in secrets also have dedicated environment variables. In table order, they are `SERVERPOD_DATABASE_PASSWORD`, `SERVERPOD_SERVICE_SECRET`, `SERVERPOD_HEALTH_CHECK_SECRETS`, and `SERVERPOD_REDIS_PASSWORD`. All environment variables override the passwords file, and the `SERVERPOD_PASSWORD_*` form wins when both are set.
 
 ### Secrets for first-party packages
 
@@ -2222,7 +2222,7 @@ Add your own keys to the passwords file the same way, under `shared` or a run-mo
 
 #### Via environment variables
 
-You can also define custom secrets using environment variables with the `SERVERPOD_PASSWORD_` prefix. For example, `SERVERPOD_PASSWORD_myApiKey` becomes available as `myApiKey`: the prefix is stripped. These variables override same-named entries in the passwords file and, like the `shared` section, apply in all run modes.
+You can also define custom secrets using environment variables with the `SERVERPOD_PASSWORD_` prefix. For example, Serverpod strips the prefix from `SERVERPOD_PASSWORD_myApiKey` and makes it available as `myApiKey`. These variables override same-named entries in the passwords file and, like the `shared` section, apply in all run modes.
 
 ```bash
 export SERVERPOD_PASSWORD_stripeApiKey=sk_test_123...
@@ -2274,7 +2274,7 @@ The `type` field determines how Serverpod treats your package:
 
 - **server**: A standard Serverpod application (default).
 - **module**: A reusable module that can be imported by other Serverpod projects.
-- **internal**: Used only by Serverpod's own framework packages; you will not use this.
+- **internal**: Used only by Serverpod's own framework packages, not by your projects.
 
 For modules, you can also specify a `nickname`:
 
@@ -2363,9 +2363,9 @@ No code generation option needs an experimental switch. Serverpod ignores the `e
 
 https://docs.serverpod.dev/concepts/server-fundamentals/modules
 
-Modules let you drop ready-made features into your server, such as authentication, or package your own server and app code for reuse across projects and on pub.dev. A module is similar to a Dart package but bundles server code, generated client code, and Flutter widgets, along with its own endpoints and database tables. Each module has its own namespace for endpoints and methods to minimize the risk of conflicts.
+Modules let you drop ready-made features into your server, such as authentication, or package your own server and app code for reuse across projects and on pub.dev. For example, the `serverpod_auth_core` and `serverpod_auth_idp` modules, both maintained by the Serverpod team, add complete user authentication to your project.
 
-The `serverpod_auth_core` and `serverpod_auth_idp` modules, both maintained by the Serverpod team, are examples: they add complete user authentication to your project.
+A module is similar to a Dart package but bundles server code, generated client code, and Flutter widgets, along with its own endpoints and database tables. Each module has its own namespace for endpoints and methods to minimize the risk of conflicts.
 
 ## Add a module to your project
 
@@ -2384,7 +2384,7 @@ dependencies:
 Use the same version as your Serverpod packages, such as `4.0.0`. All official packages share one version number, so matching versions work together. Pin the exact version rather than a caret range, so the packages stay in sync with the CLI.
 :::
 
-In your `config/generator.yaml`, you can optionally list the module and give it a `nickname`, which sets how you [reference the module's models](#reference-a-module-in-your-models). Without an entry, the module's own declared nickname is used; for the official modules that is the full package name.
+In your `config/generator.yaml`, you can optionally list the module and give it a `nickname`, which sets how you [reference the module's models](#reference-a-module-in-your-models). Without an entry, the module uses its own declared nickname, which for the official modules is the full package name.
 
 ```yaml
 modules:
@@ -2394,7 +2394,7 @@ modules:
 
 See [Configuration](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md#module-dependencies) for the full set of `generator.yaml` module options.
 
-Then fetch dependencies; one `dart pub get` anywhere in the workspace resolves every package:
+Then run `dart pub get` anywhere in the workspace to fetch dependencies for every package:
 
 ```bash
 dart pub get
@@ -2406,7 +2406,7 @@ Start the server, which regenerates your code so the module's endpoints and mode
 serverpod start
 ```
 
-The module adds tables to your database, so create and apply a migration: in the `serverpod start` terminal, press **M**.
+The module adds tables to your database, so create and apply a migration by pressing **M** in the `serverpod start` terminal.
 
 ### Add the client package
 
@@ -2428,7 +2428,7 @@ dependencies:
 
 ## Reference a module in your models
 
-You can reference a module's serializable classes from the model files in your project by adding the `module:` prefix, followed by the module's nickname. A module has exactly one effective nickname: the one you set in your `generator.yaml`, or, if you set none, the module's own declared nickname. For the official modules, the declared nickname is the full package name.
+You can reference a module's serializable classes from the model files in your project by adding the `module:` prefix, followed by the module's nickname. A module has exactly one effective nickname. It's the one you set in your `generator.yaml`, or the module's own declared nickname if you set none. For the official modules, the declared nickname is the full package name.
 
 With `nickname: auth` set for `serverpod_auth_core` in your `generator.yaml`, reference its `AuthUser` class as:
 
@@ -24969,9 +24969,9 @@ final pod = Serverpod(
 
 https://docs.serverpod.dev/concepts/web-server/overview
 
-Serverpod comes with a built-in web server that runs beside the API server. It serves anything that speaks plain HTTP: REST APIs and webhooks, static files, server-rendered HTML with templates or [Jaspr](https://jaspr.site), and single-page apps including Flutter web. Web requests get the same [`Session`](https://docs.serverpod.dev/concepts/endpoints-and-apis/sessions.md) your endpoint methods receive, with full access to your database and business logic. The web server is built on the [Relic](https://github.com/serverpod/relic) framework, and its routing engine, middleware system, and typed headers are available directly.
+Serverpod comes with a built-in web server that runs beside the API server. It serves anything that speaks plain HTTP, such as REST APIs and webhooks, static files, server-rendered HTML with templates or [Jaspr](https://jaspr.site), and single-page apps including Flutter web. Web requests get the same [`Session`](https://docs.serverpod.dev/concepts/endpoints-and-apis/sessions.md) your endpoint methods receive, with full access to your database and business logic. The web server is built on the [Relic](https://github.com/serverpod/relic) framework, and its routing engine, middleware system, and typed headers are available directly.
 
-The web server and the API server answer different callers. [Endpoints](https://docs.serverpod.dev/concepts/endpoints-and-apis.md) are the typed methods your own app calls through the generated client. Web server **routes** serve everyone else: browsers, webhooks, third-party services, and anything that needs a URL. If you are building a feature for your Flutter app, write an endpoint. If something outside your app needs to reach your server over HTTP, write a route.
+The web server and the API server answer different callers. [Endpoints](https://docs.serverpod.dev/concepts/endpoints-and-apis.md) are the typed methods your own app calls through the generated client. Web server **routes** serve browsers, webhooks, third-party services, and anything else that needs a URL. If you are building a feature for your Flutter app, write an endpoint. If something outside your app needs to reach your server over HTTP, write a route.
 
 ## Your first route
 
@@ -25060,7 +25060,7 @@ Each named `Response` constructor maps to an HTTP status code:
 | `Response.internalServerError` | 500    |
 | `Response.notImplemented`      | 501    |
 
-Status codes without a named constructor, such as `201 Created`, use the generic form: `Response(201, body: ...)`.
+Status codes without a named constructor, such as `201 Created`, use the generic form `Response(201, body: ...)`.
 
 ### Adding routes
 
@@ -25085,7 +25085,7 @@ Every web server automatically answers the health probe paths `/livez`, `/readyz
 | You want to serve                             | Route type                                | Page                                                                                   |
 | --------------------------------------------- | ----------------------------------------- | -------------------------------------------------------------------------------------- |
 | REST APIs, webhooks, custom HTTP handlers     | Your own `Route` subclass                 | [Routing](https://docs.serverpod.dev/concepts/web-server/routing.md)                   |
-| Static assets: CSS, JavaScript, images        | `StaticRoute`                             | [Static files](https://docs.serverpod.dev/concepts/web-server/static-files.md)         |
+| Static assets (CSS, JavaScript, images)       | `StaticRoute`                             | [Static files](https://docs.serverpod.dev/concepts/web-server/static-files.md)         |
 | Server-rendered HTML, with templates or Jaspr | `WidgetRoute`, or a route rendering Jaspr | [Server-side HTML](https://docs.serverpod.dev/concepts/web-server/server-side-html.md) |
 | A single-page app with client-side routing    | `SpaRoute`                                | [Single-page apps](https://docs.serverpod.dev/concepts/web-server/single-page-apps.md) |
 | Your Flutter app compiled for the web         | `FlutterRoute`                            | [Flutter web](https://docs.serverpod.dev/concepts/web-server/flutter-web.md)           |
@@ -25281,7 +25281,7 @@ pod.webServer.fallbackRoute = NotFoundRoute();
 
 The fallback runs only when no route matches the request. If a route matches but its handler returns a 404, the fallback is not invoked. To rewrite those responses, use [`FallbackMiddleware`](https://docs.serverpod.dev/concepts/web-server/single-page-apps.md#using-fallbackmiddleware-directly) instead.
 
-:::tip Advanced: Grouping routes into modules
+:::tip Grouping routes into modules
 
 As your web server grows, managing dozens of individual route registrations can
 become unwieldy. You can group related endpoints into reusable modules by
@@ -25598,9 +25598,9 @@ For more details on typed parameters and headers, see the
 
 https://docs.serverpod.dev/concepts/web-server/web-server-middleware
 
-Routes handle the core logic of your application, but many concerns cut across
-multiple routes: logging every request, validating API keys, handling CORS
-headers, or catching errors. Rather than duplicating this code in each route,
+Routes handle the core logic of your application, but some concerns, such as
+logging every request, validating API keys, handling CORS headers, or catching
+errors, cut across many routes. Rather than duplicating this code in each route,
 middleware lets you apply it globally or to specific path prefixes.
 
 Middleware functions are wrappers that sit between the incoming request and your
@@ -25817,7 +25817,7 @@ class TenantDataRoute extends Route {
 
 https://docs.serverpod.dev/concepts/web-server/static-files
 
-The `StaticRoute` class serves files from disk: images, CSS, JavaScript, fonts, or any other asset, with automatic content-type detection for common file formats. This page covers serving directories and single files, cache headers, and cache busting.
+The `StaticRoute` class serves images, CSS, JavaScript, fonts, and any other files from disk, with automatic content-type detection for common file formats. This page covers serving directories and single files, cache headers, and cache busting.
 
 ## Serving static files
 
@@ -25873,7 +25873,7 @@ SERVERPOD_WEB_SERVER_STATIC_CACHE_CONTROL="public, max-age=3600"
 
 The environment variable applies to every `StaticRoute` that does not pass a `cacheControlFactory` of its own.
 
-Reserve `publicImmutable` for [cache-busted](#static-file-cache-busting) assets: `immutable` tells caches to never revalidate, which is only safe when a changed file also gets a new URL.
+Reserve `publicImmutable` for [cache-busted](#static-file-cache-busting) assets. Its `immutable` directive tells caches to never revalidate, which is only safe when a changed file also gets a new URL.
 
 On [Serverpod Cloud](https://docs.serverpod.dev/cloud/concepts/cdn.md), a CDN sits in front of the web server and honors these headers, and its cache is cleared on every deploy.
 
@@ -25930,9 +25930,7 @@ The cache-busting system:
 
 ## Conditional requests (ETags and Last-Modified)
 
-Every `StaticRoute` automatically supports HTTP conditional requests through Relic's
-`StaticHandler`, along with `Range` requests for partial downloads. This provides efficient caching without transferring file
-content when unchanged:
+Every `StaticRoute` automatically supports HTTP conditional requests through Relic's `StaticHandler`, along with `Range` requests for partial downloads. Conditional requests let a client reuse its cached copy, so an unchanged file isn't sent again.
 
 **Supported features:**
 
@@ -26118,7 +26116,7 @@ class DataRoute extends WidgetRoute {
 
 ## Rendering with Jaspr
 
-[Jaspr](https://jaspr.site) lets you build server-rendered pages from components, with a `build` method and composition model much like Flutter's. It works with the web server through a plain `Route`: your route renders a component to HTML and returns it as the response.
+[Jaspr](https://jaspr.site) lets you build server-rendered pages from components, with a `build` method and composition model much like Flutter's. It works with the web server through a plain `Route`. Your route renders a component to HTML and returns it as the response.
 
 Add the dependency to your server package (the example on this page uses jaspr 0.23):
 
@@ -27188,7 +27186,7 @@ futureCall:
 
 https://docs.serverpod.dev/concepts/operations/overview
 
-Once your server is written, the work shifts from building features to running them. This section covers what you need after deployment: seeing what the server is doing, proving to a host that it is healthy, securing the traffic it accepts, finding out when something breaks, scaling past a single process, and measuring it under load.
+Once your server is written, the work shifts from building features to running them. This section shows how to see what the server is doing, prove to a host that it is healthy, secure the traffic it accepts, find out when something breaks, scale past a single process, and measure it under load.
 
 Everything here works the same whether you deploy to [Serverpod Cloud](https://docs.serverpod.dev/deployments/deploy-to-serverpod-cloud.md) or [host it yourself](https://docs.serverpod.dev/deployments/custom-hosting/choosing-a-strategy.md), though the two differ in how much is set up for you.
 
@@ -27216,11 +27214,11 @@ Everything here works the same whether you deploy to [Serverpod Cloud](https://d
 
 https://docs.serverpod.dev/concepts/operations/logging
 
-Logging is how you find out what your server did after it did it: which calls ran, which queries were slow, and what failed. Serverpod records this for you, and you add your own messages on top.
+Logging shows you what your server did, including which calls ran, which queries were slow, and what failed. Serverpod records this for you, and you add your own messages on top.
 
 There are three kinds of record, and the difference matters for everything below:
 
-- **Session records** describe one unit of work, such as an endpoint call: how long it took, whether it failed, and which endpoint it hit.
+- **Session records** describe one unit of work, such as an endpoint call. Each one shows how long the work took, whether it failed, and which endpoint it hit.
 - **Query records** describe individual database queries run during that session.
 - **Log messages** are the entries you write yourself with `session.log`.
 
@@ -27303,7 +27301,7 @@ Persistent logging is unavailable on SQLite, which cannot handle the concurrent 
 :::
 
 :::info
-Every environment variable in the table takes a real value. Setting one to an empty string is not a way to unset it: the server fails to start. To turn a policy off, set the key to `null` in the config file instead.
+Every environment variable in the table takes a real value. If you set one to an empty string, the server fails to start. To turn a policy off, set the key to `null` in the config file instead.
 :::
 
 ## Purge old records
@@ -27476,11 +27474,15 @@ The `cacheTtl` option sets how long a result is reused before the check runs aga
 
 ## Health metrics
 
-Separately from the probes, Serverpod records numbers about itself: CPU, memory, and how long the database takes to respond. These go into the `serverpod_health_metric` and `serverpod_health_connection_info` tables, and Insights charts them.
+Separately from the probes, Serverpod records metrics about itself, such as CPU, memory, and how long the database takes to respond. These go into the `serverpod_health_metric` and `serverpod_health_connection_info` tables, and Insights charts them.
 
-Collection runs once per `healthCheckInterval`, one minute by default. Setting the interval to zero turns collection off. A few conditions apply: a cycle writes nothing when the database has not been used since the last one, collection only runs in the `monolith` and `maintenance` [server roles](https://docs.serverpod.dev/concepts/server-fundamentals/running-your-server.md#choose-a-server-role), and it does not run on Windows.
+Collection runs once per `healthCheckInterval`, one minute by default. Setting the interval to zero turns collection off. A few conditions apply:
 
-Older rows are folded up rather than kept forever: minute rows become hourly after two days, and hourly rows become daily after about a month.
+- A cycle writes nothing when the database has not been used since the last one.
+- Collection only runs in the `monolith` and `maintenance` [server roles](https://docs.serverpod.dev/concepts/server-fundamentals/running-your-server.md#choose-a-server-role).
+- Collection does not run on Windows.
+
+Older rows are folded up rather than kept forever. Minute rows become hourly after two days, and hourly rows become daily after about a month.
 
 ### Record your own metric
 
@@ -27705,7 +27707,7 @@ https://docs.serverpod.dev/concepts/operations/scalability
 
 When traffic jumps, the first bottlenecks are usually a blocked Dart event loop, an undersized database pool across many nodes, or shared state that only lives in one process. This page covers how Serverpod scales out request-serving instances, and what to change so CPU work, Postgres, auth, caching, and long-lived connections keep up.
 
-Elastic scale-out of request handlers is already covered by [server roles](https://docs.serverpod.dev/concepts/server-fundamentals/running-your-server.md#choose-a-server-role). The sections below cover what still bites at high daily active users. Built-in read replicas and a Serverpod-owned Postgres tuning recipe are not available today; use cloud provider guides and the escape hatches noted here.
+Elastic scale-out of request handlers is already covered by [server roles](https://docs.serverpod.dev/concepts/server-fundamentals/running-your-server.md#choose-a-server-role). The sections below cover what still bites at high daily active users. Serverpod has no built-in read replicas or Postgres tuning recipe, so use your cloud provider's guides and the escape hatches noted here.
 
 ## How Serverpod scales
 
@@ -27729,7 +27731,7 @@ Use roles so request capacity and background work do not share the same scaling 
 dart run bin/main.dart --mode production --role serverless
 ```
 
-Schedule a separate process in the `maintenance` role (for example once per minute) when request nodes run as `serverless`. On pure request nodes you can also disable execution with the `SERVERPOD_FUTURE_CALL_EXECUTION_ENABLED` environment variable set to `false`, so the maintenance process, which reads the same config file, keeps running calls; see [Future call configuration](https://docs.serverpod.dev/concepts/scheduling/configuration.md).
+Schedule a separate process in the `maintenance` role (for example once per minute) when request nodes run as `serverless`. On pure request nodes you can also disable execution with the `SERVERPOD_FUTURE_CALL_EXECUTION_ENABLED` environment variable set to `false`, so the maintenance process, which reads the same config file, keeps running calls. See [Future call configuration](https://docs.serverpod.dev/concepts/scheduling/configuration.md).
 
 ## Offload CPU work to isolates
 
@@ -27753,15 +27755,17 @@ There is no first-party Serverpod helper for this pattern. For sustained backgro
 
 Declare indexes in your models for columns you filter and sort on. Without an index that covers an `ORDER BY`, Postgres may sort the full result set before applying `OFFSET` / `LIMIT`. See [Indexing](https://docs.serverpod.dev/concepts/data-and-the-database/database/indexing.md).
 
-Prefer [cursor-based pagination](https://docs.serverpod.dev/concepts/data-and-the-database/database/pagination.md#cursor-based-pagination) over deep `offset` pages on large tables: filter with `where: (t) => t.id > lastId`, `orderBy` on `id`, and a `limit`.
+Prefer [cursor-based pagination](https://docs.serverpod.dev/concepts/data-and-the-database/database/pagination.md#cursor-based-pagination) over deep `offset` pages on large tables. Filter with `where: (t) => t.id > lastId`, sort with `orderBy` on `id`, and set a `limit`.
 
 At high scale, treat wide `OR` / `inSet` filters carefully, especially expressions like `(A OR B) AND (C OR D)`. Those shapes can explode into many indexed paths. Prefer a denormalized flag, a `UNION` of simpler indexed queries, or a narrower filter design when those queries dominate load.
 
 ## Size the connection pool
 
-Each Serverpod process opens its own pool. The default `database.maxConnectionCount` is `10` (override with `SERVERPOD_DATABASE_MAX_CONNECTION_COUNT`). Across a fleet:
+Each Serverpod process opens its own pool. The default `database.maxConnectionCount` is `10` (override with `SERVERPOD_DATABASE_MAX_CONNECTION_COUNT`). Across a fleet, the pools of all nodes must fit within the Postgres connection limit:
 
-`(number of nodes × maxConnectionCount) + headroom ≤ Postgres max_connections`
+```text
+(number of nodes × maxConnectionCount) + headroom ≤ Postgres max_connections
+```
 
 Leave headroom for Insights, maintenance jobs, migrations, and admin tools. Unlimited pools (a negative value, or omitting the key) are easy to misconfigure under auto-scaling. See [Database connection](https://docs.serverpod.dev/concepts/data-and-the-database/database/connection.md#configure-connection-pool-size).
 
@@ -27778,9 +27782,9 @@ Treat third-party Postgres tuning examples as illustrative for your workload and
 
 ## Prefer JWT for auth at scale
 
-Modern projects use the [JWT token manager](https://docs.serverpod.dev/concepts/authentication/token-managers/jwt-token-manager.md). Access-token verification is local and does not query the database on every request. Refresh still hits the database; that path is far less frequent than ordinary API calls.
+Modern projects use the [JWT token manager](https://docs.serverpod.dev/concepts/authentication/token-managers/jwt-token-manager.md). Access-token verification is local and does not query the database on every request. Refresh still hits the database, but refreshes are far less frequent than ordinary API calls.
 
-[Server-side sessions](https://docs.serverpod.dev/concepts/authentication/token-managers/managing-tokens.md) are the opposite tradeoff: a database lookup on validation, with immediate revocation. Prefer JWT when request volume is the constraint. Legacy auth key handlers that load a row per request do not belong on a high-QPS fleet.
+[Server-side sessions](https://docs.serverpod.dev/concepts/authentication/token-managers/managing-tokens.md) make the opposite tradeoff. They query the database on every validation, and in return they can be revoked immediately. Prefer JWT when request volume is the constraint. Legacy auth key handlers that load a row per request do not belong on a high-QPS fleet.
 
 ## Share state across instances with Redis
 
@@ -27794,9 +27798,9 @@ Cross-instance [server events](https://docs.serverpod.dev/concepts/endpoints-and
 
 [Streaming endpoints](https://docs.serverpod.dev/concepts/endpoints-and-apis/streaming.md) keep a WebSocket session open for the life of the stream. That is the right model for chat, multiplayer, and live dashboards. At very high concurrent clients per node, long-lived connections consume file descriptors and complicate load balancing and autoscaling.
 
-When fan-out volume is the problem, prefer short HTTPS RPCs for client-to-server work and an external push service (FCM, APNs, or similar) for server-to-client wakeups. Firebase in Serverpod is an auth identity provider, not a push delivery product; wire push as an integration outside the framework.
+When fan-out volume is the problem, prefer short HTTPS RPCs for client-to-server work and an external push service (FCM, APNs, or similar) for server-to-client wakeups. Firebase in Serverpod is an auth identity provider, not a push delivery product, so wire push as an integration outside the framework.
 
-Keep `websocketPingInterval` (default 30 seconds) in mind under high connection counts: each open socket pays keepalive cost.
+Keep `websocketPingInterval` (default 30 seconds) in mind under high connection counts, because each open socket pays keepalive cost.
 
 ## Configuration cheat sheet
 
@@ -27809,14 +27813,14 @@ Keep `websocketPingInterval` (default 30 seconds) in mind under high connection 
 | `websocketPingInterval`          | `30` (seconds)                           | Keepalive cost under many open streams.                                 |
 | `futureCall.concurrencyLimit`    | `1`                                      | Caps background CPU and database load.                                  |
 | `sessionLogs.persistentEnabled`  | on when a database is configured         | Extra database writes per request when on.                              |
-| `healthCheckInterval`            | 1 minute                                 | Metrics write load; aggressive liveness elsewhere can cascade restarts. |
+| `healthCheckInterval`            | 1 minute                                 | Metrics write load. Aggressive liveness elsewhere can cascade restarts. |
 
-Full keys and environment variables: [Configuration reference](https://docs.serverpod.dev/concepts/lookups/configuration-reference.md).
+For every key and its environment variable, see the [Configuration reference](https://docs.serverpod.dev/concepts/lookups/configuration-reference.md).
 
 ## Limits
 
-- No first-class read-replica routing or `dbro` API; use a proxy or a database interceptor.
-- No Serverpod-owned production Postgres tuning profile; follow your cloud database guide.
+- No first-class read-replica routing or `dbro` API. Use a proxy or a database interceptor instead.
+- No Serverpod-owned production Postgres tuning profile. Follow your cloud database guide instead.
 - Isolate offloading is a Dart convention in your code, not a framework API.
 - Terraform and sample AWS layouts in community examples are starting points, not production scale blueprints.
 
@@ -28029,7 +28033,7 @@ Cluster messaging is best effort. Failed publishes are not retried. The `Message
 
 The [`/readyz`](https://docs.serverpod.dev/concepts/operations/health-checks.md) probe checks Redis only when Redis is enabled. The `/livez` probe does not.
 
-In every run mode except production, a failed Redis connection at startup logs that Serverpod is falling back to a local cache, and the server still starts. In production there is no fallback: the global cache stays Redis-backed even if Redis is down.
+In every run mode except production, a failed Redis connection at startup logs that Serverpod is falling back to a local cache, and the server still starts. In production there is no fallback. The global cache stays Redis-backed even if Redis is down.
 
 To send Redis commands beyond the cache and pub/sub APIs, borrow the connection Serverpod manages. See [Send Redis commands directly](https://docs.serverpod.dev/concepts/endpoints-and-apis/caching.md#send-redis-commands-directly).
 
@@ -28041,7 +28045,7 @@ The templates write `enabled: false`. Opting into Redis at create only includes 
 
 ### A GUI or `redis-cli` cannot authenticate
 
-The password is `development.redis` in `config/passwords.yaml`, not nested under `database`. The default Docker Redis has no username: leave that field empty. From the host, connect to port **8091**, not 6379.
+The password is `development.redis` in `config/passwords.yaml`, not nested under `database`. The default Docker Redis has no username, so leave that field empty. From the host, connect to port **8091**, not 6379.
 
 ### The server started but instances do not share state
 
@@ -28065,7 +28069,7 @@ Those templates do not generate a `redis` password. Add `redis:` under that run 
 
 https://docs.serverpod.dev/concepts/operations/load-testing
 
-You need to know what happens when many clients call your backend at once: whether latency climbs, whether the database pool saturates, and whether errors appear before you ship. Serverpod does not ship a load-testing tool, so you drive the same HTTP API your generated client uses (with Locust, or with that client itself) against a production-like server, then read Insights, health probes, session logs, and Postgres.
+You need to know what happens when many clients call your backend at once. Before you ship, check whether latency climbs, whether the database pool saturates, and whether errors appear. Serverpod does not ship a load-testing tool, so you drive the same HTTP API your generated client uses (with Locust, or with that client itself) against a production-like server, then read Insights, health probes, session logs, and Postgres.
 
 The [test tools](https://docs.serverpod.dev/concepts/testing/get-started.md) are a different job. They boot an in-process server in `test` mode and roll the database back after each test, which is how you check correctness, not throughput.
 
@@ -28077,7 +28081,7 @@ The [test tools](https://docs.serverpod.dev/concepts/testing/get-started.md) are
 
 ## Run a production-like server
 
-A run under `serverpod start` logs every session, uses JIT, and hot reloads. Start the same kind of process you would deploy: [production (or staging) run mode](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md#run-modes), the project's Dockerfile (it builds with `dart build cli`), and a real Postgres with no `dataPath`.
+A run under `serverpod start` logs every session, uses JIT, and hot reloads. Start the same kind of process you would deploy. Use the [production (or staging) run mode](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md#run-modes), the project's Dockerfile (it builds with `dart build cli`), and a real Postgres with no `dataPath`.
 
 ```bash
 dart run bin/main.dart --mode production
@@ -28105,7 +28109,7 @@ A method on a module uses `{module}.{endpoint}/{method}`. [Streaming methods](ht
 
 ## Write a Locust scenario
 
-Locust is the default path: it already speaks this POST-and-JSON shape, and a [community benchmark](https://github.com/abdelaziz-mahdy/backend-benchmark/tree/main/backends/dart/server-pod/tests) uses it against Serverpod. Point each task at one method. Give database reads, database writes, and static methods their own files so you can tell them apart.
+Locust is the default path, because it already speaks this POST-and-JSON shape and a [community benchmark](https://github.com/abdelaziz-mahdy/backend-benchmark/tree/main/backends/dart/server-pod/tests) uses it against Serverpod. Point each task at one method. Give database reads, database writes, and static methods their own files so you can tell them apart.
 
 ```python
 from locust import FastHttpUser, task
@@ -28123,7 +28127,7 @@ Run it against the API server:
 locust -f locustfile.py --host http://localhost:8080
 ```
 
-Locust opens a web UI (port `8089` by default, separate from Serverpod's `8080`/`8081`/`8082`). Start with a small user count and raise it until something saturates. For think time between calls, set `wait_time` on the user class; omit it when you want a raw request ceiling. See [writing a locustfile](https://docs.locust.io/en/stable/writing-a-locustfile.html) for spawning, headless runs, and percentiles.
+Locust opens a web UI (port `8089` by default, separate from Serverpod's `8080`/`8081`/`8082`). Start with a small user count and raise it until something saturates. For think time between calls, set `wait_time` on the user class. Leave it out when you want a raw request ceiling. See [writing a locustfile](https://docs.locust.io/en/stable/writing-a-locustfile.html) for spawning, headless runs, and percentiles.
 
 Generic HTTP tools such as k6 and wrk work for the same POST-and-JSON calls. You encode the argument map yourself, and you lose the typed client.
 
@@ -28131,11 +28135,11 @@ Generic HTTP tools such as k6 and wrk work for the same POST-and-JSON calls. You
 
 Locust reports client-side requests per second, latency percentiles (p50, p95, p99), error rate, and timeouts. That is only half the picture. Watch the server at the same time.
 
-**Health probes**: `/livez` (process alive), `/readyz` (database, Redis, and custom indicators), `/startupz` (boot complete). Every server answers them; probe the API port (`8080` by default), since that is the server under load. During a run, `/readyz` is the one that tells you the server should still receive traffic. See [Health checks](https://docs.serverpod.dev/concepts/operations/health-checks.md).
+**Health probes**: `/livez` (process alive), `/readyz` (database, Redis, and custom indicators), `/startupz` (boot complete). Every server answers them. Probe the API port (`8080` by default), since that is the server under load. During a run, `/readyz` is the one that tells you the server should still receive traffic. See [Health checks](https://docs.serverpod.dev/concepts/operations/health-checks.md).
 
-**Health metrics** in [Insights](https://docs.serverpod.dev/tools/insights.md): CPU load average, memory, database `SELECT 1` latency, and HTTP connection counts (`active`, `closing`, `idle`). Collection runs once a minute. Leave that interval alone; a shorter one writes extra database rows and can distort the run. CPU and memory metrics are not collected on Windows.
+**Health metrics**: [Insights](https://docs.serverpod.dev/tools/insights.md) shows CPU load average, memory, database `SELECT 1` latency, and HTTP connection counts (`active`, `closing`, `idle`). Collection runs once a minute. Leave that interval alone, because a shorter one writes extra database rows and can distort the run. CPU and memory metrics are not collected on Windows.
 
-**Session and query logs** in Insights: endpoint, method, duration, query count, and whether the call or query was slow or failed. In `production`, a session is persisted only if it was slower than one second, it failed, or it produced a log or query entry. Fast successful calls leave no row, which is what you want.
+**Session and query logs**: Insights shows the endpoint, method, duration, query count, and whether the call or query was slow or failed. In `production`, a session is persisted only if it was slower than one second, it failed, or it produced a log or query entry. Fast successful calls leave no row, which is what you want.
 
 :::warning
 Turning on logging for every session or every query during a load test writes a database row per request and becomes the bottleneck. Keep the production defaults, or disable persistent session logs for the run (`sessionLogs.persistentEnabled: false`, or `SERVERPOD_SESSION_PERSISTENT_LOG_ENABLED=false`). If you need request traces, console logs with `consoleLogFormat: json` are cheaper than the log tables.
@@ -28169,7 +28173,7 @@ final client = Client('http://localhost:8080/');
 final result = await client.example.hello('World');
 ```
 
-Give each virtual user its own `Client` (or a small pool), drive the generated stubs, and time calls with `Stopwatch`. The client's default timeout is 20 seconds. Spawn many isolates or processes on the client; a single isolate will under-generate load.
+Give each virtual user its own `Client` (or a small pool), drive the generated stubs, and time calls with `Stopwatch`. The client's default timeout is 20 seconds. Spawn many isolates or processes on the client, because a single isolate won't generate enough load.
 
 ## Scenario types
 
