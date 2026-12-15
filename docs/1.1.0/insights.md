@@ -1,16 +1,1 @@
-# Serverpod Insights
-
-https://docs.serverpod.dev/1.1.0/insights
-
-This is documentation for Serverpod 1.1.0, which is no longer actively maintained. For up-to-date documentation, see the [latest version (4.2.0)](https://docs.serverpod.dev/framework.md).
-
-Serverpod has a companion app. It is currently available for Mac and Windows, but Linux is coming soon. The app has support for viewing your server's logs and health metrics, but we are adding many more features in version 1.2. You must use a version of the app that matches the version of Serverpod you use in your project, or not all features may work correctly.
-
-![Serverpod Insights](https://docs.serverpod.dev/img/serverpod-insights.webp)
-
-## Downloads
-
-| App version              | MacOS                                                                 | Windows                                                                 |
-| :----------------------- | :-------------------------------------------------------------------- | :---------------------------------------------------------------------- |
-| Serverpod 1.1.0 (latest) | [Download](https://downloads.serverpod.dev/macos/Serverpod-1.1.0.zip) | [Download](https://downloads.serverpod.dev/windows/serverpod-1.1.0.zip) |
-| Serverpod 1.0.0          | [Download](https://serverpod.dev/insights/Serverpod-1.0.0.zip)        | n/a                                                                     |
+Moved to https://docs.serverpod.dev/1.2.0/insights.md
