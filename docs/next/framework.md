@@ -11,7 +11,7 @@ No REST contracts to maintain, no language switching, and no boilerplate code.
 [Quickstart](https://docs.serverpod.dev/next/quickstart.md)
 [How Serverpod works](https://docs.serverpod.dev/next/how-it-works.md)
 
-Don't have Flutter set up? Try [Serverpod App Studio](https://docs.serverpod.dev/app-studio.md) instead.
+Don't have Flutter set up? Try [Serverpod App Studio](https://docs.serverpod.dev/appstudio.md) instead.
 
 ```dart title="server / greeting_endpoint.dart"
 class GreetingEndpoint extends Endpoint {
