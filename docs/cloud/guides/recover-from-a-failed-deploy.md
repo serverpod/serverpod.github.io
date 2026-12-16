@@ -142,3 +142,4 @@ When **Rollout** reports success, Cloud switches traffic to the new version.
 - [Logs](https://docs.serverpod.dev/cloud/concepts/logs.md) for the build-log and runtime-log surfaces.
 - [Deployment hooks](https://docs.serverpod.dev/cloud/concepts/deployment-hooks.md) for pre- and post-deploy hook failure semantics.
 - [Database](https://docs.serverpod.dev/cloud/concepts/database.md) for the migration model and how to reverse a schema change.
+- [Connect an AI agent to your project](https://docs.serverpod.dev/cloud/guides/connect-an-ai-agent.md) to let an AI coding agent diagnose a failed deploy for you.
