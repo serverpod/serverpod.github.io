@@ -2,20 +2,37 @@
 
 https://docs.serverpod.dev/app-studio
 
-App Studio is a development environment for building full-stack applications with Flutter and Serverpod. It sets up your backend, database, and frontend, with native performance on iOS, Android, desktop, and the web.
+App Studio is a development environment for building full-stack Flutter and Serverpod applications with native performance on iOS, Android, desktop, and the web.
 
 App Studio installs the development tools for you. All you need is your idea and an AI coding editor, such as Claude Code, Codex, or Cursor. App Studio doesn't include one. Projects you build are standalone apps that you can keep developing outside App Studio.
 
+## Build your first app in minutes
+
+Describe your idea to your AI agent. It builds the app, the server, and the database, and you see every change in the live preview.
+
+[Quickstart](https://docs.serverpod.dev/app-studio/quickstart.md)
+
 ![App Studio with a CRM app, built by an AI agent, running in the preview.](https://docs.serverpod.dev/img/app-studio/app-in-preview-desktop.webp)
 
-## What can you do with App Studio?
+## Explore the docs
 
-- **Build a full-stack app** by describing it to your AI agent, which builds the app, the server, and the database.
-- **See every change** in a preview that updates as the agent works.
-- **Test your app** in its mobile and desktop versions, in light and dark mode.
-- **Publish your app** to Serverpod Cloud and share it with anyone.
+### Installation
 
-## Start building
+Download App Studio. It sets up Flutter, Serverpod, and other required tools.
+
+[Install App Studio](https://docs.serverpod.dev/app-studio/installation.md)
+
+### Build your app
+
+Create a project, prompt your AI agent, and test your app in the live preview.
+
+[Build with your AI agent](https://docs.serverpod.dev/app-studio/build.md)
+
+### Go live
+
+Publish your app online with Serverpod Cloud and share the web app with anyone.
+
+[Publish your app](https://docs.serverpod.dev/app-studio/deploy.md)
 
 ## Who is App Studio for?
 
@@ -23,4 +40,6 @@ App Studio installs the development tools for you. All you need is your idea and
 - **Developers:** Try Flutter and Serverpod without setting up a development environment yourself.
 - **Startups and agencies:** Go from an idea to a live app.
 
-If you already have Flutter installed and prefer the terminal, use the [Serverpod Framework](https://docs.serverpod.dev/framework.md) instead.
+**Already have Flutter and prefer the terminal?** Use Serverpod Framework instead.
+
+[Go to Serverpod Framework](https://docs.serverpod.dev/framework.md)
