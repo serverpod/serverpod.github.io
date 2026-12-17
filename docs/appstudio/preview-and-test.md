@@ -2,19 +2,21 @@
 
 https://docs.serverpod.dev/appstudio/preview-and-test
 
-The preview runs your app inside App Studio, which lets you test it as you build. Use the controls at the top right to change how your app is displayed or to restart it.
+The preview runs your app inside App Studio, which lets you test it as you build. Use the controls in the panel on the left to change how your app is displayed or to restart it.
 
-![The App Studio preview with a CRM app in the desktop view. The preview and restart controls are at the top right.](https://docs.serverpod.dev/img/app-studio/app-in-preview-desktop.webp)
+![The App Studio preview with a CRM app in the desktop view. The panel on the left shows the restart, device, and theme controls.](https://docs.serverpod.dev/img/app-studio/app-in-preview-desktop.webp)
 
-## Switch between mobile and desktop
+## Switch between phone, tablet, and desktop
 
-Use the device buttons to check each version of your app:
+Use the device buttons at the bottom of the panel to check each version of your app:
 
-- **Mobile** shows the mobile version of your app.
-- **Mobile landscape** shows the mobile version turned sideways.
+- **Phone** shows your app on a phone.
+- **Tablet** shows your app on a tablet.
 - **Desktop** shows the desktop version of your app.
 
-To hide the App Studio toolbar and see only your app, click  **Minimize preview**.
+To turn the phone or tablet sideways, click **Rotate Device**.
+
+To give your app more room, click  **Minimize panel**. The panel shrinks to a strip of icons. To open it again, click the same button at the top of the strip.
 
 ## Switch between light and dark mode
 
@@ -32,7 +34,9 @@ App Studio updates the preview as your agent makes changes. If a change doesn't 
 - **Hot restart** quickly restarts your app and server with the latest code.
 - **Full restart** stops your app and server, then builds and starts them again.
 
-When the status shows **Running**, your app is ready to use again.
+When the server, the database, and the app show **Running**, your app is ready to use again.
+
+If your app still doesn't work, click  **Show logs** to see what went wrong.
 
 ## Next steps
 

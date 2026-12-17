@@ -57,7 +57,7 @@ If Git or curl isn't installed on Linux, App Studio shows a command to install t
 
    When setup finishes, the home screen opens, where you can create a new project or open an existing one.
 
-   ![The App Studio home screen with the New Project and Open Project buttons.](https://docs.serverpod.dev/img/app-studio/home-screen.webp)
+   ![The App Studio home screen with the New Project and Open Project buttons and the list of recent projects.](https://docs.serverpod.dev/img/app-studio/home-screen.webp)
 
 ## Uninstall App Studio
 

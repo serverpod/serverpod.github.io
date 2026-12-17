@@ -45,19 +45,19 @@ Build your idea into a full-stack app with App Studio and your AI coding editor,
 
    On the home screen, click **New Project**.
 
-   ![The App Studio home screen with the New Project and Open Project buttons.](https://docs.serverpod.dev/img/app-studio/home-screen.webp)
+   ![The App Studio home screen with the New Project and Open Project buttons and the list of recent projects.](https://docs.serverpod.dev/img/app-studio/home-screen.webp)
 
 2) **Enter the project details**
 
    Enter a **Project name**. Use lowercase letters, numbers, and underscores, starting with a letter.
 
-   Under **Location**, click **Choose** and select the folder to save the project in.
+   Under **Location**, keep the suggested folder or click **Choose** to select another one.
 
    Under **External AI editor**, select your AI coding editor.
 
    Click **Create**.
 
-   ![The New Project window with fields for the project name, the location, and the external AI editor.](https://docs.serverpod.dev/img/app-studio/new-project.webp)
+   ![The New Project screen with fields for the project name, the location, and the external AI editor.](https://docs.serverpod.dev/img/app-studio/new-project.webp)
 
 3) **Wait for the project to start**
 
@@ -65,9 +65,11 @@ Build your idea into a full-stack app with App Studio and your AI coding editor,
 
    While you wait, you can click **Prompt Generator** to turn your idea into a prompt, or click **Dismiss** to continue.
 
-   When the project has started, the status shows **Running** and the sample app appears in the preview.
+   When the project has started, the server, the database, and the app show **Running** in the panel on the left, and the sample app appears in the preview.
 
-   ![App Studio with the status Running and the sample app in the preview.](https://docs.serverpod.dev/img/app-studio/sample-app-running.webp)
+   A **Your project has started** dialog also opens. Click **Dismiss** to try the sample app first, and open the project in your editor in the next section.
+
+   ![App Studio with the server, the database, and the sample app running, and the sample app in the phone preview.](https://docs.serverpod.dev/img/app-studio/sample-app-running.webp)
 
 4) **Try the sample app**
 
@@ -75,7 +77,7 @@ Build your idea into a full-stack app with App Studio and your AI coding editor,
 
    The server responds with `Hello [your_name]`, which confirms that the app and its server are running.## Build your app1) **Open the project in your editor**
 
-   In the App Studio toolbar, click the button for the editor you selected. For example, if you selected Claude Code, click **Open in Claude Code**.
+   At the top of the App Studio panel, click the button for the editor you selected. For example, if you selected Claude Code, click **Open in Claude Code**.
 
 2) **Prompt your agent**
 
@@ -85,9 +87,8 @@ Build your idea into a full-stack app with App Studio and your AI coding editor,
    Build a modern CRM for a B2B sales team. Users can manage companies, contacts, and deals. Use a sleek theme with vibrant accent colors, compact layouts, and data-rich dashboards.
    ```
 
-   As your agent builds, App Studio recompiles the app and updates the live preview with each change. Keep prompting your agent to make changes or add features.## Preview and test your appUse the controls at the top right of App Studio to test your app.![The restart buttons and the device, theme, and minimize buttons at the top right of App Studio.](https://docs.serverpod.dev/img/app-studio/preview-controls.webp)*   **Device buttons** switch between the mobile and desktop versions of your app.
-*  **Theme buttons** switch between light and dark mode.
-* **Hot restart** quickly restarts your app and server with the latest code.
+   As your agent builds, App Studio recompiles the app and updates the live preview with each change. Keep prompting your agent to make changes or add features.## Preview and test your appUse the controls in the App Studio panel to test your app.![The Phone, Tablet, Desktop, Rotate Device, and theme buttons at the bottom of the App Studio panel.](https://docs.serverpod.dev/img/app-studio/view-controls.webp)At the bottom of the panel, these buttons change how your app is displayed:*   **Device buttons** switch between the phone, tablet, and desktop versions of your app.
+*  **Theme buttons** switch between light and dark mode.![The Hot restart, Full restart, and Show logs buttons and Open in Claude Code at the top of the App Studio panel.](https://docs.serverpod.dev/img/app-studio/restart-controls.webp)At the top of the panel, these buttons restart your app:* **Hot restart** quickly restarts your app and server with the latest code.
 * **Full restart** stops your app and server, then builds and starts them again.To learn more, see [Preview and test your app](https://docs.serverpod.dev/appstudio/preview-and-test.md).## Share your app publiclyYour app is now running on your computer. To share it with other people, publish it to [Serverpod Cloud](https://docs.serverpod.dev/cloud.md), which hosts it at a public web address.1) **Create a Serverpod Cloud account**
 
    [Sign up for Serverpod Cloud](https://console.serverpod.dev/). Your first Starter project includes a one-month [free trial](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md#free-trial), with no credit card required.
@@ -96,7 +97,7 @@ Build your idea into a full-stack app with App Studio and your AI coding editor,
 
 2) **Start publishing**
 
-   In the App Studio toolbar, click **Publish to Cloud**.
+   In the App Studio panel, click **Publish to Cloud**.
 
    The **Publish to Serverpod Cloud** window opens, and your browser opens the Serverpod Cloud sign-in page.
 
