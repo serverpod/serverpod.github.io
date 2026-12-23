@@ -11034,7 +11034,7 @@ Offline sync has these limits:
 - **Synced tables have stricter modeling rules.** Row ids are UUIDs, relations connect only synced tables, required foreign keys need the [`deferred`](https://docs.serverpod.dev/concepts/data-and-the-database/database/relations/deferrable-constraints.md) keyword, and unique indexes are per space. [Model synced data](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling.md) covers every rule, and `serverpod generate` reports most broken rules.
 - **Schema changes stop outdated apps from syncing.** After most changes to synced tables, such as a new column, every installed app must update before it can sync again. To plan schema changes for installed apps, see [Change a synced schema](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/schema-changes.md).
 - **The module doesn't reconnect.** You can sync once, or keep a continuous sync running until your app cancels the sync. A continuous sync ends when the connection drops. When connectivity returns, start a new continuous sync in your app. [Set up offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/setup.md) shows how.
-- **Changes from devices don't go through your endpoints.** Before applying a change, the module checks that the user is a member of the space with write access. The module also checks that the row belongs to that space. There is no hook to inspect or reject a change before it's applied. Put any validation that needs the server in an endpoint.
+- **Changes from devices don't go through your endpoints.** Before applying a change, the module checks that the user is a member of the space with write access. The module also checks that the row belongs to that space. There is no hook to inspect or reject a change before it's applied. Put any validation that needs the server in an endpoint. To run server code after a sync commits changes, such as notifying the other members of a space, see [React to synced changes](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/setup.md#react-to-synced-changes).
 - **Deleted rows and sync metadata stay in the database.** Every written column keeps a timestamp, and a deleted row stays hidden in its table with a record of the delete. For storage and timing overhead, see the [Performance section](https://pub.dev/packages/serverpod_offline_sync#performance) on pub.dev.
 
 ## Rules for every write
@@ -11065,15 +11065,15 @@ Three rules keep your code from losing another device's edits, writing rows that
 
 Each page covers one part of working with synced data:
 
-| Page                                                                                                                        | Use it to                                                                         |
-| --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| [Set up offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/setup.md)             | Add the module, declare synced tables, open the local database, and run the sync. |
-| [Model synced data](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling.md)            | Design tables so concurrent edits merge the way users expect.                     |
-| [Share data with spaces](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/spaces.md)         | Give several users access to the same rows from your endpoints.                   |
-| [Deleted and hidden rows](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/deleted-rows.md)  | Show what users deleted, build a trash, and restore rows.                         |
-| [How merges work](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/how-merges-work.md)       | Predict a merge or explain synced data that looks wrong.                          |
-| [Change a synced schema](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/schema-changes.md) | Change synced tables after the app is in users' hands.                            |
-| [Test offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/testing.md)             | Run offline sync inside `withServerpod` tests.                                    |
+| Page                                                                                                                        | Use it to                                                                                                  |
+| --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| [Set up offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/setup.md)             | Add the module, declare synced tables, open the local database, run the sync, and react to synced changes. |
+| [Model synced data](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling.md)            | Design tables so concurrent edits merge the way users expect.                                              |
+| [Share data with spaces](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/spaces.md)         | Give several users access to the same rows from your endpoints.                                            |
+| [Deleted and hidden rows](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/deleted-rows.md)  | Show what users deleted, build a trash, and restore rows.                                                  |
+| [How merges work](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/how-merges-work.md)       | Predict a merge or explain synced data that looks wrong.                                                   |
+| [Change a synced schema](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/schema-changes.md) | Change synced tables after the app is in users' hands.                                                     |
+| [Test offline sync](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/testing.md)             | Run offline sync inside `withServerpod` tests.                                                             |
 
 ## Related
 
@@ -11270,13 +11270,71 @@ await stopSync();
 await session.close();
 ```
 
+## React to synced changes
+
+You can give a sync a callback, `onMergeSuccess`, that runs each time the sync commits changes. On the device, a [watch](https://docs.serverpod.dev/concepts/data-and-the-database/database/crud.md#watching-rows) already keeps widgets up to date, so use the callback for other work, such as refreshing data your app keeps outside the database. On the server, use it to act on changes that devices sent, such as notifying the other members of a space.
+
+A sync commits changes in batches. After each batch, the callback receives one event for each space the batch changed. Each event reports changes in one direction:
+
+- `OfflineSyncReceivedMerge`: Changes came in and were committed. On the device, they came from the server, and on the server, they came from a device. Its `affectedTables` lists the tables whose rows may have changed.
+- `OfflineSyncSentMerge`: Changes went out, and the other side confirmed it committed them.
+
+### On the device
+
+Pass `onMergeSuccess` to `syncOnce` or `syncContinuously`:
+
+```dart
+await client.offlineSync.syncOnce(
+  session,
+  onMergeSuccess: (event) {
+    if (event case OfflineSyncReceivedMerge(:final affectedTables)) {
+      if (affectedTables.contains(Task.t.tableName)) refreshTaskSummary();
+    }
+  },
+);
+```
+
+If the callback throws, the sync ends with that error, and the changes stay committed.
+
+### On the server
+
+A single callback runs for every sync on your server. Register it with `configureOfflineSync` in `lib/server.dart`, before `pod.start()`:
+
+```dart
+import 'package:serverpod_offline_sync_server/serverpod_offline_sync_server.dart';
+
+import 'src/generated/serverpod.dart';
+
+void run(List<String> args) async {
+  final pod = Serverpod(args);
+
+  pod.configureOfflineSync(
+    onMergeSuccess: (session, event) async {
+      if (event is! OfflineSyncReceivedMerge) return;
+      await notifyOtherMembers(session, event.spaceUuid, event.syncingUserId);
+    },
+  );
+
+  await pod.start();
+}
+```
+
+The event's `spaceUuid` is the space the changes belong to, and `syncingUserId` is the signed-in user whose sync sent them. If the callback throws, the server logs the error and the sync goes on.
+
+### Keep the callback short and safe to repeat
+
+Two things apply on the device and on the server:
+
+- **The sync waits for your callback.** Keep the callback short. On the server, the callback's `session` is open only while the callback runs, so schedule longer work, for example as a [future call](https://docs.serverpod.dev/concepts/scheduling/future-calls.md), and give it the ids it needs from the event.
+- **An event can be missed or repeated.** An interrupted sync can skip an event, and a retried batch can report one again. Don't rely on the callback for work that must run exactly once.
+
 ## Troubleshooting
 
 - **Sync fails with `ServerpodClientUnauthorized`.** The user isn't signed in, and sync only works for a signed-in user. Start the sync after the user signs in.
 - **Sync fails with `OfflineSyncTablesHashMismatchException`.** The app and the server have different versions of the synced tables, because one of them is out of date. Update the one that's behind. See [Change a synced schema](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/schema-changes.md).
 - **Sync throws `This database is not an OfflineSyncDatabase`.** The session came from `createSession`, which opens a local database without sync. Open the database with `createSyncSession` instead.
 - **A server write throws `No user clock found for transaction or persistent user ID`.** Your server code wrote to a synced table outside `transactionForUser`. Run the write inside `transactionForUser`, as [Read and write on the server](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/spaces.md#read-and-write-on-the-server) shows.
-- **Sync fails with `OfflineSyncIntegrityViolationException`.** The server or the device rejected a change it couldn't merge, such as a row whose id another space already uses. It recorded the reason in its `offline_sync_integrity_violations` table. When the server rejects the change, the device sees `ConnectionClosedException` instead, and its sync keeps failing. Check that table on the server and on the device for the row (`domainTableName`, `uuidRowId`) and the reason (`type`), then fix that row.
+- **Sync fails with `OfflineSyncIntegrityViolationException`.** The server or the device rejected a change it couldn't merge, such as a row whose id another space already uses. It recorded the reason in its `offline_sync_integrity_violations` table. When the server rejects the change, the device sees `ConnectionClosedException` instead. Offline sync can't repair or skip a rejected change, so every later sync from that device fails the same way. To find the row and the reason, check that table on the server and on the device for `domainTableName`, `uuidRowId`, and `type`. When another space already uses the row's id, check how your app builds ids. [Derive ids from the data](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling.md#derive-ids-from-the-data) shows how to keep an id inside one space.
 
 ## Related
 
@@ -11299,19 +11357,19 @@ Serverpod adds a `spaceId` field to every synced table. The field records which 
 
 The `serverpod generate` command reports any synced table model that breaks these rules:
 
-| Rule                                                 | What to do                                                                                                                                                                                                                         |
-| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The id is a UUID                                     | Leave `id` out and Serverpod adds one, or declare `id: UuidValue?, defaultPersist=random_v7`. The id is generated wherever the row is created, so a row created offline has its id right away.                                     |
-| Relations connect only synced tables                 | To point at a row in a table that doesn't sync, store its id in a plain field without `relation`. Give the field the same type as that table's id.                                                                                 |
-| Required relations are deferred                      | Add [`deferred`](https://docs.serverpod.dev/concepts/data-and-the-database/database/relations/deferrable-constraints.md) to every relation with a non-nullable foreign key, because a merge can add a child row before its parent. |
-| Unique indexes are per space                         | List `spaceId` in the index's fields, as in `fields: spaceId, name`. An index made only of nullable foreign keys to synced tables can leave it out, such as the index of a one-to-one relation.                                    |
-| Unique indexes have a field offline sync can replace | Include a `String`, a nullable field, or a `UuidValue` without a relation. When two rows conflict, offline sync gives the losing row a replacement value in that field.                                                            |
-| One-to-one relations are optional                    | Make the foreign key nullable.                                                                                                                                                                                                     |
-| Every field reaches every member's device            | Keep secrets and server-only data in tables that don't sync, because synced fields can't use `scope=serverOnly`.                                                                                                                   |
+| Rule                                                 | What to do                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The id is a UUID                                     | Leave `id` out and Serverpod adds one, or declare `id: UuidValue?, defaultPersist=random_v7`. The id is generated wherever the row is created, so a row created offline has its id right away.                                                                                                                                                                                                                                         |
+| Relations connect only synced tables                 | To point at a row in a table that doesn't sync, store its id in a plain field without `relation`. Give the field the same type as that table's id.                                                                                                                                                                                                                                                                                     |
+| Required relations are deferred                      | Add [`deferred`](https://docs.serverpod.dev/concepts/data-and-the-database/database/relations/deferrable-constraints.md) to every relation with a non-nullable foreign key, because a merge can add a child row before its parent.                                                                                                                                                                                                     |
+| Unique indexes are per space                         | Scope a unique field to its space with [`unique(per=spaceId)`](https://docs.serverpod.dev/concepts/data-and-the-database/database/indexing.md#composite-unique-constraints), as in `name: String, unique(per=spaceId)`. In an `indexes` entry, list `spaceId` in its fields, as in `fields: spaceId, name`. An index made only of nullable foreign keys to synced tables can leave it out, such as the index of a one-to-one relation. |
+| Unique indexes have a field offline sync can replace | Include a `String`, a nullable field, or a `UuidValue` without a relation. When two rows conflict, offline sync gives the losing row a replacement value in that field.                                                                                                                                                                                                                                                                |
+| Unique indexes leave out JSON fields                 | Keep `List`, `Map`, `Set`, and nested model fields out of unique indexes, because Serverpod stores them as JSON.                                                                                                                                                                                                                                                                                                                       |
+| One-to-one relations are optional                    | Make the foreign key nullable.                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Every field reaches every member's device            | Keep secrets and server-only data in tables that don't sync, because synced fields can't use `scope=serverOnly`.                                                                                                                                                                                                                                                                                                                       |
 
-Two more rules apply, but `serverpod generate` doesn't check them:
+One more rule applies, but `serverpod generate` doesn't check it:
 
-- **Unique indexes can't include JSON fields.** That covers `List`, `Map`, `Set`, and nested model fields. The server and the app throw a `StateError` when they first use the database.
 - **Relations can't reach another space.** A parent in another space counts as missing, so the child is handled as [Relations after a merge](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/how-merges-work.md#relations-after-a-merge) describes. To link to a row in another space, store its id in a plain `UuidValue` field without `relation`. Look it up with a second query, which can come back empty.
 
 ## Design for concurrent edits
@@ -11347,7 +11405,7 @@ UuidValue tagId(UuidValue spaceUuid, String name) =>
 Three rules keep derived ids working:
 
 - **Derive ids only from data that identifies one thing.** Rows with the same id merge into one row, so two different tasks that share a title, such as "Buy milk", would become one.
-- **Build the id from the space's UUID.** An id can belong to only one space. If two spaces derive the same id, the second row is rejected, and the device that synced it can't sync until the row is fixed. [Troubleshooting](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/setup.md#troubleshooting) shows how to find the row.
+- **Build the id from the space's UUID.** An id can belong to only one space. If two spaces derive the same id, the second row is rejected, and every later sync from the device that synced it fails. [Troubleshooting](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/setup.md#troubleshooting) shows how to find the row.
 - **Insert with [`ignoreConflicts: true`](https://docs.serverpod.dev/concepts/data-and-the-database/database/crud.md#ignoring-conflicts) to skip rows that already exist.** Another device may have created the row already. The insert also [restores the row](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/deleted-rows.md#restore-a-row) if a user deleted it.
 
 ## Choose `onDelete` for each relation
@@ -11672,7 +11730,7 @@ Each column merges on its own. When two devices edit the same column, the edit w
 - **Time comes from the device that made the edit.** An edit made offline keeps the time it was made, so an older edit that syncs later still loses to a newer one.
 - **A full-row save edits every column.** Each column gets a new timestamp, even if its value didn't change. That's why your code should [update only the columns that changed](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync.md#rules-for-every-write).
 - **A list, map, set, or nested model is one value.** The newer edit replaces the whole value. To keep additions from several devices, use child rows, as [Model synced data](https://docs.serverpod.dev/concepts/data-and-the-database/database/offline-sync/modeling.md) shows.
-- **Device clocks must be close.** A sync fails with `ClockDriftException` if it brings in a change dated more than a minute in the future. A write fails the same way if the device's clock is more than a minute behind the newest change it has seen. Fix the device's clock to write and sync again.
+- **Device clocks must be close.** A sync fails with `ClockDriftException` if it brings in a change dated more than a minute in the future. A write fails the same way if the device's clock is more than a minute behind the newest change it has seen. If the device's clock is more than a minute fast instead, the server rejects its changes, and its sync fails with `ConnectionClosedException`. Fixing a slow clock lets the device write and sync again right away. After a fast clock is fixed, the device can't write or sync until real time is within a minute of the changes it wrote, because those changes keep their future time.
 
 ## Deletes and restores
 
