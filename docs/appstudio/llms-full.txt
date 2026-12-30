@@ -1,0 +1,515 @@
+# App Studio documentation
+
+> The App Studio documentation as a single markdown file. Every page starts with its title and canonical URL.
+
+---
+
+# App Studio
+
+https://docs.serverpod.dev/appstudio
+
+App Studio is a development environment for building full-stack Flutter and Serverpod applications with native performance on iOS, Android, desktop, and the web.
+
+App Studio installs the development tools for you. All you need is your idea and an AI coding editor, such as Claude Code, Codex, or Cursor. App Studio doesn't include one. Projects you build are standalone apps that you can keep developing outside App Studio.
+
+## Build your first app in minutes
+
+Describe your idea to your AI agent. It builds the app, the server, and the database, and you see every change in the live preview.
+
+[Quickstart](https://docs.serverpod.dev/appstudio/quickstart.md)
+
+![App Studio with a CRM app, built by an AI agent, running in the preview.](https://docs.serverpod.dev/img/app-studio/app-in-preview-desktop.webp)
+
+## Explore the docs
+
+### Installation
+
+Download App Studio. It sets up Flutter, Serverpod, and other required tools.
+
+[Install App Studio](https://docs.serverpod.dev/appstudio/installation.md)
+
+### Build your app
+
+Create a project, prompt your AI agent, and test your app in the live preview.
+
+[Build with your AI agent](https://docs.serverpod.dev/appstudio/build.md)
+
+### Go live
+
+Publish your app online with Serverpod Cloud and share the web app with anyone.
+
+[Publish your app](https://docs.serverpod.dev/appstudio/deploy.md)
+
+## Who is App Studio for?
+
+- **People with an app idea:** Describe what you want to your agent in plain language. You don't need coding experience.
+- **Developers:** Try Flutter and Serverpod without setting up a development environment yourself.
+- **Startups and agencies:** Go from an idea to a live app.
+
+**Already have Flutter and prefer the terminal?** Use Serverpod Framework instead.
+
+[Go to Serverpod Framework](https://docs.serverpod.dev/framework.md)
+
+---
+
+# Installation
+
+https://docs.serverpod.dev/appstudio/installation
+
+App Studio sets up your development environment for you. Download and open it, and it installs Flutter, Serverpod, and the other tools you need to start building apps.
+
+## Before you start
+
+You need:
+
+- A Mac with Apple silicon, a Windows PC, or a Linux PC.
+- An AI coding editor (Antigravity, Claude Code, Codex, Cursor, OpenCode, or VS Code).
+
+## Install App Studio
+
+Download App Studio for your operating system.
+
+[Download for macOS](https://serverpod.dev/appstudio-download/macos)
+[Download for Windows](https://serverpod.dev/appstudio-download/windows)
+[Download for Linux](https://serverpod.dev/appstudio-download/linux)
+
+On macOS, unzip the download, move App Studio to the **Applications** folder, and open it.
+
+On Windows, run the installer and open App Studio.
+
+On Linux, right-click the AppImage you downloaded and select **Properties**. Turn on **Executable as Program** or **Allow executing file as program**, then open App Studio.
+
+:::note
+
+If Git or curl isn't installed on Linux, App Studio shows a command to install them. Copy the command, run it in a terminal, then click **Check again**.
+
+:::
+
+## Set up your tools
+
+1. **Review the required tools**
+
+   When App Studio opens, the **Set up your tools** window appears. It checks your computer for the tools required to build apps and marks the ones you already have as **Installed**.
+
+   **macOS**
+
+   Apple's command line tools, Flutter, and Serverpod
+
+   **Windows**
+
+   Developer Mode, Git for Windows, Flutter, and Serverpod
+
+   **Linux**
+
+   System packages, Flutter, and Serverpod
+
+2. **Install the tools**
+
+   Click **Install** to add the tools you don't have yet. The download can take several minutes.
+
+   If your computer asks for permission during setup, approve it.
+
+   When setup finishes, the home screen opens, where you can create a new project or open an existing one.
+
+   ![The App Studio home screen with the New Project and Open Project buttons and the list of recent projects.](https://docs.serverpod.dev/img/app-studio/home-screen.webp)
+
+## Uninstall App Studio
+
+**macOS**
+
+1. **Start the uninstall**
+
+   Open the **App Studio** menu in the menu bar and click **Uninstall**.
+
+2. **Choose the tools to remove**
+
+   The window lists the tools App Studio installed, and all of them are selected. Deselect any tool you want to keep, then click **Uninstall**.
+
+3. **Remove the app**
+
+   When you see that App Studio has been uninstalled, quit it, then drag the app to the Trash.
+
+**Windows**
+
+1. **Start the uninstall**
+
+   Open the **Help** menu and click **Uninstall App Studio**.
+
+2. **Choose the tools to remove**
+
+   The window lists the tools App Studio installed, and all of them are selected except Developer Mode. Deselect any tool you want to keep, then click **Uninstall**.
+
+3. **Remove the app**
+
+   When you see that App Studio has been uninstalled, quit it, then remove the app from **Settings** > **Apps** > **Installed apps**.
+
+**Linux**
+
+App Studio doesn't remove the tools it installed on Linux. To remove App Studio itself, open the **Help** menu and click **Remove from Applications**, which takes it out of your app launcher, then delete the AppImage file. If you added App Studio to your launcher with another tool, such as Gear Lever or AppImageLauncher, remove it with that tool instead.
+
+Your projects stay in the folders where you saved them.
+
+## Next steps
+
+To start building your app, [create a project](https://docs.serverpod.dev/appstudio/build.md#create-a-project).
+
+---
+
+# App Studio quickstart
+
+https://docs.serverpod.dev/appstudio/quickstart
+
+Build your idea into a full-stack app with App Studio and your AI coding editor, then share it publicly. You finish with an app that anyone can use on the web.
+
+## Before you start
+
+You need:
+
+- A Mac with Apple silicon, a Windows PC, or a Linux PC.
+- An AI coding editor (Antigravity, Claude Code, Codex, Cursor, OpenCode, or VS Code).
+
+## Set up App Studio
+
+1. **Download and open App Studio**
+
+   [Download for macOS](https://serverpod.dev/appstudio-download/macos)
+   [Download for Windows](https://serverpod.dev/appstudio-download/windows)
+   [Download for Linux](https://serverpod.dev/appstudio-download/linux)
+
+   On macOS, unzip the download, move App Studio to the **Applications** folder, and open it.
+
+   On Windows, run the installer and open App Studio.
+
+   On Linux, right-click the AppImage you downloaded and select **Properties**. Turn on **Executable as Program** or **Allow executing file as program**, then open App Studio.
+
+   :::note
+
+   If Git or curl isn't installed on Linux, App Studio shows a command to install them. Copy the command, run it in a terminal, then click **Check again**.
+
+   :::
+
+2. **Review the required tools**
+
+   When App Studio opens, the **Set up your tools** window appears. It checks your computer for the tools required to build apps and marks the ones you already have as **Installed**.
+
+   **macOS**
+
+   Apple's command line tools, Flutter, and Serverpod
+
+   **Windows**
+
+   Developer Mode, Git for Windows, Flutter, and Serverpod
+
+   **Linux**
+
+   System packages, Flutter, and Serverpod
+
+3. **Install the tools**
+
+   Click **Install** to add the tools you don't have yet. The download can take several minutes.
+
+   When setup finishes, the home screen opens, where you can create a new project or open an existing one.
+
+## Create a project
+
+1. **Start a new project**
+
+   On the home screen, click **New Project**.
+
+   ![The App Studio home screen with the New Project and Open Project buttons and the list of recent projects.](https://docs.serverpod.dev/img/app-studio/home-screen.webp)
+
+2. **Enter the project details**
+
+   Enter a **Project name**. Use lowercase letters, numbers, and underscores, starting with a letter.
+
+   Under **Location**, keep the suggested folder or click **Choose** to select another one.
+
+   Under **External AI editor**, select your AI coding editor.
+
+   Click **Create**.
+
+   ![The New Project screen with fields for the project name, the location, and the external AI editor.](https://docs.serverpod.dev/img/app-studio/new-project.webp)
+
+3. **Wait for the project to start**
+
+   App Studio builds and starts the sample app and its server. The first run takes a minute or two.
+
+   While you wait, you can click **Prompt Generator** to turn your idea into a prompt, or click **Dismiss** to continue.
+
+   When the project has started, the server, the database, and the app show **Running** in the panel on the left, and the sample app appears in the preview.
+
+   A **Your project has started** dialog also opens. Click **Dismiss** to try the sample app first, and open the project in your editor in the next section.
+
+   ![App Studio with the server, the database, and the sample app running, and the sample app in the phone preview.](https://docs.serverpod.dev/img/app-studio/sample-app-running.webp)
+
+4. **Try the sample app**
+
+   In the sample app, enter your name and click the **Send** icon or press **Enter**.
+
+   The server responds with `Hello [your_name]`, which confirms that the app and its server are running.
+
+## Build your app
+
+1. **Open the project in your editor**
+
+   At the top of the App Studio panel, click the button for the editor you selected. For example, if you selected Claude Code, click **Open in Claude Code**.
+
+2. **Prompt your agent**
+
+   Enter your prompt to instruct the AI agent to build your app. If you don't have a prompt yet, try this example:
+
+   ```text
+   Build a modern CRM for a B2B sales team. Users can manage companies, contacts, and deals. Use a sleek theme with vibrant accent colors, compact layouts, and data-rich dashboards.
+   ```
+
+   As your agent builds, App Studio recompiles the app and updates the live preview with each change. Keep prompting your agent to make changes or add features.
+
+## Preview and test your app
+
+Use the controls in the App Studio panel to test your app.
+
+![The Phone, Tablet, Desktop, Rotate Device, and theme buttons at the bottom of the App Studio panel.](https://docs.serverpod.dev/img/app-studio/view-controls.webp)
+
+At the bottom of the panel, these buttons change how your app is displayed:
+
+-   **Device buttons** switch between the phone, tablet, and desktop versions of your app.
+- **Rotate Device** turns the phone or tablet sideways.
+-  **Theme buttons** switch between light and dark mode.
+
+![The Hot restart, Full restart, and Show logs buttons and Open in Claude Code at the top of the App Studio panel.](https://docs.serverpod.dev/img/app-studio/restart-controls.webp)
+
+At the top of the panel, these buttons restart your app or show its logs:
+
+- **Hot restart** quickly restarts your app and server with the latest code.
+- **Full restart** stops your app and server, then builds and starts them again.
+- **Show logs** opens the logs of your app and server, so you can see what went wrong.
+
+To learn more, see [Preview and test your app](https://docs.serverpod.dev/appstudio/preview-and-test.md).
+
+## Share your app publicly
+
+Your app is now running on your computer. To share it with other people, publish it to [Serverpod Cloud](https://docs.serverpod.dev/cloud.md), which hosts it at a public web address.
+
+1. **Create a Serverpod Cloud account**
+
+   [Sign up for Serverpod Cloud](https://console.serverpod.dev/). Your first Starter project includes a one-month [free trial](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md#free-trial), with no credit card required.
+
+   If you already have an account, skip this step.
+
+2. **Start publishing**
+
+   In the App Studio panel, click **Publish to Cloud**.
+
+   The **Publish to Serverpod Cloud** window opens, and your browser opens the Serverpod Cloud sign-in page.
+
+   ![The Publish to Serverpod Cloud window, waiting for you to sign in to Serverpod Cloud in the browser.](https://docs.serverpod.dev/img/app-studio/publish-to-cloud.webp)
+
+3. **Sign in and create a Serverpod Cloud project**
+
+   In the browser, select your account.
+
+   Enter a **Project ID**, which becomes part of your app's web address. The **Starter** plan is selected by default.
+
+   Click **Launch Project**, then return to App Studio.
+
+4. **Wait for the deployment to finish**
+
+   The **Publish to Serverpod Cloud** window shows the deployment's progress.
+
+   When it finishes, the window shows **Published to Serverpod Cloud**. Your app is live at the **Web** address, `https://<project-id>.serverpod.space`.
+
+   ![The Published to Serverpod Cloud window with the Web, API, and Insights addresses of the deployed app.](https://docs.serverpod.dev/img/app-studio/published-to-cloud.webp)
+
+You built a full-stack Flutter and Serverpod app with App Studio and published it on the web. To view logs and metrics or add a custom domain, see [Manage your live app](https://docs.serverpod.dev/appstudio/deploy.md#manage-your-live-app).
+
+---
+
+# Build with your AI agent
+
+https://docs.serverpod.dev/appstudio/build
+
+Create a project in App Studio, then prompt your AI agent to build your app. The agent writes the code, and App Studio updates the live preview as it works.
+
+## Create a project
+
+Each app you build has its own project, a folder on your computer that holds the app and its server.
+
+1. **Start a new project**
+
+   On the home screen, click **New Project**.
+
+   ![The App Studio home screen with the New Project and Open Project buttons and the list of recent projects.](https://docs.serverpod.dev/img/app-studio/home-screen.webp)
+
+2. **Enter the project details**
+
+   Enter a **Project name**. Use lowercase letters, numbers, and underscores, starting with a letter.
+
+   Under **Location**, keep the suggested folder or click **Choose** to select another one.
+
+   Under **External AI editor**, select your AI coding editor. App Studio sets up the project with the skills and MCP servers that the editor's AI agent needs to build your app.
+
+   Click **Create**.
+
+   ![The New Project screen with fields for the project name, the location, and the external AI editor.](https://docs.serverpod.dev/img/app-studio/new-project.webp)
+
+3. **Wait for the project to start**
+
+   App Studio builds and starts the sample app and its server. The first run takes a minute or two.
+
+   While you wait, you can click **Prompt Generator** to turn your idea into a prompt, or click **Dismiss** to continue.
+
+   When the project has started, the server, the database, and the app show **Running** in the panel on the left, and the sample app appears in the preview.
+
+   A **Your project has started** dialog also opens. Click **Dismiss** to try the sample app first, and open the project in your editor in the next section.
+
+   ![App Studio with the server, the database, and the sample app running, and the sample app in the phone preview.](https://docs.serverpod.dev/img/app-studio/sample-app-running.webp)
+
+4. **Try the sample app**
+
+   In the sample app, enter your name and click the **Send** icon or press **Enter**.
+
+   The server responds with `Hello [your_name]`, which confirms that the app and its server are running.
+
+## Prompt your agent
+
+1. **Open the project in your editor**
+
+   At the top of the App Studio panel, click the button for the editor you selected. For example, if you selected Claude Code, click **Open in Claude Code**.
+
+2. **Describe what you want to build**
+
+   Enter your prompt to instruct the AI agent to build your app. If you don't have a prompt yet, try this example:
+
+   ```text
+   Build a modern CRM for a B2B sales team. Users can manage companies, contacts, and deals. Use a sleek theme with vibrant accent colors, compact layouts, and data-rich dashboards.
+   ```
+
+3. **Review the result and keep prompting**
+
+   As your agent builds, App Studio recompiles the app and updates the live preview with each change.
+
+   Keep prompting your agent to make changes or add features. If a change doesn't show up in the preview, [restart your app](https://docs.serverpod.dev/appstudio/preview-and-test.md#restart-your-app).
+
+## Continue an existing project
+
+On the home screen, you can continue a project in two ways:
+
+- Click **Open Project** and select a project folder on your computer. This can be a Serverpod project that you didn't create in App Studio.
+- Choose one of your recent projects, which App Studio lists on the home screen.
+
+App Studio starts the app and its server. When the server, the database, and the app show **Running**, you can continue building.
+
+:::note
+
+A project copied with Git or as a zip file has no `config/passwords.yaml` in its server folder, because Git ignores that file. Without it, the server fails to start. Add the file before you open the project, as described in [Manage secrets](https://docs.serverpod.dev/concepts/server-fundamentals/configuration.md#manage-secrets).
+
+:::
+
+## Next steps
+
+To test the phone, tablet, and desktop versions of your app, see [Preview and test your app](https://docs.serverpod.dev/appstudio/preview-and-test.md).
+
+---
+
+# Preview and test your app
+
+https://docs.serverpod.dev/appstudio/preview-and-test
+
+The preview runs your app inside App Studio, which lets you test it as you build. Use the controls in the panel on the left to change how your app is displayed or to restart it.
+
+![The App Studio preview with a CRM app in the desktop view. The panel on the left shows the restart, device, and theme controls.](https://docs.serverpod.dev/img/app-studio/app-in-preview-desktop.webp)
+
+## Switch between phone, tablet, and desktop
+
+Use the device buttons at the bottom of the panel to check each version of your app:
+
+- **Phone** shows your app on a phone.
+- **Tablet** shows your app on a tablet.
+- **Desktop** shows the desktop version of your app.
+
+To turn the phone or tablet sideways, click **Rotate Device**.
+
+To give your app more room, click  **Minimize panel**. The panel shrinks to a strip of icons. To open it again, click the same button at the top of the strip.
+
+## Switch between light and dark mode
+
+Use the theme buttons to check how your app looks in each mode:
+
+- **Light** shows your app in light mode.
+- **Dark** shows your app in dark mode.
+
+If your app looks the same in both, ask your AI agent to add the missing mode.
+
+## Restart your app
+
+App Studio updates the preview as your agent makes changes. If a change doesn't show up or your app stops working, use one of the restart buttons:
+
+- **Hot restart** quickly restarts your app and server with the latest code.
+- **Full restart** stops your app and server, then builds and starts them again.
+
+When the server, the database, and the app show **Running**, your app is ready to use again.
+
+If your app still doesn't work, click  **Show logs** to see what went wrong.
+
+## Next steps
+
+When your app is ready to share, [publish it to Serverpod Cloud](https://docs.serverpod.dev/appstudio/deploy.md).
+
+---
+
+# Publish your app
+
+https://docs.serverpod.dev/appstudio/deploy
+
+To share your app with other people, publish it to [Serverpod Cloud](https://docs.serverpod.dev/cloud.md), a managed hosting platform for Serverpod apps. It hosts your web app, server, and database, and gives your app a public web address.
+
+## Before you start
+
+You need:
+
+- A project that runs in App Studio.
+- A [Serverpod Cloud account](https://console.serverpod.dev/). Your first Starter project includes a one-month [free trial](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md#free-trial), with no credit card required.
+
+## Publish to Serverpod Cloud
+
+1. **Start publishing**
+
+   In the App Studio panel, click **Publish to Cloud**.
+
+   The **Publish to Serverpod Cloud** window opens, and your browser opens the Serverpod Cloud sign-in page.
+
+   ![The Publish to Serverpod Cloud window, waiting for you to sign in to Serverpod Cloud in the browser.](https://docs.serverpod.dev/img/app-studio/publish-to-cloud.webp)
+
+2. **Sign in and create a Serverpod Cloud project**
+
+   In the browser, select your account.
+
+   Enter a **Project ID**, which becomes part of your app's web address. The **Starter** plan is selected by default.
+
+   Click **Launch Project**, then return to App Studio.
+
+   If you're already signed in to Serverpod Cloud, no sign-in page opens. Instead, the window's terminal asks whether to create a new project, or lists the projects you already have. Choose to create a new project, and the browser opens the page to create it.
+
+3. **Wait for the deployment to finish**
+
+   The **Publish to Serverpod Cloud** window shows the deployment's progress. If the deployment fails, see [Recover from a failed deploy](https://docs.serverpod.dev/cloud/guides/recover-from-a-failed-deploy.md).
+
+   When it finishes, the window shows **Published to Serverpod Cloud**. Your app is live at the **Web** address, `https://<project-id>.serverpod.space`.
+
+   The window also shows the **API** address of your app's server and the **Insights** address that [Serverpod Insights](https://docs.serverpod.dev/tools/insights.md) connects to.
+
+   ![The Published to Serverpod Cloud window with the Web, API, and Insights addresses of the deployed app.](https://docs.serverpod.dev/img/app-studio/published-to-cloud.webp)
+
+## Publish an update
+
+Whenever you change your app, click **Publish to Cloud** again. App Studio publishes your latest code to the same Serverpod Cloud project.
+
+## Manage your live app
+
+After you publish, you manage your app in the [Serverpod Cloud console](https://console.serverpod.dev/). There you can:
+
+- View your app's [logs and sessions](https://docs.serverpod.dev/cloud/concepts/logs.md) and [metrics](https://docs.serverpod.dev/cloud/concepts/metrics.md).
+- Follow your [deployments](https://docs.serverpod.dev/cloud/concepts/deployments.md).
+- Set [passwords and environment variables](https://docs.serverpod.dev/cloud/concepts/passwords-secrets-env-vars.md).
+- Add a [custom domain](https://docs.serverpod.dev/cloud/concepts/custom-domains.md), if your plan includes it.
+- [Set up billing](https://docs.serverpod.dev/cloud/concepts/plans-and-billing.md#set-up-billing) to keep your app running after the free trial.
