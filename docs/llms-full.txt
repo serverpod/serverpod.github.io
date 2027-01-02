@@ -2640,6 +2640,8 @@ For how users sign in and how scopes work, see [Authentication](https://docs.ser
 
 Parameters and return values can be of type `bool`, `int`, `double`, `String`, `UuidValue`, `Duration`, `DateTime`, `ByteData`, `Uri`, `BigInt`, [`dynamic`](https://docs.serverpod.dev/concepts/data-and-the-database/models/dynamic-fields.md), [vector and geography types](https://docs.serverpod.dev/concepts/data-and-the-database/database/vector-and-geography-fields.md), or generated serializable objects ([data models](https://docs.serverpod.dev/concepts/data-and-the-database/models.md)). You can also use `List`, `Map`, `Record`, and `Set`, strictly typed with the types above. Null safety is supported, and return types follow the same rules as parameters. A `DateTime` is always converted to UTC when passed.
 
+A method can also take optional positional or named parameters, such as `[int? limit]` or `{int? limit}`. Give an optional parameter a nullable type, not a default value. The generated client doesn't keep default values, so `{int limit = 10}` becomes a required parameter in your app.
+
 Parameters are sent by name in the request between app and server, so renaming an endpoint method's parameters breaks older app builds. See [backward compatibility](https://docs.serverpod.dev/concepts/endpoints-and-apis/backward-compatibility.md) before changing a published API.
 
 Binary data over a method call is capped by the request size limit, 512 KiB by default (an oversized call fails with an HTTP 413 error). The limit is the `maxRequestSize` key in the [Configuration reference](https://docs.serverpod.dev/concepts/lookups/configuration-reference.md). For transferring files, use the [file upload](https://docs.serverpod.dev/concepts/endpoints-and-apis/file-uploads.md) interface instead.
@@ -4423,6 +4425,8 @@ Since `GreeterBaseEndpoint` is `abstract`, it will not be exposed on the server.
 
 This way, you can modify the behavior of endpoint methods while still sharing the implementation through calls to `super`. Be aware that the method signature has to be compatible with the base class per Dart's rules, meaning you can add optional parameters, but can not add required parameters or change the return type.
 
+Give an optional parameter a nullable type, such as `{int? limit}`, not a default value. The generated client doesn't keep default values, so `{int limit = 10}` becomes a required parameter in your app. Older versions of the app don't send it, so their calls fail. See [Backward compatibility](https://docs.serverpod.dev/concepts/endpoints-and-apis/backward-compatibility.md) before you change a method that a released app uses.
+
 ## Hiding endpoint methods with `@doNotGenerate`
 
 In case you want to hide a method that the child class declares itself (i.e. one that is not inherited from a parent class whose client is still being generated), annotate it with `@doNotGenerate` like so:
@@ -4711,10 +4715,10 @@ As your app evolves, features will be added or changed. Your users may still run
 Following a simple set of rules, your server will stay compatible with older app versions:
 
 1. **Avoid changing parameter names in endpoint methods.** In the API Serverpod generates, the parameters are passed by name. This means that changing the parameter names of the endpoint methods will break backward compatibility.
-2. **Do not delete endpoint methods or change their signature.** Instead, add new methods if you must pass another set of parameters. Technically, you can add new named parameters if they are not required, but creating a new method may still feel cleaner.
+2. **Do not delete endpoint methods or change their signature, apart from adding nullable parameters.** A new parameter keeps older apps working when its type is nullable, such as `{int? limit}` or `[int? limit]`. Older apps don't send it, so the method receives `null`. A default value isn't enough, so after adding `{int limit = 10}`, calls from older apps fail with a `Missing required query parameter` error. For any other change, add a new method.
 3. **Avoid changing or removing fields and types in the serialized classes.** However, you are free to add new fields as long as they are nullable or have a default value.
 4. **Do not rename registered future calls.** Queued invocations are stored in the database under the future call's registered name, so a rename breaks calls that were scheduled before the update.
-5. **Keep future call payload models compatible.** A future call receives a single serializable object, and queued invocations were serialized with the old model version, so the model rules above apply to it too.
+5. **Do not change the parameters of future call methods.** Queued invocations are stored with the parameter values they were scheduled with, so even adding a nullable parameter can break them. Add a new method instead. The model rules above also apply to any model you pass as a parameter.
 
 For polymorphic models, Serverpod can also deserialize an unknown subtype as its known base class, which lets you add subtypes without breaking older clients. See [Handling unknown class names](https://docs.serverpod.dev/concepts/data-and-the-database/models/inheritance-and-polymorphism.md#handling-unknown-class-names).
 

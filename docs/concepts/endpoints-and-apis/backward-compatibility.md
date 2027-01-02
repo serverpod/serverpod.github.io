@@ -7,10 +7,10 @@ As your app evolves, features will be added or changed. Your users may still run
 Following a simple set of rules, your server will stay compatible with older app versions:
 
 1. **Avoid changing parameter names in endpoint methods.** In the API Serverpod generates, the parameters are passed by name. This means that changing the parameter names of the endpoint methods will break backward compatibility.
-2. **Do not delete endpoint methods or change their signature.** Instead, add new methods if you must pass another set of parameters. Technically, you can add new named parameters if they are not required, but creating a new method may still feel cleaner.
+2. **Do not delete endpoint methods or change their signature, apart from adding nullable parameters.** A new parameter keeps older apps working when its type is nullable, such as `{int? limit}` or `[int? limit]`. Older apps don't send it, so the method receives `null`. A default value isn't enough, so after adding `{int limit = 10}`, calls from older apps fail with a `Missing required query parameter` error. For any other change, add a new method.
 3. **Avoid changing or removing fields and types in the serialized classes.** However, you are free to add new fields as long as they are nullable or have a default value.
 4. **Do not rename registered future calls.** Queued invocations are stored in the database under the future call's registered name, so a rename breaks calls that were scheduled before the update.
-5. **Keep future call payload models compatible.** A future call receives a single serializable object, and queued invocations were serialized with the old model version, so the model rules above apply to it too.
+5. **Do not change the parameters of future call methods.** Queued invocations are stored with the parameter values they were scheduled with, so even adding a nullable parameter can break them. Add a new method instead. The model rules above also apply to any model you pass as a parameter.
 
 For polymorphic models, Serverpod can also deserialize an unknown subtype as its known base class, which lets you add subtypes without breaking older clients. See [Handling unknown class names](https://docs.serverpod.dev/concepts/data-and-the-database/models/inheritance-and-polymorphism.md#handling-unknown-class-names).
 
